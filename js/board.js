@@ -1,23 +1,11 @@
-
-async function addTaskTest() {
-    const task = await addDemoTask();
-    await renderBoard();
-}
-
 let draggedTaskId = null;
 let draggedTaskElement = null;
 let taskPlaceholder = null;
 let boardTasks = [];
 let boardUsers = [];
 
-document.addEventListener('DOMContentLoaded', initBoard);
-
-/**
- * Loads the tasks and renders the board.
- * @returns {Promise<void>}
- */
-async function initBoard() {
-    document.querySelector('#search-input')?.addEventListener('input', renderBoard);
+async function addTaskTest() {
+    const task = await addDemoTask();
     await renderBoard();
 }
 
@@ -146,6 +134,19 @@ function getTaskSubtasks(task) {
  */
 function getAssignedUsers(task) {
     return task.assignedTo.map(getAssignedUser).join('');
+}
+
+/**
+ * Builds the assigned-user markup for the task dialog.
+ * @param {Task} task - The task with assigned user ids.
+ * @returns {string}
+ */
+function getDialogAssignedUsers(task) {
+    return task.assignedTo.map(id => {
+        const user = boardUsers.find(contact => contact.id === id);
+        if (!user) return '';
+        return getDialogAssignedUserTemplate(getAssignedUser(id), escapeHtml(user.name));
+    }).join('');
 }
 
 /**

@@ -20,17 +20,16 @@
     <script src="../js/userData.js"></script>
     <script src="../js/taskData.js"></script>
     <script src="../js/bordTemplates.js"></script>
-    <script src="../js/board.js"></script>
 </head>
 
-<body class="app-layout" onload="requireLogin(); includeHTML()">
+<body class="app-layout" onload="requireLogin(); includeHTML(); renderBoard()">
     <div class="shared-template" w3-include-html="../templates/template.html" data-active-page="board"></div>
     <main class="content">
         <section class="board-header">
             <h1>Board</h1>
             <div>
                 <label class="search-task" for="search-input">
-                    <input class="search-task-input" id="search-input" type="text" placeholder="Find Task" />
+                    <input class="search-task-input" id="search-input" type="text" placeholder="Find Task" oninput="renderBoard()" />
                     <img class="search-task-icon" src="../assets/icons/search-icon.svg" alt="start searching">
                 </label>
                 <button class="btn btn-primary" onclick="addTaskTest()">Add task +</button>
@@ -75,42 +74,13 @@
         </section>
 
         <section class="dialog-section">
-            <dialog open>
-                <div class="task-header">
-                    <span>Technical Task</span>
-                    <img src="../assets/icons/close.svg" alt="close icon">
-                </div>
-                <h3>Headline</h3>
-                <p>description</p>
-                <table>
-                    <tr>
-                        <td>Due date:</td>
-                        <td>10/05/2023</td>
-                    </tr>
-                    <tr>
-                        <td>Priority</td>
-                        <td>Medium</td>
-                    </tr>
-                </table>
-                <h4>Assigned To:</h4>
-                <div class="signed-users">
-                    signed users
-                </div>
-                <h4>Subtasks:</h4>
-                <div class="subtasks">
-                    <ul class="subtasks-list">
-                        <li><label><input type="checkbox"> Create the layout</label></li>
-                        <li><label><input type="checkbox"> Implement the functionality</label></li>
-                        <li><label><input type="checkbox"> Test the feature</label></li>
-                    </ul>
-                </div>
-                <div>
-                    <span><img src="../assets/icons/delete.svg" alt="trash can icon">Delete</span>
-                    <span><img src="../assets/icons/edit.svg" alt="edit icon">Edit</span>
-                </div>
+            <dialog id="taskDialog">
+                <!-- enlarged view of task -->
             </dialog>
         </section>
     </main>
+    <script src="../js/dialog.js"></script>
+    <script src="../js/board.js"></script>
 </body>
 
 </html>

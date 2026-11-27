@@ -10,7 +10,7 @@
  */
 function getTaskTemplate(task, taskTitle, taskCategory, taskDescription, subtaskTemplate, assignedUsersTemplate) {
     return `
-        <article class="task" draggable="true" data-task-id="${task.id}" ondragstart="startDragging(event)" ondragend="finishDragging()">
+        <article class="task" draggable="true" data-task-id="${task.id}" ondragstart="startDragging(event)" ondragend="finishDragging()" onclick="openDialog(this.dataset.taskId)">
             ${taskCategory}
             <h3>${taskTitle}</h3>
             ${taskDescription}
@@ -89,5 +89,76 @@ function getAssignedUserTemplate(color, name, initials) {
     return `
         <span class="user-avatar" style="background:${color}"
         aria-label="${name}">${initials}</span>
+    `;
+}
+
+function getDialogAssignedUserTemplate(avatar, name) {
+    return `
+        <div class="dialog-assigned-user">
+            ${avatar}
+            <span>${name}</span>
+        </div>
+    `;
+}
+
+function getDialogSubtasksTemplate(subtasks) {
+    if (!subtasks.length) return '<li>No subtasks</li>';
+    return subtasks.map((subtask, index) => `
+        <li>
+            <label>
+                <input type="checkbox" data-subtask-index="${index}"
+                    ${subtask.done ? 'checked' : ''} onchange="toggleDialogSubtask(this)">
+                ${escapeHtml(subtask.title)}
+            </label>
+        </li>
+    `).join('');
+}
+
+function getDialogTemplate(task, displayData) {
+    const priority = task.priority || TASK_PRIORITY.medium;
+    const priorityLabel = priority[0].toUpperCase() + priority.slice(1);
+    return `
+        <div class="task-dialog-content">
+            <div class="task-dialog-header">
+                ${displayData.category}
+                <button class="task-dialog-close" type="button" onclick="closeDialog()" aria-label="Close dialog">
+                    <img src="../assets/icons/close.svg" alt="">
+                </button>
+            </div>
+            <h2 class="task-dialog-title">${displayData.title}</h2>
+            ${displayData.description}
+            <table class="task-dialog-meta">
+                <tbody>
+                    <tr>
+                        <td>Due date:</td>
+                        <td>${displayData.dueDate}</td>
+                    </tr>
+                    <tr>
+                        <td>Priority:</td>
+                        <td>
+                            <span class="task-dialog-priority">
+                                ${escapeHtml(priorityLabel)}
+                                <span class="task-priority-icon priority-${priority}" aria-hidden="true"></span>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <section class="task-dialog-section">
+                <h3>Assigned To:</h3>
+                <div class="dialog-assigned-users">${displayData.assignedUsers || 'No users assigned'}</div>
+            </section>
+            <section class="task-dialog-section">
+                <h3>Subtasks:</h3>
+                ${displayData.subtaskProgress}
+                <ul class="dialog-subtasks">${getDialogSubtasksTemplate(task.subtasks)}</ul>
+            </section>
+            <div class="task-dialog-actions">
+                <button class="task-dialog-action" type="button" onclick="deleteDialogTask()">
+                    <img src="../assets/icons/delete.svg" alt="">Delete
+                </button>
+                <span><img src="../assets/icons/edit.svg" alt="">Edit</span>
+            </div>
+        </div>
     `;
 }

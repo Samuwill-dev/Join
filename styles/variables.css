@@ -17,6 +17,9 @@
 
     /* board colors */
     --color-board-category-technical: rgb(31, 215, 193);
+    --color-board-category-user-story: rgb(0, 56, 255);
+    --color-board-dialog-text: rgb(0, 0, 0);
+    --color-board-dialog-backdrop: rgb(0 0 0 / 10%);
     --color-board-empty-shadow: rgb(0 0 0 / 8%);
     --color-board-task-shadow: rgb(0 0 0 / 10%);
 
