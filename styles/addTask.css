@@ -6,11 +6,6 @@
   margin-right: 96px;
 }
 
-.add-task-main {
-  width: 1208px;
-  height: 849px;
-}
-
 .form-section {
   width: 976px;
   height: 424px;
@@ -25,6 +20,16 @@
   gap: 8px;
   display: flex;
   flex-direction: column;
+}
+
+.form-group-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #686868;
+  padding: 8px;
+  background-color: #ffffff;
+  color: #686868;
 }
 
 .form-group-title-textarea {
@@ -42,6 +47,20 @@
   height: 100px;
   border-radius: 10px;
   border: 1px solid #686868;
+  font-size: 20px;
+  color: #686868;
+  padding-top: 18px;
+  padding-left: 16px;
+}
+
+.form-group-text {
+  width: 440px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid #686868;
+  font-size: 20px;
+  color: #686868;
+  padding-left: 16px;
 }
 
 .form-group-title-date {
@@ -53,11 +72,16 @@
   width: 440px;
   height: 96px;
 }
-.form-group-text {
+
+.form-group-text-date {
   width: 440px;
   height: 64px;
   border-radius: 10px;
   border: 1px solid #686868;
+  font-size: 20px;
+  background:  #ffffff url("../assets/icons/calender.svg") no-repeat 400px
+  center;
+  padding-left: 16px;
 }
 
 .separator-bottom {
@@ -114,7 +138,7 @@
 }
 
 .priority-button-urgent:focus {
-  background-color: #FF3D00;
+  background-color: #ff3d00;
   color: #ffffff;
   filter: none;
   box-shadow: none;
@@ -122,7 +146,7 @@
 
 .priority-button-urgent:focus img {
   filter: brightness(0) invert(1);
-} 
+}
 
 .priority-button-low {
   width: 156px;
@@ -140,7 +164,7 @@
 }
 
 .priority-button-low:focus {
-  background-color: #7AE229;
+  background-color: #7ae229;
   color: #ffffff;
   filter: none;
   box-shadow: none;
@@ -223,6 +247,8 @@
   height: 56px;
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 124px;
 }
 
 .form-section-footer-buttons {
@@ -238,10 +264,20 @@
   height: 56px;
   border-radius: 10px;
   border: 1px solid #686868;
-  background-color: #ffffff;
   cursor: pointer;
-  background-color: #2A3647;
+  background-color: #2a3647;
   color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-section-footer-button:hover {
+  background-color: #124658;
+  box-shadow: 0px 5px 10px #00000066;
 }
 
 .form-section-footer-clear {
@@ -251,5 +287,20 @@
   border: 1px solid #686868;
   background-color: #ffffff;
   cursor: pointer;
-  color: #2A3647;
+  color: #2a3647;
+  font-size: 16px;
+  gap: 4px;
+  font-weight: 400;
+}
+
+.form-section-footer-required {
+  width: 170px;
+  height: 27px;
+  margin-left: 117px;
+}
+
+.form-section-footer-required-star {
+  color: #ff8190;
+  width: 27px;
+  height: 170px;
 }
