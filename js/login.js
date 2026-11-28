@@ -153,10 +153,12 @@ function loginAsGuest() {
 
 /**
  * Saves the user in the session and opens the summary page.
+ * The summary shows the greeting once after the login.
  * @param {User} user - The user who logged in.
  */
 function loginAndRedirect(user) {
     setSession(user);
+    sessionStorage.setItem(GREETING_KEY, 'true');
     window.location.href = SUMMARY_PAGE;
 }
 
