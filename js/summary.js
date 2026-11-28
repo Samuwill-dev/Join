@@ -1,6 +1,7 @@
 const MORNING_END_HOUR = 12; // "Good morning" until 12:00
 const AFTERNOON_END_HOUR = 18; // "Good afternoon" until 18:00, then "Good evening"
 const GREETING_DURATION = 1500; // how long the greeting stays on small screens, in ms
+const GREETING_FADE_DURATION = 400; // same as the transition in summary.css, in ms
 
 
 /**
@@ -142,8 +143,21 @@ function startGreetingAnimation() {
     const greetingBox = document.getElementById('summaryGreetingBox');
     greetingBox.classList.add('greeting-visible');
     setTimeout(function () {
-        greetingBox.classList.add('greeting-fade-out');
+        fadeOutGreeting(greetingBox);
     }, GREETING_DURATION);
+}
+
+
+/**
+ * Fades the greeting out and removes the animation classes afterwards.
+ * Without the classes the greeting does not flash up again when the window size changes.
+ * @param {HTMLElement} greetingBox - The element with the greeting.
+ */
+function fadeOutGreeting(greetingBox) {
+    greetingBox.classList.add('greeting-fade-out');
+    setTimeout(function () {
+        greetingBox.classList.remove('greeting-visible', 'greeting-fade-out');
+    }, GREETING_FADE_DURATION);
 }
 
 
