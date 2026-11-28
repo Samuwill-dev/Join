@@ -1,19 +1,4 @@
-.legal-content {
-    margin: 60px;
-}
-
-.list {
-    margin: 8px 0;
-}
-
-.join {
-    color: var(--join-marker);
-}
-
-.help-headline {
-    display: flex;
-    justify-content: space-between;
-}
+/* help page: numbered steps */
 
 .help-steps {
   list-style: none;
