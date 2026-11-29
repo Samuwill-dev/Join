@@ -3,6 +3,7 @@ const OVERLAY_ANIMATION_TIME = 400; // same as the transition in contactOverlay.
 const PHONE_PATTERN = /^\+?\d[\d ]{4,}\d$/;
 
 let editContactId = null;
+let isSavingContact = false;
 
 
 /**
@@ -52,6 +53,7 @@ function openEditContactOverlay(contact) {
  */
 function showContactOverlay() {
     const overlay = document.getElementById('contactOverlay');
+    setContactSaving(false);
     overlay.showModal();
     requestAnimationFrame(() => overlay.classList.add('overlay-visible'));
 }
@@ -143,17 +145,46 @@ function resetContactForm() {
 
 
 /**
- * Runs when the contact form is sent. Checks the inputs and hands them over.
+ * Runs when the contact form is sent. Checks the inputs and saves them only once.
  * @param {SubmitEvent} event - The submit event of the form.
  */
-function handleContactSubmit(event) {
+async function handleContactSubmit(event) {
     event.preventDefault();
+    if (isSavingContact) return;
     const values = getContactValues();
     if (!validateContact(values)) return;
+    setContactSaving(true);
+    try {
+        await submitContact(values);
+    } catch (error) {
+        console.error('Contact could not be saved:', error);
+        setContactSaving(false);
+    }
+}
+
+
+/**
+ * Saves a new contact or the changes of the edited contact.
+ * @param {{name: string, email: string, phone: string}} values - The checked values.
+ */
+async function submitContact(values) {
     if (editContactId) {
-        updateContactFromForm(editContactId, values);
+        await updateContactFromForm(editContactId, values);
     } else {
-        saveContactFromForm(values);
+        await saveContactFromForm(values);
+    }
+}
+
+
+/**
+ * Locks or unlocks the save buttons, so a contact is not saved twice.
+ * @param {boolean} isSaving - True while the contact is being saved.
+ */
+function setContactSaving(isSaving) {
+    isSavingContact = isSaving;
+    const buttons = document.querySelectorAll('#contactForm .overlay-submit');
+    for (const button of buttons) {
+        button.disabled = isSaving;
     }
 }
 
