@@ -1,5 +1,7 @@
 const MORNING_END_HOUR = 12; // "Good morning" until 12:00
 const AFTERNOON_END_HOUR = 18; // "Good afternoon" until 18:00, then "Good evening"
+const GREETING_DURATION = 1500; // how long the greeting stays on small screens, in ms
+const GREETING_FADE_DURATION = 400; // same as the transition in summary.css, in ms
 
 
 /**
@@ -113,18 +115,49 @@ function formatDueDate(dueDate) {
 
 /**
  * Shows the greeting for the time of day and the name of the user.
- * The guest only gets the greeting without a name.
+ * The guest only gets the greeting with "!" and without a name.
  */
 function renderGreeting() {
     const user = getSession();
-    let greeting = getGreetingText(new Date().getHours());
+    const timeGreeting = getGreetingText(new Date().getHours());
+    let greeting = timeGreeting + '!';
     let name = '';
     if (user && !user.isGuest) {
-        greeting = greeting + ',';
+        greeting = timeGreeting + ',';
         name = user.name;
     }
     setSummaryValue('summaryGreeting', greeting);
     setSummaryValue('summaryUserName', name);
+    startGreetingAnimation();
+}
+
+
+/**
+ * Shows the greeting over the page once after the login and fades it out.
+ * The CSS only uses this on small screens.
+ */
+function startGreetingAnimation() {
+    const shouldShow = sessionStorage.getItem(GREETING_KEY) === 'true';
+    sessionStorage.removeItem(GREETING_KEY);
+    if (!shouldShow) return;
+    const greetingBox = document.getElementById('summaryGreetingBox');
+    greetingBox.classList.add('greeting-visible');
+    setTimeout(function () {
+        fadeOutGreeting(greetingBox);
+    }, GREETING_DURATION);
+}
+
+
+/**
+ * Fades the greeting out and removes the animation classes afterwards.
+ * Without the classes the greeting does not flash up again when the window size changes.
+ * @param {HTMLElement} greetingBox - The element with the greeting.
+ */
+function fadeOutGreeting(greetingBox) {
+    greetingBox.classList.add('greeting-fade-out');
+    setTimeout(function () {
+        greetingBox.classList.remove('greeting-visible', 'greeting-fade-out');
+    }, GREETING_FADE_DURATION);
 }
 
 

@@ -3,6 +3,7 @@
     /* colors */
     --sidebar-bg: rgb(42, 54, 71);
     --color-white: rgb(255, 255, 255);
+    --color-black: rgb(0, 0, 0);
     --color-white-secondary: rgb(231, 231, 231);
     --main-bg: rgb(246, 247, 248);
     --active: rgb(9, 25, 49);
@@ -32,6 +33,9 @@
     --color-contact-avatar-shadow: rgb(0 0 0 / 10%);
     --color-overlay-backdrop: rgb(0 0 0 / 30%);
     --color-close-hover: rgb(238, 238, 238);
+
+    /* summary colors */
+    --color-summary-shadow: rgb(0 0 0 / 40%);
 
     /* borders */
     --border-width: 2px;

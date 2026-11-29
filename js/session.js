@@ -1,4 +1,5 @@
 const SESSION_KEY = 'joinUser';
+const GREETING_KEY = 'showGreeting';
 const LOGIN_PAGE = '../index.html';
 
 
