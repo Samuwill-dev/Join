@@ -1,3 +1,5 @@
+let taskDeletedNoticeTimeout;
+
 function openDialog(taskId) {
     const task = findTaskById(taskId);
     if (!task) {
@@ -100,4 +102,14 @@ async function deleteDialogTask() {
 
     dialog.close();
     await renderBoard();
+    showTaskDeletedNotice();
+}
+
+function showTaskDeletedNotice() {
+    const notice = document.getElementById('taskDeletedNotice');
+    notice.classList.remove('d-none');
+    clearTimeout(taskDeletedNoticeTimeout);
+    taskDeletedNoticeTimeout = setTimeout(() => {
+        notice.classList.add('d-none');
+    }, 3000);
 }

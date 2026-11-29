@@ -244,6 +244,15 @@ dialog::backdrop {
     background: var(--color-board-dialog-backdrop);
 }
 
+.task-deleted-notice {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    z-index: 1002;
+    cursor: default;
+    transform: translateX(-50%);
+}
+
 .task-dialog-content {
     display: flex;
     flex-direction: column;
