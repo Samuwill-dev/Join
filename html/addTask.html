@@ -19,8 +19,12 @@
     <link rel="stylesheet" href="../styles/icons.css" />
     <script src="../js/session.js"></script>
     <script src="../js/pageHeaderTemplate.js"></script>
+    <script src="../js/data.js"></script>
     <script src="../js/contactData.js"></script>
+    <script src="../js/taskData.js"></script>
+    <script src="../js/formHelpers.js"></script>
     <script src="../js/bordTemplate.js"></script>
+    <script src="../js/addTask.js"></script>
     <script src="../script.js"></script>
   </head>
 
@@ -29,6 +33,7 @@
     onload="
       requireLogin();
       includeHTML();
+      initAddTask();
     "
   >
     <div
@@ -42,7 +47,7 @@
             <h1>Add Task</h1>
           </section>
 
-          <form class="form-section">
+          <form class="form-section" id="addTaskForm" novalidate>
             <section class="form-section-left">
               <div class="form-group-title">
                 <span>
@@ -163,7 +168,7 @@
           </div>
           <section class="form-section-footer-buttons">
           <button type="button" onclick="clearForm()" class="form-section-footer-clear">clear X</button>
-          <button type="submit"  onclick="gotoBoard()" class="form-section-footer-button">Create Task  <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/></button>
+          <button type="submit" form="addTaskForm" class="form-section-footer-button">Create Task  <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/></button>
         </section>
     </main>
   </body>
