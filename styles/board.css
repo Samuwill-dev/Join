@@ -55,7 +55,7 @@
 .columns {
     display: flex;
     flex-direction: column;
-    max-width: 320px;
+    width: 320px;
 }
 
 .column-head {
