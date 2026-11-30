@@ -5,7 +5,18 @@ let isSavingTask = false;
  * Sets up the add task form.
  */
 function initAddTask() {
+    initDueDate();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
+}
+
+
+/**
+ * Blocks days in the past and opens the calendar on a click anywhere in the field.
+ */
+function initDueDate() {
+    const dueDate = document.getElementById('taskDueDate');
+    dueDate.min = getDateInDays(0);
+    dueDate.addEventListener('click', () => dueDate.showPicker());
 }
 
 
@@ -16,14 +27,24 @@ function initAddTask() {
 async function handleAddTaskSubmit(event) {
     event.preventDefault();
     if (isSavingTask) return;
-    isSavingTask = true;
+    setTaskSaving(true);
     try {
         await addTask(getTaskValues());
         gotoBoard();
     } catch (error) {
         console.error('Task could not be saved:', error);
-        isSavingTask = false;
+        setTaskSaving(false);
     }
+}
+
+
+/**
+ * Locks or unlocks the "Create Task" button, so a task is not saved twice.
+ * @param {boolean} isSaving - True while the task is being saved.
+ */
+function setTaskSaving(isSaving) {
+    isSavingTask = isSaving;
+    document.querySelector('.form-section-footer-button').disabled = isSaving;
 }
 
 
@@ -35,7 +56,7 @@ function getTaskValues() {
     return {
         title: document.getElementById('taskTitle').value.trim(),
         description: document.getElementById('taskDescription').value.trim(),
-        dueDate: convertDueDate(document.getElementById('taskDueDate').value.trim()),
+        dueDate: document.getElementById('taskDueDate').value,
         priority: TASK_PRIORITY.medium,
         category: document.getElementById('taskCategory').value,
         status: TASK_STATUS.todo,
@@ -44,13 +65,3 @@ function getTaskValues() {
     };
 }
 
-
-/**
- * Turns "30/11/2026" into "2026-11-30", the format of the tasks in Firebase.
- * @param {string} date - The date as "dd/mm/yyyy".
- * @returns {string} The date as "YYYY-MM-DD".
- */
-function convertDueDate(date) {
-    const parts = date.split('/');
-    return parts[2] + '-' + parts[1] + '-' + parts[0];
-}
