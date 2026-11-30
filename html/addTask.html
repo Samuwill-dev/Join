@@ -53,15 +53,15 @@
                 <span>
                 Title <span class="form-section-footer-required-star">*</span>
                 </span>
-                <div class="form-group">
+                <div class="form-group input-group">
                   <input
                     class="form-group-text"
                     type="text"
                     placeholder="Enter task title"
                     id="taskTitle"
                     name="taskTitle"
-                    required
                   />
+                  <span class="error-msg" id="taskTitleError" aria-live="polite"></span>
                 </div>
               </div>
 
@@ -73,7 +73,6 @@
                     id="taskDescription"
                     placeholder="Enter task description"
                     name="taskDescription"
-                    required
                   ></textarea>
                 </div>
               </div>
@@ -82,14 +81,11 @@
                 <span>
                 Due Date <span class="form-section-footer-required-star">*</span>
                 </span>
-                <div class="form-group"> <input class="form-group-text-date" type="date" id="taskDueDate" name="taskDueDate" required/>
+                <div class="form-group input-group">
+                  <input class="form-group-text-date" type="date" id="taskDueDate" name="taskDueDate"/>
+                  <span class="error-msg" id="taskDueDateError" aria-live="polite"></span>
                 </div>
               </div>
-              <span
-                class="error-msg"
-                id="loginEmailError"
-                aria-live="polite"
-              ></span>
             </section>
 
             <div class="separator-bottom"></div>
@@ -120,7 +116,6 @@
                     class="form-group-text-assigned"
                     id="taskAssigned"
                     name="taskAssigned"
-                    required
                   >
                     <option value="">Select contacts to assign</option>
                   </select>
@@ -131,15 +126,17 @@
                 <span>
                 Category <span class="form-section-footer-required-star">*</span>
                 </span>
-                <div class="form-group-status">
+                <div class="form-group-status input-group">
                   <select
                     class="form-group-text-assigned"
                     id="taskCategory"
                     name="taskCategory"
-                    required
                   >
-                    <option value="">Select category task category</option>
+                    <option value="">Select task category</option>
+                    <option value="technical">Technical Task</option>
+                    <option value="userStory">User Story</option>
                   </select>
+                  <span class="error-msg" id="taskCategoryError" aria-live="polite"></span>
                 </div>
               </section>
 
@@ -152,7 +149,6 @@
                     placeholder="Enter subtask"
                     id="taskSubtask"
                     name="taskSubtask"
-                    required
                   />
                 </div>
               </section>
@@ -167,7 +163,7 @@
             </span>
           </div>
           <section class="form-section-footer-buttons">
-          <button type="button" onclick="clearForm()" class="form-section-footer-clear">clear X</button>
+          <button type="button" onclick="clearForm()" class="form-section-footer-clear">Clear <img src="../assets/icons/clear.svg" alt=""/></button>
           <button type="submit" form="addTaskForm" class="form-section-footer-button">Create Task  <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/></button>
         </section>
     </main>

@@ -292,6 +292,9 @@
 }
 
 .form-section-footer-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 110px;
   height: 56px;
   border-radius: 10px;
@@ -314,4 +317,24 @@
   color: #ff8190;
   width: 27px;
   height: 170px;
+}
+
+/* validation */
+
+.add-task-form .input-group {
+  position: relative;
+  height: auto;
+}
+
+.add-task-form .error-msg {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-height: 0;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.input-group.has-error select {
+  border-color: var(--color-error);
 }

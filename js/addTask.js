@@ -1,3 +1,5 @@
+const REQUIRED_TASK_FIELDS = ['taskTitle', 'taskDueDate', 'taskCategory'];
+
 let isSavingTask = false;
 
 
@@ -7,6 +9,10 @@ let isSavingTask = false;
 function initAddTask() {
     initDueDate();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
+    document.getElementById('addTaskForm').addEventListener('reset', handleAddTaskReset);
+    clearErrorsOnInput(REQUIRED_TASK_FIELDS);
+    initErrorsOnBlur();
+    initCreateButton();
 }
 
 
@@ -21,15 +27,83 @@ function initDueDate() {
 
 
 /**
- * Runs when the form is sent. Saves the task once and opens the board.
+ * Shows the error of a required field as soon as the user leaves it.
+ */
+function initErrorsOnBlur() {
+    for (const id of REQUIRED_TASK_FIELDS) {
+        document.getElementById(id).addEventListener('blur', () => checkRequiredField(id));
+    }
+}
+
+
+/**
+ * Checks one required field and shows its error below it.
+ * @param {string} id - The id of the field.
+ */
+function checkRequiredField(id) {
+    const value = document.getElementById(id).value.trim();
+    let error = getRequiredError(value);
+    if (id === 'taskDueDate') error = getDueDateError(value);
+    if (error) showFieldError(id, error);
+}
+
+
+/**
+ * Runs when the form is cleared. Removes all errors and locks the button again.
+ * The fields are only empty after the reset event, so the button is checked a moment later.
+ */
+function handleAddTaskReset() {
+    for (const id of REQUIRED_TASK_FIELDS) {
+        clearFieldError(id);
+    }
+    setTimeout(updateCreateButton);
+}
+
+
+/**
+ * Keeps the "Create Task" button locked until all required fields are filled.
+ */
+function initCreateButton() {
+    for (const id of REQUIRED_TASK_FIELDS) {
+        document.getElementById(id).addEventListener('input', updateCreateButton);
+    }
+    updateCreateButton();
+}
+
+
+/**
+ * Locks the "Create Task" button while saving or while a required field is empty.
+ */
+function updateCreateButton() {
+    const button = document.querySelector('.form-section-footer-button');
+    button.disabled = isSavingTask || !areRequiredFieldsFilled();
+}
+
+
+/**
+ * Checks if all required fields have a value.
+ * @returns {boolean} True if no required field is empty.
+ */
+function areRequiredFieldsFilled() {
+    for (const id of REQUIRED_TASK_FIELDS) {
+        if (!document.getElementById(id).value.trim()) return false;
+    }
+    return true;
+}
+
+
+/**
+ * Runs when the form is sent. Checks the inputs, saves the task once and opens the board.
  * @param {SubmitEvent} event - The submit event of the form.
  */
 async function handleAddTaskSubmit(event) {
     event.preventDefault();
     if (isSavingTask) return;
+    const values = getTaskValues();
+    if (!validateTask(values)) return;
     setTaskSaving(true);
     try {
-        await addTask(getTaskValues());
+        await addTask(values);
         gotoBoard();
     } catch (error) {
         console.error('Task could not be saved:', error);
@@ -44,7 +118,7 @@ async function handleAddTaskSubmit(event) {
  */
 function setTaskSaving(isSaving) {
     isSavingTask = isSaving;
-    document.querySelector('.form-section-footer-button').disabled = isSaving;
+    updateCreateButton();
 }
 
 
@@ -65,3 +139,48 @@ function getTaskValues() {
     };
 }
 
+
+/**
+ * Checks the required fields and shows errors below them.
+ * @param {Task} values - The values of the form.
+ * @returns {boolean} True if all inputs are valid.
+ */
+function validateTask(values) {
+    const errors = {
+        taskTitle: getRequiredError(values.title),
+        taskDueDate: getDueDateError(values.dueDate),
+        taskCategory: getRequiredError(values.category)
+    };
+    let isValid = true;
+    for (const id in errors) {
+        if (errors[id]) {
+            showFieldError(id, errors[id]);
+            isValid = false;
+        }
+    }
+    return isValid;
+}
+
+
+/**
+ * Returns the error message for an empty required field.
+ * @param {string} value - The value of the field.
+ * @returns {string} The error message or "".
+ */
+function getRequiredError(value) {
+    if (!value) return 'This field is required';
+    return '';
+}
+
+
+/**
+ * Returns the error message for the due date. Days in the past are not allowed.
+ * Dates as "YYYY-MM-DD" can be compared like normal text.
+ * @param {string} dueDate - The due date as "YYYY-MM-DD", or "".
+ * @returns {string} The error message or "".
+ */
+function getDueDateError(dueDate) {
+    if (!dueDate) return 'This field is required';
+    if (dueDate < getDateInDays(0)) return 'Please choose today or a later date.';
+    return '';
+}
