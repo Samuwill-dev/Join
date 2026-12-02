@@ -339,7 +339,7 @@
 
 @media (max-width: 1377px) {
   .add-task-form { 
-    padding-left: 48px;
+    padding-left: 9px;
   }
   .form-section {
     flex-direction: column;
@@ -353,5 +353,25 @@
   .form-section-footer {
    margin-top: 349px;
    width: 100%;
+  }
+
+  .form-section-footer-required{
+    margin-left: 10px;
+  }
+
+  .form-section-footer-buttons {
+    position: fixed;
+    bottom: 90px;
+    right: 0px;
+    z-index: 10;
+    background-color: var(--color-white);
+    
+  }
+
+  .form-group-text, 
+  .form-group-textarea,
+  .form-group-text-date,
+  .form-group-text-assigned{
+    width: 300px;
   }
 }
