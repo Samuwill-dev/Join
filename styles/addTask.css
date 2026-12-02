@@ -1,9 +1,7 @@
 .add-task-form {
-  width: 976px;
-  height: 545px;
-  margin-top: 56px;
-  margin-left: 117px;
-  margin-right: 96px;
+  padding-top: 56px;
+  padding-left: 117px;
+  padding-right: 96px;
 }
 
 .form-section {
@@ -337,4 +335,23 @@
 
 .input-group.has-error select {
   border-color: var(--color-error);
+}
+
+@media (max-width: 1377px) {
+  .add-task-form { 
+    padding-left: 48px;
+  }
+  .form-section {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .separator-bottom {
+    display: none;
+  }
+
+  .form-section-footer {
+   margin-top: 349px;
+   width: 100%;
+  }
 }
