@@ -13,11 +13,15 @@
     <link rel="stylesheet" href="../styles/components.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../styles/board.css">
+    <link rel="stylesheet" href="../styles/addTask.css">
+    <link rel="stylesheet" href="../styles/icons.css">
+    <script src="../script.js"></script>
     <script src="../js/session.js"></script>
     <script src="../js/pageHeaderTemplate.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/userData.js"></script>
     <script src="../js/taskData.js"></script>
+    <script src="../js/bordTemplate.js"></script>
     <script src="../js/bordTemplates.js"></script>
 </head>
 
@@ -33,7 +37,7 @@
                         oninput="renderBoard()" />
                     <img class="search-task-icon" src="../assets/icons/search-icon.svg" alt="start searching">
                 </label>
-                <button class="btn btn-primary" onclick="addTaskTest()">Add task +</button>
+                <button class="btn btn-primary" type="button" onclick="openAddTaskDialog()">Add task +</button>
             </div>
         </section>
         <section class="board">
@@ -79,6 +83,15 @@
                 <!-- enlarged view of task -->
             </dialog>
         </section>
+        <dialog id="createTaskDialog" class="create-task-dialog">
+            <div class="create-task-dialog-header">
+                <h2>Create Task</h2>
+                <button class="task-dialog-close" type="button" onclick="closeCreateTaskDialog()" aria-label="Close dialog">
+                    <img src="../assets/icons/close.svg" alt="">
+                </button>
+            </div>
+            <div id="createTaskTemplate"></div>
+        </dialog>
         <div id="taskDeletedNotice" class="btn btn-primary task-deleted-notice d-none" role="status" aria-live="polite">
             Task deleted
         </div>

@@ -4,6 +4,16 @@ let taskPlaceholder = null;
 let boardTasks = [];
 let boardUsers = [];
 
+function openAddTaskDialog() {
+    const dialog = document.getElementById('createTaskDialog');
+    document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
+    dialog.showModal();
+}
+
+function closeCreateTaskDialog() {
+    document.getElementById('createTaskDialog').close();
+}
+
 async function addTaskTest() {
     const task = await addDemoTask();
     await renderBoard();

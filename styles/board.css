@@ -335,6 +335,54 @@ dialog::backdrop {
     background: var(--color-board-dialog-backdrop);
 }
 
+.create-task-dialog {
+    width: min(1120px, calc(100vw - 32px));
+    max-width: none;
+    overflow: auto;
+}
+
+.create-task-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.create-task-dialog-header h2 {
+    margin: 0;
+}
+
+.create-task-dialog .form-section {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+}
+
+.create-task-dialog .form-section-left,
+.create-task-dialog .form-section-right,
+.create-task-dialog .form-group-title,
+.create-task-dialog .form-group-assigned,
+.create-task-dialog .form-group-status,
+.create-task-dialog .form-group-deadline,
+.create-task-dialog .form-group-title-textarea,
+.create-task-dialog .form-group-title-date {
+    max-width: 100%;
+}
+
+.create-task-dialog .form-section-footer {
+    width: 100%;
+    margin-top: 32px;
+}
+
+.create-task-dialog .form-section-footer-required {
+    margin-left: 0;
+}
+
+.create-task-dialog .form-section-footer-buttons {
+    position: static;
+    background: transparent;
+}
+
 .task-deleted-notice {
     position: fixed;
     bottom: 32px;
@@ -553,6 +601,37 @@ dialog::backdrop {
 
     .responsive-task-move {
         display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    .create-task-dialog .form-section {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .create-task-dialog .form-section-left,
+    .create-task-dialog .form-section-right,
+    .create-task-dialog .form-group-title,
+    .create-task-dialog .form-group-assigned,
+    .create-task-dialog .form-group-status,
+    .create-task-dialog .form-group-deadline,
+    .create-task-dialog .form-group-title-textarea,
+    .create-task-dialog .form-group-title-date,
+    .create-task-dialog .form-group-text,
+    .create-task-dialog .form-group-textarea,
+    .create-task-dialog .form-group-text-date,
+    .create-task-dialog .form-group-text-assigned {
+        width: 100%;
+    }
+
+    .create-task-dialog .form-section-left,
+    .create-task-dialog .form-section-right {
+        height: auto;
+    }
+
+    .create-task-dialog .form-section-footer-buttons {
+        position: static;
     }
 }
 

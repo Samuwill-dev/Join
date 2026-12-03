@@ -26,5 +26,24 @@
   height: 24px;
 }
 
+.priority-button-medium img {
+  filter: brightness(0) saturate(100%) invert(76%) sepia(76%) saturate(3831%)
+    hue-rotate(2deg) brightness(105%) contrast(105%);
+}
+
+.priority-button-medium:active {
+  background-color: #ffa800;
+  color: #ffffff;
+  filter: none;
+  box-shadow: none;
+}
+
+.priority-button-medium:focus {
+  background-color: #ffa800;
+  color: #ffffff;
+  filter: none;
+  box-shadow: none;
+}
+
 
 
