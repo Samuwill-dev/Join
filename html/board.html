@@ -21,14 +21,16 @@
     <script src="../js/bordTemplates.js"></script>
 </head>
 
-<body class="app-layout" onload="requireLogin(); includeHTML(); renderBoard()">
+<body class="app-layout" onload="requireLogin(); includeHTML(); renderBoard()"
+    onclick="closeTaskMoveMenuOnOutside(event)" onkeydown="handleTaskMoveMenuKeydown(event)">
     <div class="shared-template" w3-include-html="../templates/template.html" data-active-page="board"></div>
     <main class="content">
         <section class="board-header">
             <h1>Board</h1>
             <div>
                 <label class="search-task" for="search-input">
-                    <input class="search-task-input" id="search-input" type="text" placeholder="Find Task" oninput="renderBoard()" />
+                    <input class="search-task-input" id="search-input" type="text" placeholder="Find Task"
+                        oninput="renderBoard()" />
                     <img class="search-task-icon" src="../assets/icons/search-icon.svg" alt="start searching">
                 </label>
                 <button class="btn btn-primary" onclick="addTaskTest()">Add task +</button>
@@ -40,8 +42,8 @@
                     <h2>To do</h2>
                     <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
                 </div>
-                <div class="task-section" id="todo" data-status="todo"
-                    ondragover="allowDrop(event)" ondrop="saveTaskDrop(event, 'todo')">
+                <div class="task-section" id="todo" data-status="todo" ondragover="allowDrop(event)"
+                    ondrop="saveTaskDrop(event, 'todo')">
                 </div>
             </div>
             <div class="columns">
@@ -49,8 +51,8 @@
                     <h2>In progress</h2>
                     <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
                 </div>
-                <div class="task-section" id="inProgress" data-status="inProgress"
-                    ondragover="allowDrop(event)" ondrop="saveTaskDrop(event, 'inProgress')">
+                <div class="task-section" id="inProgress" data-status="inProgress" ondragover="allowDrop(event)"
+                    ondrop="saveTaskDrop(event, 'inProgress')">
                 </div>
             </div>
             <div class="columns">
@@ -58,16 +60,16 @@
                     <h2>Await feedback</h2>
                     <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
                 </div>
-                <div class="task-section" id="awaitFeedback" data-status="awaitFeedback"
-                    ondragover="allowDrop(event)" ondrop="saveTaskDrop(event, 'awaitFeedback')">
+                <div class="task-section" id="awaitFeedback" data-status="awaitFeedback" ondragover="allowDrop(event)"
+                    ondrop="saveTaskDrop(event, 'awaitFeedback')">
                 </div>
             </div>
             <div class="columns">
                 <div class="column-head">
                     <h2>Done</h2>
                 </div>
-                <div class="task-section" id="done" data-status="done"
-                    ondragover="allowDrop(event)" ondrop="saveTaskDrop(event, 'done')">
+                <div class="task-section" id="done" data-status="done" ondragover="allowDrop(event)"
+                    ondrop="saveTaskDrop(event, 'done')">
                 </div>
             </div>
         </section>
@@ -81,7 +83,7 @@
             Task deleted
         </div>
     </main>
-    <script src="../js/dialog.js"></script>
+    <script src="../js/boardDialog.js"></script>
     <script src="../js/board.js"></script>
 </body>
 

@@ -137,19 +137,6 @@ function getAssignedUsers(task) {
 }
 
 /**
- * Builds the assigned-user markup for the task dialog.
- * @param {Task} task - The task with assigned user ids.
- * @returns {string}
- */
-function getDialogAssignedUsers(task) {
-    return task.assignedTo.map(id => {
-        const user = boardUsers.find(contact => contact.id === id);
-        if (!user) return '';
-        return getDialogAssignedUserTemplate(getAssignedUser(id), escapeHtml(user.name));
-    }).join('');
-}
-
-/**
  * Builds avatar markup for an assigned user, if found.
  * @param {string} id - The assigned user's id.
  * @returns {string}

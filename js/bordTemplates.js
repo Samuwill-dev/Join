@@ -11,7 +11,12 @@
 function getTaskTemplate(task, taskTitle, taskCategory, taskDescription, subtaskTemplate, assignedUsersTemplate) {
     return `
         <article class="task" draggable="true" data-task-id="${task.id}" ondragstart="startDragging(event)" ondragend="finishDragging()" onclick="openDialog(this.dataset.taskId)">
-            ${taskCategory}
+            <div class="task-head">
+                ${taskCategory}
+                <img class="responsive-task-move" src="../assets/icons/responsiveUpDown.svg" alt="Move task"
+                    role="button" tabindex="0" aria-haspopup="dialog" aria-controls="taskMoveMenu" aria-expanded="false"
+                    onclick="toggleTaskMoveDialog(event, this)" onkeydown="handleTaskMoveKeydown(event, this)">
+            </div>
             <h3>${taskTitle}</h3>
             ${taskDescription}
             ${subtaskTemplate}
@@ -92,6 +97,12 @@ function getAssignedUserTemplate(color, name, initials) {
     `;
 }
 
+/**
+ * Returns the HTML for one assigned user in the task dialog.
+ * @param {string} avatar - The user's avatar markup.
+ * @param {string} name - The escaped user name.
+ * @returns {string}
+ */
 function getDialogAssignedUserTemplate(avatar, name) {
     return `
         <div class="dialog-assigned-user">
@@ -101,22 +112,39 @@ function getDialogAssignedUserTemplate(avatar, name) {
     `;
 }
 
-function getDialogSubtasksTemplate(subtasks) {
-    if (!subtasks.length) return '<li>No subtasks</li>';
-    return subtasks.map((subtask, index) => `
+/**
+ * Returns the HTML for one subtask in the task dialog.
+ * @param {string} title - The escaped subtask title.
+ * @param {number} index - The subtask index.
+ * @param {string} checked - The checked attribute, if applicable.
+ * @returns {string}
+ */
+function getDialogSubtaskTemplate(title, index, checked) {
+    return `
         <li>
             <label>
                 <input type="checkbox" data-subtask-index="${index}"
-                    ${subtask.done ? 'checked' : ''} onchange="toggleDialogSubtask(this)">
-                ${escapeHtml(subtask.title)}
+                    ${checked} onchange="toggleDialogSubtask(this)">
+                ${title}
             </label>
         </li>
-    `).join('');
+    `;
 }
 
-function getDialogTemplate(task, displayData) {
-    const priority = task.priority || TASK_PRIORITY.medium;
-    const priorityLabel = priority[0].toUpperCase() + priority.slice(1);
+/**
+ * Returns the empty subtask state for the task dialog.
+ * @returns {string}
+ */
+function getDialogEmptySubtasksTemplate() {
+    return '<li>No subtasks</li>';
+}
+
+/**
+ * Returns the HTML for the task details dialog.
+ * @param {Object} displayData - Prepared and escaped dialog display values.
+ * @returns {string}
+ */
+function getDialogTemplate(displayData) {
     return `
         <div class="task-dialog-content">
             <div class="task-dialog-header">
@@ -137,8 +165,8 @@ function getDialogTemplate(task, displayData) {
                         <td>Priority:</td>
                         <td>
                             <span class="task-dialog-priority">
-                                ${escapeHtml(priorityLabel)}
-                                <span class="task-priority-icon priority-${priority}" aria-hidden="true"></span>
+                                ${displayData.priorityLabel}
+                                <span class="task-priority-icon priority-${displayData.priority}" aria-hidden="true"></span>
                             </span>
                         </td>
                     </tr>
@@ -146,12 +174,12 @@ function getDialogTemplate(task, displayData) {
             </table>
             <section class="task-dialog-section">
                 <h3>Assigned To:</h3>
-                <div class="dialog-assigned-users">${displayData.assignedUsers || 'No users assigned'}</div>
+                <div class="dialog-assigned-users">${displayData.assignedUsers}</div>
             </section>
             <section class="task-dialog-section">
                 <h3>Subtasks:</h3>
                 ${displayData.subtaskProgress}
-                <ul class="dialog-subtasks">${getDialogSubtasksTemplate(task.subtasks)}</ul>
+                <ul class="dialog-subtasks">${displayData.subtasks}</ul>
             </section>
             <div class="task-dialog-actions">
                 <button class="task-dialog-action" type="button" onclick="deleteDialogTask()">
@@ -160,5 +188,35 @@ function getDialogTemplate(task, displayData) {
                 <span><img src="../assets/icons/edit.svg" alt="">Edit</span>
             </div>
         </div>
+    `;
+}
+
+/**
+ * Returns the heading and options for the task move dialog.
+ * @param {string} options - The task status option markup.
+ * @returns {string}
+ */
+function getTaskMoveMenuTemplate(options) {
+    return `
+        <h2 class="task-move-title">Move to</h2>
+        ${options}
+    `;
+}
+
+/**
+ * Returns the HTML for one task move option.
+ * @param {string} status - The destination status.
+ * @param {string} label - The destination label.
+ * @param {string} directionClass - The class for a downward arrow, if needed.
+ * @returns {string}
+ */
+function getTaskMoveOptionTemplate(status, label, directionClass) {
+    return `
+        <button type="button" class="task-move-option" data-status="${status}"
+            onclick="moveTaskToStatus(this.closest('#taskMoveMenu').dataset.taskId, this.dataset.status)">
+            <img class="task-move-direction ${directionClass}"
+                src="../assets/icons/arrow_upward.svg" alt="" aria-hidden="true">
+            <span>${label}</span>
+        </button>
     `;
 }

@@ -23,7 +23,7 @@ main.content {
 .search-task {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     width: 300px;
     height: 48px;
     padding: 0 14px;
@@ -90,6 +90,68 @@ main.content {
     padding: 0;
     box-sizing: border-box;
     border-radius: 16px;
+}
+
+.task-head {
+    display: flex;
+    justify-content: space-between
+}
+
+.responsive-task-move {
+    display: none;
+    cursor: pointer;
+    
+}
+
+.task-move-menu {
+    position: fixed;
+    z-index: 1003;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 10px 8px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: var(--sidebar-bg);
+}
+
+.task-move-title {
+    margin: 10px 0 10px 18px;
+    color: var(--color-white);
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.task-move-menu .task-move-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    min-height: 62px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--color-white);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.1;
+    text-align: left;
+    cursor: pointer;
+}
+
+.task-move-direction {
+    flex: 0 0 36px;
+    height: 25px;
+    margin-left: -5px;
+}
+
+.task-move-direction-down {
+    transform: rotate(180deg);
+}
+
+.task-move-menu .task-move-option:not(:disabled):hover,
+.task-move-menu .task-move-option:not(:disabled):focus-visible {
+    background: var(--active);
 }
 
 .task-section::-webkit-scrollbar {
@@ -183,7 +245,7 @@ main.content {
     margin-top: 16px;
     font-size: 18px;
     white-space: nowrap;
-    margin-left: 20px;
+    
 }
 
 .progress-bar {
@@ -487,6 +549,10 @@ dialog::backdrop {
         padding: 24px 24px 100px;
         max-width: none;
         overflow: visible;
+    }
+
+    .responsive-task-move {
+        display: block;
     }
 }
 
