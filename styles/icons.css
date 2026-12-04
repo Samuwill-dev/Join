@@ -54,6 +54,7 @@
   background-color: #ffffff;
   filter: drop-shadow(0 0 4px #00000066);
   cursor: pointer;
+  gap: 8px;
 }
 .priority-button-medium {
   width: 156px;
@@ -64,6 +65,7 @@
   background-color: #ffffff;
   filter: drop-shadow(0 0 4px #00000066);
   cursor: pointer;
+  gap: 8px;
 }
 
 .priority-button-urgent {
@@ -75,6 +77,7 @@
   background-color: #ffffff;
   filter: drop-shadow(0 0 4px #00000066);
   cursor: pointer;
+  gap: 8px;
 }
 
 @media (max-width: 470px) {
