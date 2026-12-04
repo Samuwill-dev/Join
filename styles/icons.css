@@ -45,5 +45,51 @@
   box-shadow: none;
 }
 
+.priority-button-low {
+  width: 156px;
+  height: 56px;
+  font-size: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  filter: drop-shadow(0 0 4px #00000066);
+  cursor: pointer;
+}
+.priority-button-medium {
+  width: 156px;
+  height: 56px;
+  font-size: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  filter: drop-shadow(0 0 4px #00000066);
+  cursor: pointer;
+}
+
+.priority-button-urgent {
+  width: 156px;
+  height: 56px;
+  font-size: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  filter: drop-shadow(0 0 4px #00000066);
+  cursor: pointer;
+}
+
+@media (max-width: 470px) {
+  .priority-button-low,
+  .priority-button-medium,
+  .priority-button-urgent {
+    width: 121px;
+    height: 41px;
+    font-size: 16px;
+    font-weight: 400;
+    padding: 0;
+    gap: 4px;
+  }
+}
+
+
 
 
