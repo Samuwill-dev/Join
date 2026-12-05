@@ -552,6 +552,15 @@ dialog::backdrop {
     }
 }
 
+@media (max-width: 1050px){
+    .create-task-dialog .form-section {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    gap:0;
+}
+}
+
 @media (max-width: 1025px) {
     .board {
         display: flex;
@@ -604,7 +613,7 @@ dialog::backdrop {
     }
 }
 
-@media (max-width: 900px) {
+/*@media (max-width: 900px) {
     .create-task-dialog .form-section {
         flex-direction: column;
         gap: 24px;
@@ -633,7 +642,7 @@ dialog::backdrop {
     .create-task-dialog .form-section-footer-buttons {
         position: static;
     }
-}
+}*/
 
 @media (max-width: 750px) {
     .board-header {

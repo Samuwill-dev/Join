@@ -80,6 +80,28 @@
   gap: 8px;
 }
 
+.separator-bottom-dialog {
+  width: 1px;
+  height: 424px;
+  background-color: #686868;
+  flex-shrink: 0;
+}
+
+.form-section-right-dialog {
+  width: 440px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.form-section-left-dialog {
+  width: 440px;
+  height: 424px;
+  margin: 0 auto;
+}
+
 @media (max-width: 470px) {
   .priority-button-low,
   .priority-button-medium,
@@ -93,6 +115,8 @@
   }
 }
 
-
-
-
+@media (max-width: 1050px) {
+  .separator-bottom-dialog {
+    display: none;
+  }
+}

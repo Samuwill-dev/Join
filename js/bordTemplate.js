@@ -8,13 +8,13 @@ function createBoardTemplate() {
 
 function getaddTaskTemplate() {
     return `
-    <section class="add-task-form">
+    <section class="add-task-form-dialog">
           <section class="form-section-header">
             <h1>Add Task</h1>
           </section>
 
           <form class="form-section" id="addTaskForm" novalidate>
-            <section class="form-section-left">
+            <section class="form-section-left-dialog">
               <div class="form-group-title">
                 <span>
                 Title <span class="form-section-footer-required-star">*</span>
@@ -54,8 +54,8 @@ function getaddTaskTemplate() {
               </div>
             </section>
 
-            <div class="separator-bottom"></div>
-            <section class="form-section-right">
+            <div class="separator-bottom-dialog"></div>
+            <section class="form-section-right-dialog">
               <section class="form-group-title">
                 Priority
                 <div class="form-group-priority">
