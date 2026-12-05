@@ -613,6 +613,17 @@ dialog::backdrop {
     }
 }
 
+@media (max-width: 1050px) {
+    .create-task-dialog .form-section-footer-buttons {
+    position: fixed;
+    background: transparent;
+    bottom: 80px;
+    z-index: 10;
+    right: 43px;
+    width: 200px;
+}
+}
+
 /*@media (max-width: 900px) {
     .create-task-dialog .form-section {
         flex-direction: column;

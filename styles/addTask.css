@@ -3,6 +3,17 @@
   padding-left: 117px;
   padding-right: 96px;
 }
+.form-section-header {
+  width: 298px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-section-header-title {
+  font-size: 48px;
+  font-weight: 700;
+}
 
 .form-section {
   width: 976px;
