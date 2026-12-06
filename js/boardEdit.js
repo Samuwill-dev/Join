@@ -37,9 +37,15 @@ function fillEditTaskForm(task) {
 function fillEditTextFields(task) {
     document.getElementById('taskTitle').value = task.title || '';
     document.getElementById('taskDescription').value = task.description || '';
-    document.getElementById('taskDueDate').value = task.dueDate || '';
-    updateDueDateColor();
+    document.getElementById('taskDueDate').value = formatEditDueDate(task.dueDate);
     selectPriority(task.priority || TASK_PRIORITY.medium);
+}
+
+
+function formatEditDueDate(dueDate) {
+    if (!dueDate) return '';
+    const [year, month, day] = dueDate.split('-');
+    return year && month && day ? `${day}/${month}/${year}` : dueDate;
 }
 
 
@@ -78,6 +84,6 @@ async function saveTaskFormValues(values) {
 function getTaskDueDateError(dueDate) {
     if (!editTaskId) return getDueDateError(dueDate);
     const task = findTaskById(editTaskId);
-    if (task?.dueDate === dueDate) return dueDate ? '' : 'This field is required';
+    if (task?.dueDate === convertDueDate(dueDate)) return dueDate ? '' : 'This field is required';
     return getDueDateError(dueDate);
 }
