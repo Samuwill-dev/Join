@@ -12,7 +12,7 @@ async function openEditTaskDialog(taskId) {
     const detailDialog = document.getElementById('taskDialog');
     if (detailDialog.open) detailDialog.close();
     const dialog = document.getElementById('createTaskDialog');
-    document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
+    document.getElementById('createTaskTemplate').innerHTML = getAddTaskTemplate();
     document.querySelector('.form-section-header h1').textContent = 'Edit Task';
     document.querySelector('.form-section-footer-button').innerHTML =
         'Ok <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/>';
