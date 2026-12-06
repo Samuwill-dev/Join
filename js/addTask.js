@@ -10,6 +10,7 @@ let newTaskStatus = TASK_STATUS.todo;
  * @param {string} [status] - The column of the new task, "todo" if missing.
  */
 function initAddTask(status) {
+    isSavingTask = false;
     newTaskStatus = TASK_STATUS.todo;
     if (status) newTaskStatus = status;
     selectPriority(TASK_PRIORITY.medium);
@@ -104,7 +105,7 @@ function areRequiredFieldsFilled() {
 
 
 /**
- * Runs when the form is sent. Checks the inputs, saves the task once and opens the board.
+ * Runs when the form is sent. Checks the inputs, saves the task once and shows the popup.
  * @param {SubmitEvent} event - The submit event of the form.
  */
 async function handleAddTaskSubmit(event) {
@@ -115,10 +116,25 @@ async function handleAddTaskSubmit(event) {
     setTaskSaving(true);
     try {
         await addTask(values);
-        gotoBoard();
+        finishAddTask();
     } catch (error) {
         console.error('Task could not be saved:', error);
         setTaskSaving(false);
+    }
+}
+
+
+/**
+ * Shows the popup "Task added to board". On the add task page the board opens afterwards.
+ * In the dialog on the board, the dialog closes and the board shows the new task.
+ */
+function finishAddTask() {
+    showPopup('taskPopup', POPUP_DURATION);
+    if (document.getElementById('createTaskDialog')) {
+        closeCreateTaskDialog();
+        renderBoard();
+    } else {
+        setTimeout(gotoBoard, POPUP_DURATION);
     }
 }
 

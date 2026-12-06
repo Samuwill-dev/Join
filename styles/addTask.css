@@ -690,6 +690,21 @@
   }
 }
 
+/* popup */
+
+.task-popup {
+  justify-content: space-between;
+  gap: 16px;
+  width: 326px;
+  max-width: calc(100vw - 32px);
+  padding: 0 30px;
+}
+
+.task-popup img {
+  width: 30px;
+  height: 30px;
+}
+
 /* flexible layout
    TODO: Mein Vorschlag für später: Felder flexibel statt fester Breiten, zwei Spalten bis 769px, darunter eine Spalte.
    Überschreibt die Responsive-Regeln weiter oben (1377px, 602px, 470px).
