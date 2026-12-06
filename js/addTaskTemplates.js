@@ -28,11 +28,16 @@ function getAssignedEmptyTemplate() {
 
 /**
  * Returns the HTML for the avatar of an assigned contact below the field.
- * @param {{name: string, color: string}} contact - The assigned contact.
- * @returns {string} The HTML of the avatar.
+ * A click on it removes the contact again.
+ * @param {{id: string, name: string, color: string}} contact - The assigned contact.
+ * @returns {string} The HTML of the avatar button.
  */
 function getAssignedAvatarTemplate(contact) {
-    return `<span class="assigned-avatar" style="background-color: ${contact.color}" title="${contact.name}">${getInitials(contact.name)}</span>`;
+    return `
+        <button class="assigned-avatar assigned-avatar-remove" type="button" style="background-color: ${contact.color}"
+            title="Remove ${contact.name}" aria-label="Remove ${contact.name}" onclick="removeAssignedContact('${contact.id}')">
+            ${getInitials(contact.name)}
+        </button>`;
 }
 
 
