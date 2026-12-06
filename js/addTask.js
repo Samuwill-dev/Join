@@ -28,22 +28,24 @@ async function initAddTask(status) {
 
 
 /**
- * Blocks days in the past and opens the calendar on a click anywhere in the field.
+ * Lets the user type the due date as "dd/mm/yyyy". The slashes are added while typing.
  */
 function initDueDate() {
-    const dueDate = document.getElementById('taskDueDate');
-    dueDate.min = getDateInDays(0);
-    dueDate.addEventListener('click', () => dueDate.showPicker());
-    dueDate.addEventListener('input', updateDueDateColor);
+    document.getElementById('taskDueDate').addEventListener('input', formatDueDateInput);
 }
 
 
 /**
- * Shows the date in black once a date is chosen. "dd.mm.yyyy" stays grey like a placeholder.
+ * Keeps only digits and adds the slashes, e.g. "30112026" becomes "30/11/2026".
+ * Needed on phones, because the number keyboard has no slash.
  */
-function updateDueDateColor() {
-    const dueDate = document.getElementById('taskDueDate');
-    dueDate.classList.toggle('has-date', dueDate.value !== '');
+function formatDueDateInput() {
+    const input = document.getElementById('taskDueDate');
+    const digits = input.value.replace(/\D/g, '').slice(0, 8);
+    let text = digits.slice(0, 2);
+    if (digits.length > 2) text += '/' + digits.slice(2, 4);
+    if (digits.length > 4) text += '/' + digits.slice(4);
+    input.value = text;
 }
 
 
@@ -99,7 +101,6 @@ function handleAddTaskReset() {
     resetSubtasks();
     resetCategory();
     setTimeout(updateCreateButton);
-    setTimeout(updateDueDateColor);
 }
 
 
@@ -144,6 +145,7 @@ async function handleAddTaskSubmit(event) {
     if (isSavingTask) return;
     const values = getTaskValues();
     if (!validateTask(values)) return;
+    values.dueDate = convertDueDate(values.dueDate);
     setTaskSaving(true);
     try {
         if (typeof saveTaskFormValues === 'function') {
@@ -209,7 +211,7 @@ function getTaskValues() {
     return {
         title: document.getElementById('taskTitle').value.trim(),
         description: document.getElementById('taskDescription').value.trim(),
-        dueDate: document.getElementById('taskDueDate').value,
+        dueDate: document.getElementById('taskDueDate').value.trim(),
         priority: selectedPriority,
         category: document.getElementById('taskCategory').value,
         status: newTaskStatus,
@@ -259,11 +261,30 @@ function getRequiredError(value) {
 /**
  * Returns the error message for the due date. Days in the past are not allowed.
  * Dates as "YYYY-MM-DD" can be compared like normal text.
- * @param {string} dueDate - The due date as "YYYY-MM-DD", or "".
+ * @param {string} dueDate - The due date as typed, e.g. "30/11/2026", or "".
  * @returns {string} The error message or "".
  */
 function getDueDateError(dueDate) {
     if (!dueDate) return 'This field is required';
-    if (dueDate < getDateInDays(0)) return 'Please choose today or a later date.';
+    const isoDate = convertDueDate(dueDate);
+    if (!isoDate) return 'Please enter a valid date as dd/mm/yyyy.';
+    if (isoDate < getDateInDays(0)) return 'Please choose today or a later date.';
     return '';
+}
+
+
+/**
+ * Turns "30/11/2026" into "2026-11-30", the format of the tasks in Firebase.
+ * Returns "" if the text is no real date, e.g. "31/02/2026".
+ * @param {string} text - The date as "dd/mm/yyyy".
+ * @returns {string} The date as "YYYY-MM-DD", or "".
+ */
+function convertDueDate(text) {
+    const match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!match) return '';
+    const day = Number(match[1]);
+    const month = Number(match[2]);
+    const date = new Date(Number(match[3]), month - 1, day);
+    if (date.getDate() !== day || date.getMonth() !== month - 1) return '';
+    return match[3] + '-' + match[2] + '-' + match[1];
 }

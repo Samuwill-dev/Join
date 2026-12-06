@@ -91,15 +91,9 @@
   border: 1px solid #686868;
   font-family: inherit;
   font-size: 20px;
-  color: #686868;
+  color: var(--color-black);
   background: #ffffff url("../assets/icons/calendar.svg") no-repeat right 16px center;
   padding-left: 16px;
-  cursor: pointer;
-}
-
-.form-group-text-date::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  cursor: pointer;
 }
 
 .separator-bottom {
@@ -161,6 +155,7 @@
 /* fields */
 
 .form-group-text::placeholder,
+.form-group-text-date::placeholder,
 .form-group-textarea::placeholder,
 .subtask-input::placeholder {
   color: #686868;
@@ -170,10 +165,6 @@
 .assigned-input::placeholder {
   color: var(--color-black);
   opacity: 1;
-}
-
-.form-group-text-date.has-date {
-  color: var(--color-black);
 }
 
 .form-group-text:focus,
