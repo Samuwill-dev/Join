@@ -64,6 +64,8 @@ dialog::backdrop {
     flex-wrap: wrap;
     justify-content: flex-end;
     height: auto;
+    padding: 0;
+    background-color: transparent;
 }
 
 .task-deleted-notice {
