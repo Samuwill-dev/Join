@@ -25,7 +25,7 @@
     <script src="../js/contactView.js"></script>
 </head>
 
-<body class="app-layout" onload="requireLogin(); includeHTML(); initContactOverlay(); initContactView(); refreshContacts()">
+<body class="app-layout" onload="requireLogin(); includeHTML().finally(refreshContacts); initContactOverlay(); initContactView()">
     <div class="shared-template" w3-include-html="../templates/template.html" data-active-page="contacts"></div>
     <main class="contacts-page" id="contactsPage">
         <section class="contact-list">
@@ -52,6 +52,7 @@
         </section>
 
         <div class="popup contact-popup" id="contactPopup" role="status">Contact successfully created</div>
+        <div class="popup contact-popup" id="contactDeletedPopup" role="status">Contact successfully deleted</div>
     </main>
 
     <dialog id="contactOverlay" class="contact-overlay">

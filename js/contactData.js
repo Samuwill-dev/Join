@@ -71,7 +71,11 @@ async function renderContactlist() {
  * Loads the contact list and shows it. Called when the contacts page opens.
  */
 async function refreshContacts() {
-    await renderContactlist();
+    try {
+        await renderContactlist();
+    } catch (error) {
+        showErrorToast('Contacts could not be loaded. Please reload the page.');
+    }
 }
 
 /**
@@ -79,12 +83,16 @@ async function refreshContacts() {
  * @param {string} id - The id of the contact to show.
  */
 async function selectContact(id) {
-    const contacts = await loadContacts();
-    selectedContact = contacts.find(contact => contact.id === id) || null;
-    if (!selectedContact) return;
-    document.getElementById('contactDetails').innerHTML = getContactDetailsTemplate(selectedContact);
-    showContactDetails();
-    await renderContactlist();
+    try {
+        const contacts = await loadContacts();
+        selectedContact = contacts.find(contact => contact.id === id) || null;
+        if (!selectedContact) return;
+        document.getElementById('contactDetails').innerHTML = getContactDetailsTemplate(selectedContact);
+        showContactDetails();
+        await renderContactlist();
+    } catch (error) {
+        showErrorToast('Contact could not be loaded. Please try again.');
+    }
 }
 
 /**
@@ -92,19 +100,29 @@ async function selectContact(id) {
  * @param {string} id - The id of the contact to edit.
  */
 async function editContact(id) {
-    const contacts = await loadContacts();
-    const contact = contacts.find(item => item.id === id);
-    if (contact) openEditContactOverlay(contact);
+    try {
+        const contacts = await loadContacts();
+        const contact = contacts.find(item => item.id === id);
+        if (contact) openEditContactOverlay(contact);
+    } catch (error) {
+        showErrorToast('Contact could not be loaded. Please try again.');
+    }
 }
 
 /**
- * Deletes a contact, clears its details and shows the updated list.
+ * Deletes a contact, clears its details, shows a short confirmation and the updated list.
  * @param {string} id - The id of the contact to delete.
  */
 async function deleteContact(id) {
-    await removeContact(id);
+    try {
+        await removeContact(id);
+    } catch (error) {
+        showErrorToast('Contact could not be deleted. Please try again.');
+        return;
+    }
     selectedContact = null;
     document.getElementById('contactDetails').innerHTML = '';
     hideContactDetails();
-    await renderContactlist();
+    showPopup('contactDeletedPopup', POPUP_DURATION);
+    await refreshContacts();
 }
