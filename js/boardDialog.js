@@ -11,11 +11,7 @@ const TASK_STATUS_LABELS = {
 
 function openDialog(taskId) {
     const task = findTaskById(taskId);
-    if (!task) {
-        console.error('Task not found:', taskId);
-        return;
-    }
-
+    if (!task) return;
     renderDialog(task).showModal();
 }
 
@@ -28,7 +24,7 @@ async function toggleDialogSubtask(checkbox) {
     const subtaskIndex = Number(checkbox.dataset.subtaskIndex);
     const task = findTaskById(taskId);
     if (!isValidSubtaskIndex(task, subtaskIndex)) {
-        console.error('Cannot update subtask:', taskId, subtaskIndex);
+        checkbox.checked = !checkbox.checked;
         return;
     }
     checkbox.disabled = true;
@@ -117,10 +113,7 @@ function closeDialog() {
 async function deleteDialogTask() {
     const dialog = document.getElementById('taskDialog');
     const taskId = dialog.dataset.taskId;
-    if (!taskId) {
-        console.error('Cannot delete task: no task ID in dialog.');
-        return;
-    }
+    if (!taskId) return;
     const isDeleted = await tryDeleteTask(taskId);
     if (!isDeleted) return;
     dialog.close();
@@ -166,10 +159,7 @@ function toggleTaskMoveDialog(event, anchor) {
     if (isSameAnchor) return;
     const taskId = anchor.closest('.task')?.dataset.taskId;
     const task = findTaskById(taskId);
-    if (!task || !task.id) {
-        console.error('Cannot open task move menu: task not found.', taskId);
-        return;
-    }
+    if (!task) return;
     openTaskMoveMenu(anchor, task, task.id);
 }
 
@@ -250,10 +240,7 @@ function closeTaskMoveMenu() {
 
 async function moveTaskToStatus(taskId, status) {
     const task = findTaskById(taskId);
-    if (!isValidTaskMove(task, status)) {
-        console.error('Cannot move task: task or destination status is invalid.', taskId, status);
-        return;
-    }
+    if (!isValidTaskMove(task, status)) return;
     const updates = getTaskMoveOrderUpdates(task, status);
     if (!updates.length) {
         closeTaskMoveMenu();
@@ -269,7 +256,7 @@ async function moveTaskToStatus(taskId, status) {
  * @returns {boolean} True if the task can be moved.
  */
 function isValidTaskMove(task, status) {
-    if (!task || !task.id) return false;
+    if (!task) return false;
     return Object.values(TASK_STATUS).includes(status);
 }
 
