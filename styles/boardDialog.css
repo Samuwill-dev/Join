@@ -61,8 +61,6 @@ dialog::backdrop {
 
 .create-task-dialog .form-section-footer-buttons {
     position: static;
-    flex-wrap: wrap;
-    justify-content: flex-end;
     height: auto;
     padding: 0;
     background-color: transparent;

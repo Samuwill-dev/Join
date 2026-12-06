@@ -10,7 +10,7 @@ let boardContacts = [];
  */
 async function openAddTaskDialog(status) {
     const dialog = document.getElementById('createTaskDialog');
-    document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
+    document.getElementById('createTaskTemplate').innerHTML = getAddTaskTemplate();
     document.getElementById('taskPopupText').textContent = 'Task added to board';
     document.querySelector('.form-section-header h1').textContent = 'Add Task';
     document.querySelector('.form-section-footer-button').innerHTML =
