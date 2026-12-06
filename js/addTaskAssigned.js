@@ -140,6 +140,18 @@ function toggleAssignedContact(id, button) {
 
 
 /**
+ * Removes an assigned contact when its avatar below the field is clicked.
+ * The list is drawn again, so the check mark disappears there too.
+ * @param {string} id - The id of the contact.
+ */
+function removeAssignedContact(id) {
+    assignedContactIds.splice(assignedContactIds.indexOf(id), 1);
+    renderAssignedAvatars();
+    renderAssignedList();
+}
+
+
+/**
  * Shows the avatars of the assigned contacts below the field.
  * If there are too many, the rest is shown as "+3".
  */

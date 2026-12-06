@@ -173,7 +173,7 @@ function finishAddTask() {
             if (wasEditing) openDialog(editTaskId);
         });
     } else {
-        setTimeout(gotoBoard, POPUP_DURATION);
+        setTimeout(goToBoard, POPUP_DURATION);
     }
 }
 

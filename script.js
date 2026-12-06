@@ -14,7 +14,7 @@ function goBack(fallbackPage) {
 }
 
 
-function gotoBoard() {
+function goToBoard() {
     window.location.href = '../html/board.html';
 }
 

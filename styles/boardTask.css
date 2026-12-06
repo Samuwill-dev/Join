@@ -39,6 +39,14 @@
     line-height: 1.2;
 }
 
+.task .task-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
 .subtask-section {
     display: flex;
     align-items: center;
@@ -87,7 +95,7 @@
 }
 
 .task-priority-icon.priority-low {
-    background-image: url('../assets/icons/Prio baja.svg');
+    background-image: url('../assets/icons/low.svg');
 }
 
 .assigned-users {

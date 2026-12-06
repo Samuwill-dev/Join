@@ -228,7 +228,7 @@ function getTaskMoveOptionTemplate(status, label, directionClass) {
         <button type="button" class="task-move-option" data-status="${status}"
             onclick="moveTaskToStatus(this.closest('#taskMoveMenu').dataset.taskId, this.dataset.status)">
             <img class="task-move-direction ${directionClass}"
-                src="../assets/icons/arrow_upward.svg" alt="" aria-hidden="true">
+                src="../assets/icons/arrowUpward.svg" alt="" aria-hidden="true">
             <span>${label}</span>
         </button>
     `;
