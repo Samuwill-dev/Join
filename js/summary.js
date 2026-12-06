@@ -14,7 +14,7 @@ async function initSummary() {
         renderSummaryCounts(tasks);
         renderSummaryDeadline(tasks);
     } catch (error) {
-        console.error('Summary could not be loaded:', error);
+        showErrorToast('Tasks could not be loaded. Please reload the page.');
     }
 }
 

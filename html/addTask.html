@@ -39,8 +39,7 @@
     class="app-layout"
     onload="
       requireLogin();
-      includeHTML();
-      initAddTask();
+      includeHTML().finally(initAddTask);
     "
   >
     <div

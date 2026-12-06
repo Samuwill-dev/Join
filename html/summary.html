@@ -21,6 +21,7 @@
     <script src="../js/pageHeaderTemplate.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/taskData.js"></script>
+    <script src="../js/formHelpers.js"></script>
     <script src="../js/summary.js"></script>
     <script src="../script.js"></script>
   </head>
@@ -29,8 +30,7 @@
     class="app-layout"
     onload="
       requireLogin();
-      includeHTML();
-      initSummary();
+      includeHTML().finally(initSummary);
     "
   >
     <div

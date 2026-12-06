@@ -33,7 +33,7 @@ async function renderBoard() {
         await loadBoardData();
         Object.values(TASK_STATUS).forEach(renderColumn);
     } catch (error) {
-        console.error('Board could not be loaded:', error);
+        showErrorToast('Tasks could not be loaded. Please reload the page.');
     }
 }
 
