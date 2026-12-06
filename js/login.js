@@ -255,12 +255,40 @@ async function createAccount(values) {
             showFieldError('signupEmail', 'This email is already registered.');
             return false;
         }
-        await addUser({ name: capitalizeName(values.name), email: values.email, password: values.password, color: getRandomColor() });
+        await saveAccount(values);
         return true;
     } catch (error) {
         showFieldError('signupConfirm', 'Sign up failed. Please try again later.');
         return false;
     }
+}
+
+
+/**
+ * Saves the new user for the login and also as contact, so the user can be assigned to tasks.
+ * User and contact get the same color.
+ * @param {{name: string, email: string, password: string}} values - The form values.
+ */
+async function saveAccount(values) {
+    const name = capitalizeName(values.name);
+    const color = getRandomColor();
+    await addUser({ name: name, email: values.email, password: values.password, color: color });
+    if (await hasContactWithEmail(values.email)) return;
+    await addContact({ name: name, email: values.email, phone: '', color: color });
+}
+
+
+/**
+ * Checks if a contact with this email already exists, e.g. added by someone else before.
+ * @param {string} email - The email to look for.
+ * @returns {Promise<boolean>} True if a contact has this email.
+ */
+async function hasContactWithEmail(email) {
+    const contacts = await loadContacts();
+    for (const contact of contacts) {
+        if (contact.email.toLowerCase() === email.toLowerCase()) return true;
+    }
+    return false;
 }
 
 
