@@ -17,6 +17,7 @@ function initAddTask(status) {
     initDueDate();
     initAssignedTo();
     initSubtasks();
+    initCategory();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
     document.getElementById('addTaskForm').addEventListener('reset', handleAddTaskReset);
     clearErrorsOnInput(REQUIRED_TASK_FIELDS);
@@ -50,8 +51,21 @@ function updateDueDateColor() {
  */
 function initErrorsOnBlur() {
     for (const id of REQUIRED_TASK_FIELDS) {
-        document.getElementById(id).addEventListener('blur', () => checkRequiredField(id));
+        document.getElementById(id).addEventListener('blur', (event) => checkRequiredFieldOnBlur(event, id));
     }
+}
+
+
+/**
+ * Checks a required field when it loses the focus.
+ * No check while the focus only moves inside the same field, e.g. into the category list.
+ * @param {FocusEvent} event - The blur event of the field.
+ * @param {string} id - The id of the field.
+ */
+function checkRequiredFieldOnBlur(event, id) {
+    const group = event.target.closest('.input-group');
+    if (group.contains(event.relatedTarget)) return;
+    checkRequiredField(id);
 }
 
 
@@ -78,6 +92,7 @@ function handleAddTaskReset() {
     selectPriority(TASK_PRIORITY.medium);
     resetAssignedTo();
     resetSubtasks();
+    resetCategory();
     setTimeout(updateCreateButton);
     setTimeout(updateDueDateColor);
 }
