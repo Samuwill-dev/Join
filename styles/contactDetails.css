@@ -1,0 +1,254 @@
+/* headline */
+
+.contacts-headline {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.contacts-headline h1 {
+    margin: 0;
+    font-size: 61px;
+    font-weight: 700;
+}
+
+.contacts-headline-line {
+    width: 3px;
+    height: 59px;
+    background-color: var(--color-blue);
+}
+
+.contacts-headline p {
+    font-size: 27px;
+    color: var(--sidebar-bg);
+}
+
+/* contact details */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    margin-top: 32px;
+}
+
+.contact-details-head {
+    display: flex;
+    align-items: center;
+    gap: 54px;
+}
+
+.contact-details-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border: 3px solid var(--color-white);
+    border-radius: 50%;
+    box-shadow: 0 0 4px var(--color-contact-avatar-shadow);
+    color: var(--color-white);
+    font-size: 47px;
+    font-weight: 500;
+}
+
+.contact-details-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-details-title h2 {
+    margin: 0;
+    font-size: 47px;
+    font-weight: 500;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.contact-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--sidebar-bg);
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-action:hover {
+    color: var(--color-blue);
+}
+
+.contact-action-icon {
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+}
+
+.icon-edit {
+    mask: url('../assets/icons/edit.svg') no-repeat center;
+}
+
+.icon-delete {
+    mask: url('../assets/icons/delete.svg') no-repeat center;
+}
+
+.contact-details h3 {
+    padding: 27px 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.contact-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-details-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.contact-details-info .contact-email + h4 {
+    margin-top: 7px;
+}
+
+.contact-phone {
+    font-size: 20px;
+}
+
+/* back and options button, only visible on mobile */
+
+.contact-more-btn {
+    display: none;
+}
+
+.contact-back-btn {
+    display: none;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* success popup */
+
+.contact-popup {
+    position: absolute;
+    top: auto;
+    left: 504px; /* width of the contact list + padding of the details */
+    bottom: 149px;
+    transform: translateX(100vw);
+    transition: transform 400ms ease-in-out;
+}
+
+.contact-popup.popup-visible {
+    transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+    .contact-open .contact-more-btn {
+        display: inline-flex;
+    }
+
+    .contact-more-btn img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contact-back-btn {
+        position: absolute;
+        top: 40px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 56px;
+    }
+
+    .contacts-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .contacts-headline h1 {
+        font-size: 47px;
+    }
+
+    .contacts-headline-line {
+        order: 1;
+        width: 90px;
+        height: 3px;
+    }
+
+    .contacts-headline p {
+        font-size: 20px;
+    }
+
+    .contact-details-head {
+        gap: 16px;
+    }
+
+    .contact-details-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 27px;
+    }
+
+    .contact-details-title h2 {
+        font-size: 36px;
+    }
+
+    .contact-actions {
+        position: fixed;
+        right: 16px;
+        bottom: 176px;
+        z-index: 1;
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px;
+        border-radius: 20px 20px 0 20px;
+        background-color: var(--color-white);
+        box-shadow: 0 4px 8px var(--color-contact-avatar-shadow);
+    }
+
+    .contact-menu-open .contact-actions {
+        display: flex;
+    }
+
+    .contact-action {
+        height: 40px;
+        padding: 0 16px;
+    }
+
+    .contact-details h3 {
+        padding: 16px 0;
+    }
+
+    .contact-phone {
+        font-size: 16px;
+    }
+
+    .contact-popup {
+        position: fixed;
+        left: 50%;
+        bottom: 184px;
+        transform: translate(-50%, 100vh);
+    }
+
+    .contact-popup.popup-visible {
+        transform: translate(-50%, 0);
+    }
+}
