@@ -89,7 +89,7 @@ function getDialogDisplayData(task) {
 
 function getDialogAssignedUsers(task) {
     return task.assignedTo.map(id => {
-        const user = boardUsers.find(contact => contact.id === id);
+        const user = boardContacts.find(contact => contact.id === id);
         if (!user) return '';
         return getDialogAssignedUserTemplate(getAssignedUser(id), escapeHtml(user.name));
     }).join('');

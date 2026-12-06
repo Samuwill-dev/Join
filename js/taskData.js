@@ -112,15 +112,14 @@ async function addDemoTask() {
 
 
 /**
- * Returns the ids of the first users for the demo task.
- * Until contacts exist, users are assigned instead (needs userData.js).
- * @returns {Promise<string[]>} The ids of the assigned users.
+ * Returns the ids of the first contacts for the demo task (needs contactData.js).
+ * @returns {Promise<string[]>} The ids of the assigned contacts.
  */
 async function getDemoAssignedIds() {
-    const users = await loadUsers();
+    const contacts = await loadContacts();
     const ids = [];
-    for (let i = 0; i < users.length && i < DEMO_ASSIGNED_COUNT; i++) {
-        ids.push(users[i].id);
+    for (let i = 0; i < contacts.length && i < DEMO_ASSIGNED_COUNT; i++) {
+        ids.push(contacts[i].id);
     }
     return ids;
 }

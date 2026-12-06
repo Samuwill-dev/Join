@@ -2,7 +2,7 @@ let draggedTaskId = null;
 let draggedTaskElement = null;
 let taskPlaceholder = null;
 let boardTasks = [];
-let boardUsers = [];
+let boardContacts = [];
 
 function openAddTaskDialog() {
     const dialog = document.getElementById('createTaskDialog');
@@ -37,7 +37,7 @@ async function renderBoard() {
  * @returns {Promise<void>}
  */
 async function loadBoardData() {
-    [boardTasks, boardUsers] = await Promise.all([loadTasks(), loadUsers()]);
+    [boardTasks, boardContacts] = await Promise.all([loadTasks(), loadContacts()]);
 }
 
 /**
@@ -152,7 +152,7 @@ function getAssignedUsers(task) {
  * @returns {string}
  */
 function getAssignedUser(id) {
-    const user = boardUsers.find(contact => contact.id === id);
+    const user = boardContacts.find(contact => contact.id === id);
     if (!user) return '';
     const initials = user.name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
     return getAssignedUserTemplate(user.color || '#4589ff', escapeHtml(user.name), initials);
