@@ -70,7 +70,7 @@ async function handleLogin(event) {
  */
 function getLoginValues() {
     return {
-        email: document.getElementById('loginEmail').value.trim(),
+        email: cleanUpEmail(document.getElementById('loginEmail').value),
         password: document.getElementById('loginPassword').value
     };
 }
@@ -220,7 +220,7 @@ async function handleSignup(event) {
 function getSignupValues() {
     return {
         name: cleanUpName(document.getElementById('signupName').value),
-        email: document.getElementById('signupEmail').value.trim(),
+        email: cleanUpEmail(document.getElementById('signupEmail').value),
         password: document.getElementById('signupPassword').value,
         confirm: document.getElementById('signupConfirm').value
     };

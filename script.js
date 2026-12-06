@@ -13,9 +13,11 @@ function goBack(fallbackPage) {
   }
 }
 
+
 function gotoBoard() {
     window.location.href = '../html/board.html';
 }
+
 
 function clearForm() {
     const form = document.querySelector('form');

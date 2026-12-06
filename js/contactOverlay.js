@@ -157,7 +157,7 @@ async function handleContactSubmit(event) {
     try {
         await submitContact(values);
     } catch (error) {
-        console.error('Contact could not be saved:', error);
+        showErrorToast('Contact could not be saved. Please try again.');
         setContactSaving(false);
     }
 }
@@ -196,7 +196,7 @@ function setContactSaving(isSaving) {
 function getContactValues() {
     return {
         name: capitalizeName(cleanUpName(document.getElementById('contactName').value)),
-        email: document.getElementById('contactEmail').value.trim(),
+        email: cleanUpEmail(document.getElementById('contactEmail').value),
         phone: document.getElementById('contactPhone').value.trim()
     };
 }

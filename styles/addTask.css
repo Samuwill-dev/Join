@@ -16,8 +16,8 @@
 }
 
 .form-section {
-  width: 976px;
-  height: 424px;
+  width: 100%;
+  max-width: 976px;
   position: relative;
   display: flex;
   align-items: stretch;
@@ -31,6 +31,7 @@
   gap: 8px;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .form-group-date {
@@ -48,12 +49,12 @@
   gap: 8px;
   display: flex;
   flex-direction: column;
-  width: 440px;
+  width: 100%;
 }
 
 .form-group-textarea {
   display: block;
-  width: 440px;
+  width: 100%;
   height: 120px;
   border-radius: 10px;
   border: 1px solid #686868;
@@ -64,7 +65,7 @@
 }
 
 .form-group-text {
-  width: 440px;
+  width: 100%;
   height: 48px;
   border-radius: 10px;
   border: 1px solid #686868;
@@ -79,19 +80,18 @@
   gap: 8px;
   display: flex;
   flex-direction: column;
-  width: 440px;
+  width: 100%;
 }
 
 .form-group-text-date {
-  width: 440px;
+  width: 100%;
   height: 48px;
   border-radius: 10px;
   border: 1px solid #686868;
   font-family: inherit;
   font-size: 20px;
   color: #686868;
-  background:  #ffffff url("../assets/icons/calender.svg") no-repeat 400px
-  center;
+  background: #ffffff url("../assets/icons/calender.svg") no-repeat right 16px center;
   padding-left: 16px;
   cursor: pointer;
 }
@@ -103,126 +103,50 @@
 
 .separator-bottom {
   width: 1px;
-  height: 424px;
   background-color: #686868;
   flex-shrink: 0;
 }
 
-.form-section-left {
+.form-section-left,
+.form-section-right {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+}
+
+.form-section-left {
   gap: 32px;
-  width: 440px;
-  height: 424px;
 }
 
 .form-section-right {
-  width: 440px;
-  height: 400px;
-  display: flex;
-  flex-direction: column;
   gap: 24px;
 }
 
-.form-group-title {
-  width: 440px;
-}
-
-.form-group-priority {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 .form-group-assigned {
-  width: 440px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.priority-button-urgent,
-.priority-button-medium,
-.priority-button-low {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-.priority-button-urgent:hover {
-  box-shadow: 0px 5px 10px #00000066;
-}
-
-.priority-button-urgent.selected {
-  background-color: #ff3d00;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
-}
-
-.priority-button-urgent.selected img {
-  filter: brightness(0) invert(1);
-}
-
-.priority-button-low:hover {
-  box-shadow: 0px 5px 10px #00000066;
-}
-
-.priority-button-low.selected {
-  background-color: #7ae229;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
-}
-
-.priority-button-low.selected img {
-  filter: brightness(0) invert(1);
-}
-
-.priority-button-medium:active img {
-  filter: brightness(0) invert(1);
-}
-
-.priority-button-medium:hover {
-  box-shadow: 0px 5px 10px #00000066;
-}
-
-.priority-button-medium:focus img {
-  filter: brightness(0) invert(1);
-}
-
-.priority-button-medium.selected {
-  background-color: #ffa800;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
-}
-
-.priority-button-medium.selected img {
-  filter: brightness(0) invert(1);
-}
-
 .form-group-status {
-  width: 440px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .form-group-deadline {
-  width: 440px;
-  height: 88px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .form-group-text-assigned {
-  width: 440px;
+  width: 100%;
   height: 48px;
   padding: 0 12px;
   border-radius: 10px;
@@ -352,466 +276,6 @@
   border-color: var(--color-error);
 }
 
-/* assigned to */
-
-.assigned-dropdown {
-  position: relative;
-}
-
-.assigned-field {
-  display: flex;
-  align-items: center;
-  height: 48px;
-  padding: 0 8px 0 16px;
-  border: 1px solid #686868;
-  border-radius: 10px;
-  background-color: var(--color-white);
-}
-
-.assigned-input {
-  flex: 1;
-  min-width: 0;
-  border: unset;
-  outline: none;
-  background: none;
-  font-family: inherit;
-  font-size: 20px;
-}
-
-.assigned-dropdown.open .assigned-input::placeholder {
-  color: transparent;
-}
-
-.assigned-arrow {
-  display: flex;
-  padding: 0;
-  border: unset;
-  background: none;
-  cursor: pointer;
-}
-
-.assigned-arrow img {
-  transition: transform 100ms ease-in-out;
-}
-
-.assigned-dropdown.open .assigned-arrow img {
-  transform: rotate(180deg);
-}
-
-.assigned-list {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  z-index: 1;
-  max-height: 276px;
-  margin: 0;
-  padding: 8px 0;
-  overflow-y: auto;
-  list-style: none;
-  border-radius: 0 0 10px 10px;
-  background-color: var(--color-white);
-  box-shadow: 0 4px 4px rgb(0 0 0 / 10%);
-}
-
-.assigned-dropdown.open .assigned-list {
-  display: block;
-}
-
-.assigned-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  height: 52px;
-  padding: 0 16px;
-  border: unset;
-  border-radius: 10px;
-  background: none;
-  font-size: 20px;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-}
-
-.assigned-item:hover {
-  background-color: var(--color-close-hover);
-}
-
-.assigned-item.selected {
-  background-color: var(--sidebar-bg);
-  color: var(--color-white);
-}
-
-.assigned-item.selected:hover {
-  background-color: var(--active);
-}
-
-.assigned-name {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.assigned-checkbox {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--sidebar-bg);
-  border-radius: 3px;
-}
-
-.assigned-item.selected .assigned-checkbox {
-  border-color: var(--color-white);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center / 10px no-repeat;
-}
-
-.assigned-empty {
-  padding: 12px 16px;
-  color: var(--color-text-grey);
-}
-
-.assigned-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--color-white);
-  border-radius: 50%;
-  color: var(--color-white);
-  font-size: 12px;
-}
-
-.assigned-more {
-  background-color: var(--color-grey);
-}
-
-.assigned-avatars {
-  display: flex;
-  gap: 8px;
-}
-
-.assigned-avatars:empty {
-  display: none;
-}
-
-/* subtasks */
-
-.form-group-deadline {
-  height: auto;
-}
-
-.subtask-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 48px;
-  padding: 0 8px 0 16px;
-  border: 1px solid #686868;
-  border-radius: 10px;
-  background-color: var(--color-white);
-}
-
-.subtask-input {
-  flex: 1;
-  min-width: 0;
-  border: unset;
-  outline: none;
-  background: none;
-  font-family: inherit;
-  font-size: 20px;
-}
-
-.subtask-input:placeholder-shown + .subtask-buttons {
-  display: none;
-}
-
-.subtask-buttons {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.subtask-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: unset;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-}
-
-.subtask-button:hover {
-  background-color: var(--color-close-hover);
-}
-
-.subtask-button img {
-  width: 24px;
-  height: 24px;
-}
-
-.subtask-divider {
-  width: 1px;
-  height: 24px;
-  background-color: var(--color-divider);
-}
-
-.subtask-list {
-  max-height: 120px;
-  margin: 4px 0 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-.subtask-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 8px 0 16px;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-.subtask-item:hover {
-  background-color: var(--color-close-hover);
-}
-
-.subtask-title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.subtask-title::before {
-  content: "\2022  ";
-}
-
-.subtask-item .subtask-buttons {
-  visibility: hidden;
-}
-
-.subtask-item:hover .subtask-buttons,
-.subtask-item.editing .subtask-buttons {
-  visibility: visible;
-}
-
-.subtask-item.editing,
-.subtask-item.editing:hover {
-  border-bottom: 1px solid var(--color-blue);
-  border-radius: 0;
-  background-color: var(--color-white);
-}
-
-.subtask-edit-input {
-  flex: 1;
-  min-width: 0;
-  border: unset;
-  outline: none;
-  background: none;
-  font-family: inherit;
-  font-size: 16px;
-}
-
-@media (max-width: 1377px) {
-  .form-section {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .separator-bottom {
-    display: none;
-  }
-
-  .form-section-footer {
-   margin-top: 349px;
-   width: 100%;
-   box-sizing: border-box;
-   margin-bottom: 32px;
-   padding-right: 96px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .form-section-footer {
-    margin-bottom: 88px;
-  }
-
-  .form-section-footer-buttons {
-    position: fixed;
-    bottom: 96px;
-    right: 16px;
-    z-index: 10;
-  }
-}
-
-@media (max-width: 400px) {
-  .form-section-footer-buttons {
-    width: auto;
-  }
-
-  .form-section-footer-button {
-    width: 160px;
-    font-size: 20px;
-  }
-}
-
-@media(max-width:602px){
-  .add-task-form {
-    padding-left: 9px;
-  }
-
-  .form-section-footer-required{
-    margin-left: 10px;
-  }
-}
-
-@media (max-width: 470px) {
-  .form-section {
-    width: 100%;
-  }
-
-  .form-section-left,
-  .form-section-right,
-  .form-group-title,
-  .form-group-title-textarea,
-  .form-group-textarea,
-  .form-group-text,
-  .form-group-title-date,
-  .form-group-text-date,
-  .form-group-assigned,
-  .form-group-status,
-  .form-group-deadline,
-  .form-group-text-assigned {
-    width: auto;
-  }
-
-  .form-group-text-date {
-    background-position: right 16px center;
-  }
-}
-
-@media(max-width: 470px){
-  .form-group-text,
-  .form-group-textarea,
-  .form-group-text-date,
-  .form-group-text-assigned {
-    width: 290px;
-  }
-
-  .form-group-title {
-    width: 290px;
-  }
-}
-
-@media (max-width: 470px) {
-  .assigned-dropdown,
-  .subtask-field {
-    width: 290px;
-  }
-
-  .assigned-input,
-  .assigned-item,
-  .subtask-input,
-  .category-field,
-  .category-option {
-    font-size: 16px;
-  }
-}
-
-/* category */
-
-.category-dropdown {
-  position: relative;
-}
-
-.category-field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 48px;
-  padding: 0 16px;
-  border: 1px solid #686868;
-  border-radius: 10px;
-  background-color: var(--color-white);
-  font-family: inherit;
-  font-size: 20px;
-  color: var(--color-black);
-  text-align: left;
-  cursor: pointer;
-}
-
-.category-field:focus {
-  outline: none;
-  border-color: var(--join-marker);
-}
-
-.input-group.has-error .category-field {
-  border-color: var(--color-error);
-}
-
-.category-arrow {
-  transition: transform 100ms ease-in-out;
-}
-
-.category-dropdown.open .category-arrow {
-  transform: rotate(180deg);
-}
-
-.category-dropdown.open .category-field {
-  box-shadow: 0 0 14px 3px rgb(0 0 0 / 14%);
-}
-
-.category-list {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-radius: 0 0 10px 10px;
-  background-color: var(--color-white);
-  box-shadow: 0 0 14px 3px rgb(0 0 0 / 14%);
-  clip-path: inset(0 -20px -20px -20px);
-}
-
-.category-dropdown.open .category-list {
-  display: block;
-}
-
-.category-option {
-  width: 100%;
-  padding: 12px 16px;
-  border: unset;
-  border-radius: 10px;
-  background: none;
-  font-family: inherit;
-  font-size: 20px;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 100ms ease-in-out;
-}
-
-.category-option:hover {
-  background-color: var(--color-close-hover);
-}
-
 /* popup */
 
 .task-popup {
@@ -827,57 +291,6 @@
   height: 30px;
 }
 
-/* flexible layout
-   TODO: Mein Vorschlag für später: Felder flexibel statt fester Breiten, zwei Spalten bis 769px, darunter eine Spalte.
-   Überschreibt die Responsive-Regeln weiter oben (1377px, 602px, 470px).
-   Wenn ihr einverstanden seid, räume ich die alten Regeln danach auf. Sonst einfach diesen Block löschen. */
-
-.form-section {
-  width: 100%;
-  max-width: 976px;
-  height: auto;
-}
-
-.form-section-left,
-.form-section-right {
-  flex: 1;
-  min-width: 0;
-  max-width: 440px;
-  height: auto;
-}
-
-.form-group-title,
-.form-group-title-textarea,
-.form-group-title-date,
-.form-group-assigned,
-.form-group-status,
-.form-group-deadline,
-.form-group-text,
-.form-group-textarea,
-.form-group-text-date,
-.form-group-text-assigned,
-.assigned-dropdown,
-.subtask-field {
-  width: 100%;
-}
-
-.form-group-text-date {
-  background-position: right 16px center;
-}
-
-.separator-bottom {
-  flex-shrink: 0;
-  height: auto;
-}
-
-.form-group-priority .priority-button-urgent,
-.form-group-priority .priority-button-medium,
-.form-group-priority .priority-button-low {
-  flex: 1;
-  min-width: 0;
-  width: auto;
-}
-
 @media (max-width: 1377px) {
   .add-task-form {
     padding-right: 40px;
@@ -885,31 +298,31 @@
   }
 
   .form-section {
-    flex-direction: row;
     gap: 32px;
   }
 
-  .separator-bottom {
-    display: block;
-  }
-
-  .form-group-priority {
-    gap: 8px;
-  }
-
-  .form-group-priority .priority-button-urgent,
-  .form-group-priority .priority-button-medium,
-  .form-group-priority .priority-button-low {
-    font-size: 16px;
-  }
-
   .form-section-footer {
+    width: 100%;
     margin-top: 48px;
+    margin-bottom: 32px;
     padding-right: 40px;
   }
 
   .form-section-footer-required {
     margin-left: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .form-section-footer {
+    margin-bottom: 88px;
+  }
+
+  .form-section-footer-buttons {
+    position: fixed;
+    bottom: 96px;
+    right: 16px;
+    z-index: 10;
   }
 }
 
@@ -940,5 +353,16 @@
 
   .form-section-footer-required {
     margin-left: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-section-footer-buttons {
+    width: auto;
+  }
+
+  .form-section-footer-button {
+    width: 160px;
+    font-size: 20px;
   }
 }

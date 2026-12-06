@@ -157,3 +157,19 @@
 .popup.popup-visible {
     transform: translate(-50%, -50%);
 }
+
+.popup-error {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    height: auto;
+    min-height: 74px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 16px 25px;
+    border: unset;
+    background-color: var(--color-error);
+    white-space: normal;
+    text-align: center;
+}

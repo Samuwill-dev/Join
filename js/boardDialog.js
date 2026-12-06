@@ -11,43 +11,53 @@ const TASK_STATUS_LABELS = {
 
 function openDialog(taskId) {
     const task = findTaskById(taskId);
-    if (!task) {
-        console.error('Task not found:', taskId);
-        return;
-    }
-
+    if (!task) return;
     renderDialog(task).showModal();
 }
+
 
 function findTaskById(taskId) {
     return boardTasks.find(task => task.id === taskId);
 }
+
 
 async function toggleDialogSubtask(checkbox) {
     const taskId = document.getElementById('taskDialog').dataset.taskId;
     const subtaskIndex = Number(checkbox.dataset.subtaskIndex);
     const task = findTaskById(taskId);
     if (!isValidSubtaskIndex(task, subtaskIndex)) {
-        console.error('Cannot update subtask:', taskId, subtaskIndex);
+        checkbox.checked = !checkbox.checked;
         return;
     }
-
-    const subtasks = getUpdatedSubtasks(task, subtaskIndex, checkbox.checked);
     checkbox.disabled = true;
-    try {
-        await saveDialogSubtasks(task, subtasks);
-    } catch (error) {
-        console.error('Subtask could not be saved:', error);
-        renderDialog(task);
-        return;
-    }
-
-    await refreshTaskViews(taskId, task);
+    const isSaved = await trySaveDialogSubtask(task, subtaskIndex, checkbox.checked);
+    if (isSaved) await refreshTaskViews(taskId, task);
 }
+
+
+/**
+ * Saves the new state of one subtask. If saving fails, the dialog shows the old state again.
+ * @param {Task} task - The task the subtask belongs to.
+ * @param {number} subtaskIndex - Position of the subtask in the list.
+ * @param {boolean} done - New state of the subtask.
+ * @returns {Promise<boolean>} True if the subtask was saved.
+ */
+async function trySaveDialogSubtask(task, subtaskIndex, done) {
+    try {
+        await saveDialogSubtasks(task, getUpdatedSubtasks(task, subtaskIndex, done));
+        return true;
+    } catch (error) {
+        showErrorToast('Subtask could not be saved. Please try again.');
+        renderDialog(task);
+        return false;
+    }
+}
+
 
 function isValidSubtaskIndex(task, index) {
     return Boolean(task && Number.isInteger(index) && index >= 0 && index < task.subtasks.length);
 }
+
 
 function getUpdatedSubtasks(task, updatedIndex, done) {
     return task.subtasks.map((subtask, index) =>
@@ -55,15 +65,18 @@ function getUpdatedSubtasks(task, updatedIndex, done) {
     );
 }
 
+
 async function saveDialogSubtasks(task, subtasks) {
     await updateTask(task.id, { subtasks });
     task.subtasks = subtasks;
 }
 
+
 async function refreshTaskViews(taskId, fallbackTask) {
     await renderBoard();
     renderDialog(findTaskById(taskId) || fallbackTask);
 }
+
 
 function renderDialog(task) {
     const dialog = document.getElementById('taskDialog');
@@ -71,6 +84,7 @@ function renderDialog(task) {
     dialog.dataset.taskId = task.id;
     return dialog;
 }
+
 
 function getDialogDisplayData(task) {
     const priority = task.priority || TASK_PRIORITY.medium;
@@ -87,6 +101,7 @@ function getDialogDisplayData(task) {
     };
 }
 
+
 function getDialogAssignedUsers(task) {
     return task.assignedTo.map(id => {
         const user = boardContacts.find(contact => contact.id === id);
@@ -95,35 +110,46 @@ function getDialogAssignedUsers(task) {
     }).join('');
 }
 
+
 function formatDialogDueDate(dueDate) {
     if (!dueDate) return 'No due date';
     const [year, month, day] = dueDate.split('-');
     return year && month && day ? `${day}/${month}/${year}` : dueDate;
 }
 
+
 function closeDialog() {
     document.getElementById('taskDialog').close();
 }
 
+
 async function deleteDialogTask() {
     const dialog = document.getElementById('taskDialog');
     const taskId = dialog.dataset.taskId;
-    if (!taskId) {
-        console.error('Cannot delete task: no task ID in dialog.');
-        return;
-    }
-
-    try {
-        await deleteTask(taskId);
-    } catch (error) {
-        console.error('Task could not be deleted:', error);
-        return;
-    }
-
+    if (!taskId) return;
+    const isDeleted = await tryDeleteTask(taskId);
+    if (!isDeleted) return;
     dialog.close();
     await renderBoard();
     showTaskDeletedNotice();
 }
+
+
+/**
+ * Deletes a task in the database.
+ * @param {string} taskId - ID of the task.
+ * @returns {Promise<boolean>} True if the task was deleted.
+ */
+async function tryDeleteTask(taskId) {
+    try {
+        await deleteTask(taskId);
+        return true;
+    } catch (error) {
+        showErrorToast('Task could not be deleted. Please try again.');
+        return false;
+    }
+}
+
 
 function showTaskDeletedNotice() {
     const notice = document.getElementById('taskDeletedNotice');
@@ -134,6 +160,7 @@ function showTaskDeletedNotice() {
     }, 3000);
 }
 
+
 function getDialogSubtasks(subtasks) {
     if (!subtasks.length) return getDialogEmptySubtasksTemplate();
     return subtasks.map((subtask, index) => getDialogSubtaskTemplate(
@@ -141,24 +168,18 @@ function getDialogSubtasks(subtasks) {
     )).join('');
 }
 
+
 function toggleTaskMoveDialog(event, anchor) {
     event.stopPropagation();
-    if (taskMoveMenuAnchor === anchor) {
-        closeTaskMoveMenu();
-        return;
-    }
-
+    const isSameAnchor = taskMoveMenuAnchor === anchor;
     closeTaskMoveMenu();
-    const taskElement = anchor.closest('.task');
-    const taskId = taskElement?.dataset.taskId;
+    if (isSameAnchor) return;
+    const taskId = anchor.closest('.task')?.dataset.taskId;
     const task = findTaskById(taskId);
-    if (!task || !task.id) {
-        console.error('Cannot open task move menu: task not found.', taskId);
-        return;
-    }
-
+    if (!task) return;
     openTaskMoveMenu(anchor, task, task.id);
 }
+
 
 function openTaskMoveMenu(anchor, task, taskId) {
     taskMoveMenuAnchor = anchor;
@@ -169,6 +190,7 @@ function openTaskMoveMenu(anchor, task, taskId) {
     taskMoveMenu.querySelector('button:not(:disabled)')?.focus();
 }
 
+
 function createTaskMoveMenu(task, taskId) {
     const menu = document.createElement('div');
     menu.id = 'taskMoveMenu';
@@ -176,23 +198,31 @@ function createTaskMoveMenu(task, taskId) {
     menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-label', 'Move task to');
     menu.dataset.taskId = taskId;
-
-    const currentStatus = task.status || TASK_STATUS.todo;
-    const statusOrder = Object.keys(TASK_STATUS_LABELS);
-    const currentStatusIndex = statusOrder.indexOf(currentStatus);
-    const options = Object.entries(TASK_STATUS_LABELS)
-        .filter(([status]) => status !== currentStatus)
-        .map(([status, label]) => {
-            const directionClass = statusOrder.indexOf(status) > currentStatusIndex
-                ? 'task-move-direction-down' : '';
-            return {
-                status, markup: getTaskMoveOptionTemplate(status, label, directionClass)
-            };
-        });
-    menu.innerHTML = getTaskMoveMenuTemplate(options.map(option => option.markup).join(''));
-
+    menu.innerHTML = getTaskMoveMenuTemplate(getTaskMoveOptions(task));
     return menu;
 }
+
+
+/**
+ * Builds one button for every column except the current one.
+ * The arrow points down for columns further right on the board.
+ * @param {Task} task - The task to move.
+ * @returns {string} HTML of the buttons.
+ */
+function getTaskMoveOptions(task) {
+    const currentStatus = task.status || TASK_STATUS.todo;
+    const statusOrder = Object.keys(TASK_STATUS_LABELS);
+    const currentIndex = statusOrder.indexOf(currentStatus);
+    let html = '';
+    for (const status of statusOrder) {
+        if (status === currentStatus) continue;
+        let directionClass = '';
+        if (statusOrder.indexOf(status) > currentIndex) directionClass = 'task-move-direction-down';
+        html += getTaskMoveOptionTemplate(status, TASK_STATUS_LABELS[status], directionClass);
+    }
+    return html;
+}
+
 
 function positionTaskMoveMenu(anchor, menu) {
     const bounds = anchor.getBoundingClientRect();
@@ -203,10 +233,12 @@ function positionTaskMoveMenu(anchor, menu) {
     menu.style.top = `${Math.max(8, top)}px`;
 }
 
+
 function closeTaskMoveMenuOnOutside(event) {
     if (taskMoveMenu?.contains(event.target) || taskMoveMenuAnchor?.contains(event.target)) return;
     closeTaskMoveMenu();
 }
+
 
 function handleTaskMoveKeydown(event, anchor) {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -214,12 +246,14 @@ function handleTaskMoveKeydown(event, anchor) {
     toggleTaskMoveDialog(event, anchor);
 }
 
+
 function handleTaskMoveMenuKeydown(event) {
     if (event.key !== 'Escape') return;
     const anchor = taskMoveMenuAnchor;
     closeTaskMoveMenu();
     anchor?.focus();
 }
+
 
 function closeTaskMoveMenu() {
     if (!taskMoveMenu) return;
@@ -229,27 +263,45 @@ function closeTaskMoveMenu() {
     taskMoveMenuAnchor = null;
 }
 
+
 async function moveTaskToStatus(taskId, status) {
     const task = findTaskById(taskId);
-    if (!task || !task.id || !Object.values(TASK_STATUS).includes(status)) {
-        console.error('Cannot move task: task or destination status is invalid.', taskId, status);
-        return;
-    }
-
+    if (!isValidTaskMove(task, status)) return;
     const updates = getTaskMoveOrderUpdates(task, status);
     if (!updates.length) {
         closeTaskMoveMenu();
         return;
     }
+    await saveTaskMove(updates);
+}
 
+
+/**
+ * Checks if the task exists and the target column is a known status.
+ * @param {Task} task - The task to move.
+ * @param {string} status - The target column.
+ * @returns {boolean} True if the task can be moved.
+ */
+function isValidTaskMove(task, status) {
+    if (!task) return false;
+    return Object.values(TASK_STATUS).includes(status);
+}
+
+
+/**
+ * Saves the new order, closes the move menu and shows the board again.
+ * @param {Object[]} updates - Order changes from getTaskMoveOrderUpdates.
+ */
+async function saveTaskMove(updates) {
     try {
         await saveTaskOrderUpdates(updates);
         closeTaskMoveMenu();
         await renderBoard();
     } catch (error) {
-        console.error('Task could not be moved:', error);
+        showErrorToast('Task could not be moved. Please try again.');
     }
 }
+
 
 function getTaskMoveOrderUpdates(task, status) {
     const sourceStatus = task.status || TASK_STATUS.todo;

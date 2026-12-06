@@ -6,6 +6,7 @@ function createBoardTemplate() {
     `;
 }
 
+
 function getaddTaskTemplate() {
     return `
     <section class="add-task-form-dialog">

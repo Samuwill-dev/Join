@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/components.css" />
     <link rel="stylesheet" href="../styles/addTask.css" />
+    <link rel="stylesheet" href="../styles/addTaskPriority.css" />
+    <link rel="stylesheet" href="../styles/addTaskDropdowns.css" />
+    <link rel="stylesheet" href="../styles/addTaskSubtasks.css" />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../styles/icons.css" />
     <script src="../js/session.js"></script>
@@ -36,8 +39,7 @@
     class="app-layout"
     onload="
       requireLogin();
-      includeHTML();
-      initAddTask();
+      includeHTML().finally(initAddTask);
     "
   >
     <div

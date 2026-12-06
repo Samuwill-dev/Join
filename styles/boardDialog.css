@@ -1,0 +1,268 @@
+/* dialog */
+
+.dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgb(0 0 0 / 50%);
+}
+
+dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    width: 520px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    box-sizing: border-box;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid var(--color-divider);
+    border-radius: 30px;
+    background-color: var(--color-white);
+}
+
+dialog::backdrop {
+    background: var(--color-board-dialog-backdrop);
+}
+
+.create-task-dialog {
+    width: min(1116px, calc(100vw - 32px));
+    max-width: none;
+    overflow: auto;
+}
+
+.create-task-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.create-task-dialog-header h2 {
+    margin: 0;
+}
+
+.create-task-dialog .form-section {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+}
+
+.create-task-dialog .form-section-right-dialog {
+    height: auto;
+}
+
+.create-task-dialog .form-section-left,
+.create-task-dialog .form-section-right,
+.create-task-dialog .form-group-title,
+.create-task-dialog .form-group-assigned,
+.create-task-dialog .form-group-status,
+.create-task-dialog .form-group-deadline,
+.create-task-dialog .form-group-title-textarea,
+.create-task-dialog .form-group-title-date {
+    max-width: 100%;
+}
+
+.create-task-dialog .form-section-footer {
+    width: 100%;
+    margin-top: 32px;
+}
+
+.create-task-dialog .form-section-footer-required {
+    margin-left: 0;
+}
+
+.create-task-dialog .form-section-footer-buttons {
+    position: static;
+    background: transparent;
+}
+
+.task-deleted-notice {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    z-index: 1002;
+    cursor: default;
+    transform: translateX(-50%);
+}
+
+.task-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    color: var(--color-board-dialog-text);
+}
+
+.task-dialog-header,
+.task-dialog-priority,
+.dialog-assigned-user {
+    display: flex;
+    align-items: center;
+}
+
+.task-dialog-header {
+    justify-content: space-between;
+}
+
+.task-dialog-close {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.task-dialog-close img {
+    width: 30px;
+}
+
+.task-dialog-title {
+    margin: 0;
+    color: var(--color-board-dialog-text);
+    font-size: 40px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.task-dialog-content .task-description {
+    color: var(--color-board-dialog-text);
+}
+
+.task-dialog-meta {
+    border-collapse: collapse;
+}
+
+.task-dialog-meta td {
+    padding: 6px 18px 6px 0;
+    vertical-align: middle;
+}
+
+.task-dialog-meta td:first-child {
+    width: 70px;
+    white-space: nowrap;
+    color: var(--sidebar-bg);
+}
+
+.task-dialog-meta td:last-child {
+    padding-right: 0;
+}
+
+.task-dialog-priority,
+.dialog-assigned-user {
+    gap: 12px;
+}
+
+.task-dialog-priority .task-priority-icon {
+    width: 16px;
+    height: 16px;
+    background-size: contain;
+}
+
+.task-dialog-section h3 {
+    margin: 0 0 12px;
+    color: var(--sidebar-bg);
+}
+
+.dialog-assigned-users,
+.dialog-subtasks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 20px;
+}
+
+.dialog-subtasks {
+    margin: 12px 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.dialog-subtasks label {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.task-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.task-dialog-actions span,
+.task-dialog-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.task-dialog-action {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.task-dialog-actions img {
+    display: block;
+    height: 20px;
+    object-fit: contain;
+}
+
+@media (max-width: 1050px) {
+    .create-task-dialog .form-section {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .create-task-dialog .form-section-footer-buttons {
+        position: fixed;
+        right: 43px;
+        bottom: 80px;
+        z-index: 10;
+        width: 200px;
+    }
+}
+
+/*@media (max-width: 900px) {
+    .create-task-dialog .form-section {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .create-task-dialog .form-section-left,
+    .create-task-dialog .form-section-right,
+    .create-task-dialog .form-group-title,
+    .create-task-dialog .form-group-assigned,
+    .create-task-dialog .form-group-status,
+    .create-task-dialog .form-group-deadline,
+    .create-task-dialog .form-group-title-textarea,
+    .create-task-dialog .form-group-title-date,
+    .create-task-dialog .form-group-text,
+    .create-task-dialog .form-group-textarea,
+    .create-task-dialog .form-group-text-date,
+    .create-task-dialog .form-group-text-assigned {
+        width: 100%;
+    }
+
+    .create-task-dialog .form-section-left,
+    .create-task-dialog .form-section-right {
+        height: auto;
+    }
+
+    .create-task-dialog .form-section-footer-buttons {
+        position: static;
+    }
+}*/

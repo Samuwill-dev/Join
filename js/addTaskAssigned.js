@@ -19,7 +19,7 @@ async function initAssignedTo() {
     try {
         assignableContacts = await loadAssignableContacts();
     } catch (error) {
-        console.error('Contacts could not be loaded:', error);
+        showErrorToast('Contacts could not be loaded. Please reload the page.');
     }
     renderAssignedList();
 }

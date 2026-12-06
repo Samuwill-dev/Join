@@ -15,14 +15,11 @@ function openAddTaskDialog(status) {
     dialog.showModal();
 }
 
+
 function closeCreateTaskDialog() {
     document.getElementById('createTaskDialog').close();
 }
 
-async function addTaskTest() {
-    const task = await addDemoTask();
-    await renderBoard();
-}
 
 /**
  * Loads board data and renders each status column.
@@ -33,9 +30,10 @@ async function renderBoard() {
         await loadBoardData();
         Object.values(TASK_STATUS).forEach(renderColumn);
     } catch (error) {
-        console.error('Board could not be loaded:', error);
+        showErrorToast('Tasks could not be loaded. Please reload the page.');
     }
 }
+
 
 /**
  * Loads tasks and users for rendering the board.
@@ -44,6 +42,7 @@ async function renderBoard() {
 async function loadBoardData() {
     [boardTasks, boardContacts] = await Promise.all([loadTasks(), loadContacts()]);
 }
+
 
 /**
  * Renders the tasks or empty state for one column.
@@ -58,6 +57,7 @@ function renderColumn(status) {
         : getNoTasksTemplate(getColumnTitle(section));
 }
 
+
 /**
  * Returns tasks matching the status and current search, sorted by order.
  * @param {string} status - The status to filter by.
@@ -71,6 +71,7 @@ function getVisibleTasks(status) {
         .sort((first, second) => getTaskOrder(first) - getTaskOrder(second));
 }
 
+
 /**
  * Returns the normalized text currently entered in the search field.
  * @returns {string}
@@ -78,6 +79,7 @@ function getVisibleTasks(status) {
 function getSearchQuery() {
     return document.querySelector('#search-input')?.value.trim().toLowerCase() || '';
 }
+
 
 /**
  * Checks whether a task title or description matches the search text.
@@ -90,6 +92,7 @@ function matchesSearch(task, query) {
         task.description?.toLowerCase().includes(query);
 }
 
+
 /**
  * Reads the heading text for a task column.
  * @param {HTMLElement} section - The column's task section.
@@ -98,6 +101,7 @@ function matchesSearch(task, query) {
 function getColumnTitle(section) {
     return section.closest('.columns').querySelector('.column-head h2').textContent;
 }
+
 
 /**
  * Builds a task card from its prepared display values.
@@ -111,6 +115,7 @@ function createTaskCard(task) {
     );
 }
 
+
 /**
  * Returns the display category for a task.
  * @param {Task} task - The task to display.
@@ -121,6 +126,7 @@ function getTaskCategory(task) {
     return getCategoryTemplate(technical ? 'technical' : '', technical ? 'Technical Task' : 'User Story');
 }
 
+
 /**
  * Returns the description markup when a task has a description.
  * @param {Task} task - The task to display.
@@ -129,6 +135,7 @@ function getTaskCategory(task) {
 function getTaskDescription(task) {
     return task.description ? getDescriptionTemplate(escapeHtml(task.description)) : '';
 }
+
 
 /**
  * Calculates and returns a task's subtask progress markup.
@@ -142,6 +149,7 @@ function getTaskSubtasks(task) {
     return getSubtaskTemplate(done, count, (done / count) * 100);
 }
 
+
 /**
  * Builds the assigned-user markup for a task.
  * @param {Task} task - The task with assigned user ids.
@@ -150,6 +158,7 @@ function getTaskSubtasks(task) {
 function getAssignedUsers(task) {
     return task.assignedTo.map(getAssignedUser).join('');
 }
+
 
 /**
  * Builds avatar markup for an assigned user, if found.
@@ -163,6 +172,7 @@ function getAssignedUser(id) {
     return getAssignedUserTemplate(user.color || '#4589ff', escapeHtml(user.name), initials);
 }
 
+
 /**
  * Escapes text before inserting it into HTML.
  * @param {string} value - The text to escape.
@@ -173,6 +183,7 @@ function escapeHtml(value) {
     element.textContent = value || '';
     return element.innerHTML;
 }
+
 
 /**
  * Initializes dragging for a task and creates its placeholder.
@@ -191,6 +202,7 @@ function startDragging(event) {
     event.dataTransfer.setData('text/plain', draggedTaskId);
 }
 
+
 /**
  * Allows dropping and moves the insertion placeholder under the pointer.
  * @param {DragEvent} event - The browser's drag-over event.
@@ -202,6 +214,7 @@ function allowDrop(event) {
     const section = event.currentTarget;
     section.insertBefore(taskPlaceholder, getInsertionTarget(section, event.clientY));
 }
+
 
 /**
  * Finds the task before which the placeholder should be inserted.
@@ -218,6 +231,7 @@ function getInsertionTarget(section, pointerY) {
     return null;
 }
 
+
 /**
  * Saves the dropped task's status and position.
  * @param {DragEvent} event - The browser's drop event.
@@ -231,11 +245,12 @@ async function saveTaskDrop(event, status) {
         await saveTaskOrderUpdates(getDropOrderUpdates(status));
         await renderBoard();
     } catch (error) {
-        console.error('Task position could not be saved:', error);
+        showErrorToast('Task could not be moved. Please try again.');
     } finally {
         finishDragging();
     }
 }
+
 
 /**
  * Checks that the current drop has a valid destination.
@@ -246,6 +261,7 @@ function isValidDrop(status) {
     return Boolean(draggedTaskId && taskPlaceholder &&
         taskPlaceholder.parentElement?.dataset.status === status);
 }
+
 
 /**
  * Creates order updates for the source and destination columns.
@@ -262,6 +278,7 @@ function getDropOrderUpdates(status) {
     ].filter(isTaskOrderUpdateNeeded);
 }
 
+
 /**
  * Returns destination tasks with the dragged task at its dropped position.
  * @param {string} status - The destination status.
@@ -275,6 +292,7 @@ function getDropTargetTasks(status) {
     tasks.splice(index, 0, boardTasks.find(task => task.id === draggedTaskId));
     return tasks;
 }
+
 
 /**
  * Determines the insertion index from adjacent tasks.
@@ -290,6 +308,7 @@ function getTaskInsertionIndex(tasks, previous, next) {
     return previousIndex >= 0 ? previousIndex + 1 : tasks.length;
 }
 
+
 /**
  * Creates ordered status updates for a column's tasks.
  * @param {Task[]} tasks - Tasks in their desired order.
@@ -300,6 +319,7 @@ function getStatusOrderUpdates(tasks, status) {
     return tasks.map((task, order) => ({ task, status, order }));
 }
 
+
 /**
  * Checks whether a task's status or position needs updating.
  * @param {{task: Task, status: string, order: number}} update - The proposed update.
@@ -308,6 +328,7 @@ function getStatusOrderUpdates(tasks, status) {
 function isTaskOrderUpdateNeeded({ task, status, order }) {
     return task.status !== status || task.order !== order;
 }
+
 
 /**
  * Persists a batch of task status and order changes.
@@ -320,6 +341,7 @@ async function saveTaskOrderUpdates(updates) {
     ));
 }
 
+
 /**
  * Finds the nearest task sibling in the given direction.
  * @param {Element} element - The element to search from.
@@ -331,6 +353,7 @@ function getSiblingTask(element, direction) {
     while (sibling && !sibling.matches('.task')) sibling = sibling[direction];
     return sibling;
 }
+
 
 /**
  * Returns a status column's tasks in their stored order.
@@ -347,6 +370,7 @@ function getOrderedTasks(status) {
         .map(({ task }) => task);
 }
 
+
 /**
  * Returns a task's order or a fallback index for older tasks.
  * @param {Task} task - The task to inspect.
@@ -356,6 +380,7 @@ function getOrderedTasks(status) {
 function getTaskOrder(task, fallback = 0) {
     return Number.isFinite(task.order) ? task.order : fallback;
 }
+
 
 /**
  * Removes the drag placeholder and resets drag state.
