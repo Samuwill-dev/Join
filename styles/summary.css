@@ -140,6 +140,11 @@
   font-size: 21px;
 }
 
+.summary-deadline {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .summary-number {
   color: var(--color-black);
 }
@@ -330,9 +335,6 @@
     font-size: 16px;
   }
 
-  .summary-deadline {
-    font-weight: 600;
-  }
 }
 
 @media (max-width: 400px) {
