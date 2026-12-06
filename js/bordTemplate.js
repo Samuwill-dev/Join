@@ -1,12 +1,12 @@
 function getaddTaskTemplate() {
     return `
-    <section class="add-task-form-dialog">
+    <section class="add-task-form">
           <section class="form-section-header">
-            <h1>Add Task</h1>
+            <h1 class="form-section-header-title">Add Task</h1>
           </section>
 
           <form class="form-section" id="addTaskForm" novalidate>
-            <section class="form-section-left-dialog">
+            <section class="form-section-left">
               <div class="form-group-title">
                 <span>
                 Title <span class="form-section-footer-required-star">*</span>
@@ -46,8 +46,8 @@ function getaddTaskTemplate() {
               </div>
             </section>
 
-            <div class="separator-bottom-dialog"></div>
-            <section class="form-section-right-dialog">
+            <div class="separator-bottom"></div>
+            <section class="form-section-right">
               <section class="form-group-title">
                 Priority
                 <div class="form-group-priority">

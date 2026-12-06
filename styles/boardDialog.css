@@ -33,40 +33,26 @@ dialog::backdrop {
 }
 
 .create-task-dialog-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
+    position: absolute;
+    top: 30px;
+    right: 30px;
 }
 
-.create-task-dialog-header h2 {
-    margin: 0;
+.create-task-dialog .add-task-form {
+    padding: 0;
 }
 
-.create-task-dialog .form-section {
-    width: 100%;
-    height: auto;
-    flex-direction: row;
-}
-
-.create-task-dialog .form-section-right-dialog {
-    height: auto;
-}
-
-.create-task-dialog .form-section-left,
-.create-task-dialog .form-section-right,
-.create-task-dialog .form-group-title,
-.create-task-dialog .form-group-assigned,
-.create-task-dialog .form-group-status,
-.create-task-dialog .form-group-deadline,
-.create-task-dialog .form-group-title-textarea,
-.create-task-dialog .form-group-title-date {
-    max-width: 100%;
+.create-task-dialog .form-section-header {
+    padding-right: 40px;
 }
 
 .create-task-dialog .form-section-footer {
+    flex-wrap: wrap;
+    gap: 16px;
     width: 100%;
-    margin-top: 32px;
+    height: auto;
+    margin: 32px 0 0;
+    padding: 0;
 }
 
 .create-task-dialog .form-section-footer-required {
@@ -75,7 +61,9 @@ dialog::backdrop {
 
 .create-task-dialog .form-section-footer-buttons {
     position: static;
-    background: transparent;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: auto;
 }
 
 .task-deleted-notice {
@@ -221,17 +209,14 @@ dialog::backdrop {
     object-fit: contain;
 }
 
-@media (max-width: 1050px) {
-    .create-task-dialog .form-section {
-        flex-direction: column;
-        gap: 0;
+@media (max-width: 400px) {
+    .create-task-dialog {
+        width: calc(100vw - 16px);
+        padding: 16px;
     }
 
-    .create-task-dialog .form-section-footer-buttons {
-        position: fixed;
-        right: 43px;
-        bottom: 80px;
-        z-index: 10;
-        width: 200px;
+    .create-task-dialog-header {
+        top: 16px;
+        right: 16px;
     }
 }
