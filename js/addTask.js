@@ -32,6 +32,16 @@ function initDueDate() {
     const dueDate = document.getElementById('taskDueDate');
     dueDate.min = getDateInDays(0);
     dueDate.addEventListener('click', () => dueDate.showPicker());
+    dueDate.addEventListener('input', updateDueDateColor);
+}
+
+
+/**
+ * Shows the date in black once a date is chosen. "dd.mm.yyyy" stays grey like a placeholder.
+ */
+function updateDueDateColor() {
+    const dueDate = document.getElementById('taskDueDate');
+    dueDate.classList.toggle('has-date', dueDate.value !== '');
 }
 
 
@@ -69,6 +79,7 @@ function handleAddTaskReset() {
     resetAssignedTo();
     resetSubtasks();
     setTimeout(updateCreateButton);
+    setTimeout(updateDueDateColor);
 }
 
 

@@ -22,6 +22,8 @@
   display: flex;
   align-items: stretch;
   gap: 48px;
+  color: var(--sidebar-bg);
+  font-size: 20px;
 }
 
 .form-group-title {
@@ -43,51 +45,51 @@
 
 .form-group-title-textarea {
   position: relative;
-  top: 25px;
   gap: 8px;
   display: flex;
   flex-direction: column;
   width: 440px;
-  height: 168px;
 }
 
 .form-group-textarea {
+  display: block;
   width: 440px;
-  height: 100px;
+  height: 120px;
   border-radius: 10px;
   border: 1px solid #686868;
+  font-family: inherit;
   font-size: 20px;
-  color: #686868;
-  padding-top: 18px;
-  padding-left: 16px;
+  color: var(--color-black);
+  padding: 18px 16px;
 }
 
 .form-group-text {
   width: 440px;
-  height: 64px;
+  height: 48px;
   border-radius: 10px;
   border: 1px solid #686868;
+  font-family: inherit;
   font-size: 20px;
-  color: #686868;
-  padding-left: 16px;
+  color: var(--color-black);
+  padding: 0 16px;
 }
 
 .form-group-title-date {
   position: relative;
-  top: 20px;
   gap: 8px;
   display: flex;
   flex-direction: column;
   width: 440px;
-  height: 96px;
 }
 
 .form-group-text-date {
   width: 440px;
-  height: 64px;
+  height: 48px;
   border-radius: 10px;
   border: 1px solid #686868;
+  font-family: inherit;
   font-size: 20px;
+  color: #686868;
   background:  #ffffff url("../assets/icons/calender.svg") no-repeat 400px
   center;
   padding-left: 16px;
@@ -107,6 +109,9 @@
 }
 
 .form-section-left {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
   width: 440px;
   height: 424px;
 }
@@ -121,7 +126,6 @@
 
 .form-group-title {
   width: 440px;
-  height: 88px;
 }
 
 .form-group-priority {
@@ -204,7 +208,6 @@
 
 .form-group-status {
   width: 440px;
-  height: 88px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -221,12 +224,41 @@
 .form-group-text-assigned {
   width: 440px;
   height: 48px;
+  padding: 0 12px;
   border-radius: 10px;
   border: 1px solid #686868;
+  background-color: var(--color-white);
+  font-family: inherit;
+  font-size: 20px;
+  color: var(--color-black);
 }
 
-.form-group-text-assigned:hover {
-  border: none;
+/* fields */
+
+.form-group-text::placeholder,
+.form-group-textarea::placeholder,
+.subtask-input::placeholder {
+  color: #686868;
+  opacity: 1;
+}
+
+.assigned-input::placeholder {
+  color: var(--color-black);
+  opacity: 1;
+}
+
+.form-group-text-date.has-date {
+  color: var(--color-black);
+}
+
+.form-group-text:focus,
+.form-group-textarea:focus,
+.form-group-text-date:focus,
+.form-group-text-assigned:focus,
+.assigned-field:focus-within,
+.subtask-field:focus-within {
+  outline: none;
+  border-color: var(--join-marker);
 }
 
 .form-section-footer {
@@ -342,6 +374,7 @@
   border: unset;
   outline: none;
   background: none;
+  font-family: inherit;
   font-size: 20px;
 }
 
@@ -462,6 +495,10 @@
   gap: 8px;
 }
 
+.assigned-avatars:empty {
+  display: none;
+}
+
 /* subtasks */
 
 .form-group-deadline {
@@ -485,6 +522,7 @@
   border: unset;
   outline: none;
   background: none;
+  font-family: inherit;
   font-size: 20px;
 }
 
@@ -583,6 +621,7 @@
   border: unset;
   outline: none;
   background: none;
+  font-family: inherit;
   font-size: 16px;
 }
 
@@ -800,15 +839,6 @@
   .form-section {
     flex-direction: column;
     gap: 24px;
-  }
-
-  .form-group-title-textarea,
-  .form-group-title-date {
-    top: 0;
-  }
-
-  .form-group-title-textarea {
-    margin-top: 24px;
   }
 
   .form-section-left,
