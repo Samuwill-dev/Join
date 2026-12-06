@@ -306,9 +306,7 @@
 
   .form-section-footer {
     width: 100%;
-    margin-top: 48px;
-    margin-bottom: 32px;
-    padding-right: 40px;
+    padding-right: 49px;
   }
 
   .form-section-footer-required {
@@ -370,14 +368,6 @@
     margin-left: 16px;
   }
 }
-
-/*@media (max-width: 590px) {
-  .form-section-footer-buttons {
-    position: static;
-    width: 100%;
-    justify-content: center;
-  }
-}*/
 
 @media (max-width: 400px) {
   .form-section-footer-buttons {
