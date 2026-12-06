@@ -689,3 +689,128 @@
     font-size: 16px;
   }
 }
+
+/* flexible layout
+   TODO: Mein Vorschlag für später: Felder flexibel statt fester Breiten, zwei Spalten bis 769px, darunter eine Spalte.
+   Überschreibt die Responsive-Regeln weiter oben (1377px, 602px, 470px).
+   Wenn ihr einverstanden seid, räume ich die alten Regeln danach auf. Sonst einfach diesen Block löschen. */
+
+.form-section {
+  width: 100%;
+  max-width: 976px;
+  height: auto;
+}
+
+.form-section-left,
+.form-section-right {
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+  height: auto;
+}
+
+.form-group-title,
+.form-group-title-textarea,
+.form-group-title-date,
+.form-group-assigned,
+.form-group-status,
+.form-group-deadline,
+.form-group-text,
+.form-group-textarea,
+.form-group-text-date,
+.form-group-text-assigned,
+.assigned-dropdown,
+.subtask-field {
+  width: 100%;
+}
+
+.form-group-text-date {
+  background-position: right 16px center;
+}
+
+.separator-bottom {
+  flex-shrink: 0;
+  height: auto;
+}
+
+.form-group-priority .priority-button-urgent,
+.form-group-priority .priority-button-medium,
+.form-group-priority .priority-button-low {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+@media (max-width: 1377px) {
+  .add-task-form {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .form-section {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .separator-bottom {
+    display: block;
+  }
+
+  .form-group-priority {
+    gap: 8px;
+  }
+
+  .form-group-priority .priority-button-urgent,
+  .form-group-priority .priority-button-medium,
+  .form-group-priority .priority-button-low {
+    font-size: 16px;
+  }
+
+  .form-section-footer {
+    margin-top: 48px;
+    padding-right: 40px;
+  }
+
+  .form-section-footer-required {
+    margin-left: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .add-task-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .form-section {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-group-title-textarea,
+  .form-group-title-date {
+    top: 0;
+  }
+
+  .form-group-title-textarea {
+    margin-top: 24px;
+  }
+
+  .form-section-left,
+  .form-section-right {
+    width: 100%;
+    max-width: none;
+  }
+
+  .separator-bottom {
+    display: none;
+  }
+
+  .form-section-footer {
+    padding-right: 16px;
+  }
+
+  .form-section-footer-required {
+    margin-left: 16px;
+  }
+}
