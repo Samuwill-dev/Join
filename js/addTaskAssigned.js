@@ -43,18 +43,6 @@ async function loadAssignableContacts() {
 
 
 /**
- * Checks if a contact is the logged-in user. The guest has no contact.
- * @param {Contact} contact - The contact to check.
- * @returns {boolean} True if the contact has the email of the logged-in user.
- */
-function isCurrentUser(contact) {
-    const user = getSession();
-    if (!user || user.isGuest) return false;
-    return user.email.toLowerCase() === contact.email.toLowerCase();
-}
-
-
-/**
  * Stops the Enter key in the search field, so the task is not sent.
  * @param {KeyboardEvent} event - The keydown event of the search field.
  */
@@ -126,11 +114,9 @@ function renderAssignedList() {
  * @returns {string} The HTML of the list item.
  */
 function getAssignedItemHtml(contact) {
-    let name = contact.name;
-    if (isCurrentUser(contact)) name += ' (You)';
     let selectedClass = '';
     if (assignedContactIds.includes(contact.id)) selectedClass = 'selected';
-    return getAssignedItemTemplate(contact, name, selectedClass);
+    return getAssignedItemTemplate(contact, selectedClass);
 }
 
 

@@ -20,7 +20,7 @@ function getContactItemTemplate(contact, activeClass) {
         <button class="contact-item ${activeClass}" onclick="selectContact('${contact.id}')">
             <span class="contact-avatar" style="background-color: ${contact.color}">${getInitials(contact.name)}</span>
             <span class="contact-info">
-                <span class="contact-name">${contact.name}</span>
+                <span class="contact-name">${getDisplayName(contact)}</span>
                 <span class="contact-email">${contact.email}</span>
             </span>
         </button>`;
@@ -38,7 +38,7 @@ function getContactDetailsTemplate(contact) {
         <div class="contact-details-head">
             <span class="contact-details-avatar" style="background-color: ${contact.color}">${getInitials(contact.name)}</span>
             <div class="contact-details-title">
-                <h2>${contact.name}</h2>
+                <h2>${getDisplayName(contact)}</h2>
                 ${getContactActionsTemplate(contact.id)}
             </div>
         </div>

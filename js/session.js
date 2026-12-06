@@ -144,3 +144,26 @@ function closeOnOutsideClick(event, button, menu) {
     const isInside = button.contains(event.target) || menu.contains(event.target);
     if (!isInside) closeUserMenu(button, menu);
 }
+
+
+/**
+ * Checks if a contact is the logged-in user. The guest has no contact.
+ * @param {{email: string}} contact - The contact to check.
+ * @returns {boolean} True if the contact has the email of the logged-in user.
+ */
+function isCurrentUser(contact) {
+    const user = getSession();
+    if (!user || user.isGuest) return false;
+    return user.email.toLowerCase() === contact.email.toLowerCase();
+}
+
+
+/**
+ * Returns the name of a contact, with "(You)" if it is the logged-in user.
+ * @param {{name: string, email: string}} contact - The contact to show.
+ * @returns {string} The name to show, e.g. "Sofia Müller (You)".
+ */
+function getDisplayName(contact) {
+    if (isCurrentUser(contact)) return contact.name + ' (You)';
+    return contact.name;
+}
