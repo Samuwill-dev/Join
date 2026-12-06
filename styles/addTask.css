@@ -322,8 +322,11 @@
     margin-bottom: 0;
     padding-bottom: 80px;
   }
+  
+}
 
-  .form-section-footer-buttons {
+@media (max-width: 768px) {
+   .form-section-footer-buttons {
     position: fixed;
     right: 0;
     bottom: 80px;
@@ -368,13 +371,13 @@
   }
 }
 
-@media (max-width: 590px) {
+/*@media (max-width: 590px) {
   .form-section-footer-buttons {
     position: static;
     width: 100%;
     justify-content: center;
   }
-}
+}*/
 
 @media (max-width: 400px) {
   .form-section-footer-buttons {
