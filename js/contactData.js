@@ -21,6 +21,7 @@ async function loadContacts() {
     return contacts;
 }
 
+
 /**
  * @param {Contact} contact
  * @returns {Promise<Contact>}
@@ -31,6 +32,7 @@ async function addContact(contact) {
     return { ...newContact, id: result.name };
 }
 
+
 /**
  * @param {string} id
  * @param {Object} changes
@@ -39,12 +41,14 @@ async function updateContact(id, changes) {
     await patchData('contacts/'+ id, removeId(changes));
 }
 
+
 /**
  * @param {string} id
  */
 async function removeContact(id) {
     await deleteData('contacts/' + id);
 }
+
 
 /**
  * @returns {Promise<Contact[]>}
@@ -67,6 +71,7 @@ async function renderContactlist() {
     return contacts;
 }
 
+
 /**
  * Loads the contact list and shows it. Called when the contacts page opens.
  */
@@ -77,6 +82,7 @@ async function refreshContacts() {
         showErrorToast('Contacts could not be loaded. Please reload the page.');
     }
 }
+
 
 /**
  * Shows the details of a contact in the right half and marks it in the list.
@@ -95,6 +101,7 @@ async function selectContact(id) {
     }
 }
 
+
 /**
  * Opens the edit overlay filled with the data of a contact.
  * @param {string} id - The id of the contact to edit.
@@ -108,6 +115,7 @@ async function editContact(id) {
         showErrorToast('Contact could not be loaded. Please try again.');
     }
 }
+
 
 /**
  * Deletes a contact, clears its details, shows a short confirmation and the updated list.

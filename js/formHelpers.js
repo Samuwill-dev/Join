@@ -1,4 +1,4 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_PATTERN = /^[^\s@]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
 const FULL_NAME_PATTERN = /^\p{L}[\p{L}'-]*( \p{L}[\p{L}'-]*)+$/u;
 const POPUP_DURATION = 1500;
 const ERROR_TOAST_DURATION = 3000;
@@ -21,6 +21,16 @@ function isValidEmail(email) {
  */
 function isValidFullName(name) {
     return FULL_NAME_PATTERN.test(name);
+}
+
+
+/**
+ * Removes spaces at the start and the end and changes the email to lower case.
+ * @param {string} email - The email from the input field.
+ * @returns {string} The cleaned email.
+ */
+function cleanUpEmail(email) {
+    return email.trim().toLowerCase();
 }
 
 

@@ -30,6 +30,7 @@ function getTaskTemplate(task, taskTitle, taskCategory, taskDescription, subtask
     `;
 }
 
+
 /**
  * Returns the HTML shown when a column has no visible tasks.
  * @param {string} columnTitle - The column heading.
@@ -40,6 +41,7 @@ function getNoTasksTemplate(columnTitle) {
         <p class="no-tasks">No tasks ${columnTitle}</p>
     `;
 }
+
 
 /**
  * Returns the category label markup.
@@ -53,6 +55,7 @@ function getCategoryTemplate(categoryClass, categoryText) {
     `;
 }
 
+
 /**
  * Returns the task description markup.
  * @param {string} description - The escaped description text.
@@ -63,6 +66,7 @@ function getDescriptionTemplate(description) {
         <p class="task-description">${description}</p>
     `;
 }
+
 
 /**
  * Returns the subtask progress markup.
@@ -83,6 +87,7 @@ function getSubtaskTemplate(subtasksDone, subtaskCount, progress) {
     `;
 }
 
+
 /**
  * Returns an assigned user's avatar markup.
  * @param {string} color - The avatar background color.
@@ -96,6 +101,7 @@ function getAssignedUserTemplate(color, name, initials) {
         aria-label="${name}">${initials}</span>
     `;
 }
+
 
 /**
  * Returns the HTML for one assigned user in the task dialog.
@@ -111,6 +117,7 @@ function getDialogAssignedUserTemplate(avatar, name) {
         </div>
     `;
 }
+
 
 /**
  * Returns the HTML for one subtask in the task dialog.
@@ -131,6 +138,7 @@ function getDialogSubtaskTemplate(title, index, checked) {
     `;
 }
 
+
 /**
  * Returns the empty subtask state for the task dialog.
  * @returns {string}
@@ -138,6 +146,7 @@ function getDialogSubtaskTemplate(title, index, checked) {
 function getDialogEmptySubtasksTemplate() {
     return '<li>No subtasks</li>';
 }
+
 
 /**
  * Returns the HTML for the task details dialog.
@@ -191,6 +200,7 @@ function getDialogTemplate(displayData) {
     `;
 }
 
+
 /**
  * Returns the heading and options for the task move dialog.
  * @param {string} options - The task status option markup.
@@ -202,6 +212,7 @@ function getTaskMoveMenuTemplate(options) {
         ${options}
     `;
 }
+
 
 /**
  * Returns the HTML for one task move option.

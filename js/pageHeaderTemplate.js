@@ -3,11 +3,12 @@
  * @returns {Promise<void>}
  */
 async function includeHTML() {
-  const elements = document.querySelectorAll('[w3-include-html]');
-  for (const element of elements) {
-    await includeTemplate(element);
-  }
+    const elements = document.querySelectorAll('[w3-include-html]');
+    for (const element of elements) {
+        await includeTemplate(element);
+    }
 }
+
 
 /**
  * Fetches and applies one HTML template.
@@ -15,11 +16,12 @@ async function includeHTML() {
  * @returns {Promise<void>}
  */
 async function includeTemplate(element) {
-  const file = getTemplatePath(element);
-  element.innerHTML = await fetchTemplate(file);
-  configureTemplate(element, file);
-  element.removeAttribute('w3-include-html');
+    const file = getTemplatePath(element);
+    element.innerHTML = await fetchTemplate(file);
+    configureTemplate(element, file);
+    element.removeAttribute('w3-include-html');
 }
+
 
 /**
  * Returns the path configured on a template host.
@@ -27,10 +29,11 @@ async function includeTemplate(element) {
  * @returns {string} Template path.
  */
 function getTemplatePath(element) {
-  const file = element.getAttribute('w3-include-html');
-  if (!file) throw new Error('Missing file path for HTML include.');
-  return file;
+    const file = element.getAttribute('w3-include-html');
+    if (!file) throw new Error('Missing file path for HTML include.');
+    return file;
 }
+
 
 /**
  * Fetches a template and reports failed HTTP responses.
@@ -38,10 +41,11 @@ function getTemplatePath(element) {
  * @returns {Promise<string>} Template HTML.
  */
 async function fetchTemplate(file) {
-  const response = await fetch(file);
-  if (!response.ok) throw new Error(`Could not load ${file}: ${response.status}`);
-  return response.text();
+    const response = await fetch(file);
+    if (!response.ok) throw new Error(`Could not load ${file}: ${response.status}`);
+    return response.text();
 }
+
 
 /**
  * Applies page-specific settings to an included template.
@@ -50,12 +54,13 @@ async function fetchTemplate(file) {
  * @returns {void}
  */
 function configureTemplate(element, file) {
-  const layout = getLayout(element);
-  configureNavigation(element, layout, file);
-  setActivePage(element);
-  setPageHref(element, 'data-privacy-href', 'privacyPolicy');
-  setPageHref(element, 'data-legal-notice-href', 'legalNotice');
+    const layout = getLayout(element);
+    configureNavigation(element, layout, file);
+    setActivePage(element);
+    setPageHref(element, 'data-privacy-href', 'privacyPolicy');
+    setPageHref(element, 'data-legal-notice-href', 'legalNotice');
 }
+
 
 /**
  * Gets and validates the requested template layout.
@@ -63,12 +68,13 @@ function configureTemplate(element, file) {
  * @returns {"internal"|"external"} Template layout.
  */
 function getLayout(element) {
-  const layout = element.getAttribute('data-layout') || 'internal';
-  if (layout !== 'internal' && layout !== 'external') {
-    throw new Error(`Unknown template layout: ${layout}`);
-  }
-  return layout;
+    const layout = element.getAttribute('data-layout') || 'internal';
+    if (layout !== 'internal' && layout !== 'external') {
+        throw new Error(`Unknown template layout: ${layout}`);
+    }
+    return layout;
 }
+
 
 /**
  * Displays the navigation and profile controls for the selected layout.
@@ -78,11 +84,12 @@ function getLayout(element) {
  * @returns {void}
  */
 function configureNavigation(element, layout, file) {
-  const controls = getNavigationElements(element, file);
-  if (layout === 'external') return configureExternalLayout(controls);
-  controls.external.remove();
-  initUserMenu();
+    const controls = getNavigationElements(element, file);
+    if (layout === 'external') return configureExternalLayout(controls);
+    controls.external.remove();
+    initUserMenu();
 }
+
 
 /**
  * Finds the navigation controls required by the template.
@@ -91,12 +98,13 @@ function configureNavigation(element, layout, file) {
  * @returns {{internal: Element, external: Element, profile: Element}} Navigation controls.
  */
 function getNavigationElements(element, file) {
-  const internal = element.querySelector('[data-internal-navigation]');
-  const external = element.querySelector('[data-external-navigation]');
-  const profile = element.querySelector('[data-user-area]');
-  if (!internal || !external || !profile) throw new Error(`The template ${file} is missing required layout elements.`);
-  return { internal, external, profile };
+    const internal = element.querySelector('[data-internal-navigation]');
+    const external = element.querySelector('[data-external-navigation]');
+    const profile = element.querySelector('[data-user-area]');
+    if (!internal || !external || !profile) throw new Error(`The template ${file} is missing required layout elements.`);
+    return { internal, external, profile };
 }
+
 
 /**
  * Applies the external layout without internal navigation or profile control.
@@ -104,11 +112,12 @@ function getNavigationElements(element, file) {
  * @returns {void}
  */
 function configureExternalLayout(controls) {
-  document.body.classList.add('external-layout');
-  controls.internal.remove();
-  controls.external.removeAttribute('hidden');
-  controls.profile.remove();
+    document.body.classList.add('external-layout');
+    controls.internal.remove();
+    controls.external.removeAttribute('hidden');
+    controls.profile.remove();
 }
+
 
 /**
  * Marks the configured page link as current.
@@ -116,12 +125,13 @@ function configureExternalLayout(controls) {
  * @returns {void}
  */
 function setActivePage(element) {
-  const activePage = element.getAttribute('data-active-page');
-  if (!activePage) return;
-  for (const link of element.querySelectorAll('[data-page]')) {
-    setActiveLink(link, activePage);
-  }
+    const activePage = element.getAttribute('data-active-page');
+    if (!activePage) return;
+    for (const link of element.querySelectorAll('[data-page]')) {
+        setActiveLink(link, activePage);
+    }
 }
+
 
 /**
  * Updates one navigation link's active state.
@@ -130,11 +140,12 @@ function setActivePage(element) {
  * @returns {void}
  */
 function setActiveLink(link, activePage) {
-  const isActive = link.getAttribute('data-page') === activePage;
-  link.classList.toggle('active', isActive);
-  if (isActive) link.setAttribute('aria-current', 'page');
-  else link.removeAttribute('aria-current');
+    const isActive = link.getAttribute('data-page') === activePage;
+    link.classList.toggle('active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
 }
+
 
 /**
  * Overrides a page link when a variant-specific target is set.
@@ -144,7 +155,7 @@ function setActiveLink(link, activePage) {
  * @returns {void}
  */
 function setPageHref(element, hrefAttribute, page) {
-  const href = element.getAttribute(hrefAttribute);
-  const link = element.querySelector(`[data-page="${page}"]`);
-  if (href && link) link.setAttribute('href', href);
+    const href = element.getAttribute(hrefAttribute);
+    const link = element.querySelector(`[data-page="${page}"]`);
+    if (href && link) link.setAttribute('href', href);
 }

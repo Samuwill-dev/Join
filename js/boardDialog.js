@@ -15,9 +15,11 @@ function openDialog(taskId) {
     renderDialog(task).showModal();
 }
 
+
 function findTaskById(taskId) {
     return boardTasks.find(task => task.id === taskId);
 }
+
 
 async function toggleDialogSubtask(checkbox) {
     const taskId = document.getElementById('taskDialog').dataset.taskId;
@@ -31,6 +33,7 @@ async function toggleDialogSubtask(checkbox) {
     const isSaved = await trySaveDialogSubtask(task, subtaskIndex, checkbox.checked);
     if (isSaved) await refreshTaskViews(taskId, task);
 }
+
 
 /**
  * Saves the new state of one subtask. If saving fails, the dialog shows the old state again.
@@ -50,9 +53,11 @@ async function trySaveDialogSubtask(task, subtaskIndex, done) {
     }
 }
 
+
 function isValidSubtaskIndex(task, index) {
     return Boolean(task && Number.isInteger(index) && index >= 0 && index < task.subtasks.length);
 }
+
 
 function getUpdatedSubtasks(task, updatedIndex, done) {
     return task.subtasks.map((subtask, index) =>
@@ -60,15 +65,18 @@ function getUpdatedSubtasks(task, updatedIndex, done) {
     );
 }
 
+
 async function saveDialogSubtasks(task, subtasks) {
     await updateTask(task.id, { subtasks });
     task.subtasks = subtasks;
 }
 
+
 async function refreshTaskViews(taskId, fallbackTask) {
     await renderBoard();
     renderDialog(findTaskById(taskId) || fallbackTask);
 }
+
 
 function renderDialog(task) {
     const dialog = document.getElementById('taskDialog');
@@ -76,6 +84,7 @@ function renderDialog(task) {
     dialog.dataset.taskId = task.id;
     return dialog;
 }
+
 
 function getDialogDisplayData(task) {
     const priority = task.priority || TASK_PRIORITY.medium;
@@ -92,6 +101,7 @@ function getDialogDisplayData(task) {
     };
 }
 
+
 function getDialogAssignedUsers(task) {
     return task.assignedTo.map(id => {
         const user = boardContacts.find(contact => contact.id === id);
@@ -100,15 +110,18 @@ function getDialogAssignedUsers(task) {
     }).join('');
 }
 
+
 function formatDialogDueDate(dueDate) {
     if (!dueDate) return 'No due date';
     const [year, month, day] = dueDate.split('-');
     return year && month && day ? `${day}/${month}/${year}` : dueDate;
 }
 
+
 function closeDialog() {
     document.getElementById('taskDialog').close();
 }
+
 
 async function deleteDialogTask() {
     const dialog = document.getElementById('taskDialog');
@@ -120,6 +133,7 @@ async function deleteDialogTask() {
     await renderBoard();
     showTaskDeletedNotice();
 }
+
 
 /**
  * Deletes a task in the database.
@@ -136,6 +150,7 @@ async function tryDeleteTask(taskId) {
     }
 }
 
+
 function showTaskDeletedNotice() {
     const notice = document.getElementById('taskDeletedNotice');
     notice.classList.remove('d-none');
@@ -145,12 +160,14 @@ function showTaskDeletedNotice() {
     }, 3000);
 }
 
+
 function getDialogSubtasks(subtasks) {
     if (!subtasks.length) return getDialogEmptySubtasksTemplate();
     return subtasks.map((subtask, index) => getDialogSubtaskTemplate(
         escapeHtml(subtask.title), index, subtask.done ? 'checked' : ''
     )).join('');
 }
+
 
 function toggleTaskMoveDialog(event, anchor) {
     event.stopPropagation();
@@ -163,6 +180,7 @@ function toggleTaskMoveDialog(event, anchor) {
     openTaskMoveMenu(anchor, task, task.id);
 }
 
+
 function openTaskMoveMenu(anchor, task, taskId) {
     taskMoveMenuAnchor = anchor;
     taskMoveMenu = createTaskMoveMenu(task, taskId);
@@ -171,6 +189,7 @@ function openTaskMoveMenu(anchor, task, taskId) {
     anchor.setAttribute('aria-expanded', 'true');
     taskMoveMenu.querySelector('button:not(:disabled)')?.focus();
 }
+
 
 function createTaskMoveMenu(task, taskId) {
     const menu = document.createElement('div');
@@ -182,6 +201,7 @@ function createTaskMoveMenu(task, taskId) {
     menu.innerHTML = getTaskMoveMenuTemplate(getTaskMoveOptions(task));
     return menu;
 }
+
 
 /**
  * Builds one button for every column except the current one.
@@ -203,6 +223,7 @@ function getTaskMoveOptions(task) {
     return html;
 }
 
+
 function positionTaskMoveMenu(anchor, menu) {
     const bounds = anchor.getBoundingClientRect();
     const left = bounds.right - menu.offsetWidth;
@@ -212,16 +233,19 @@ function positionTaskMoveMenu(anchor, menu) {
     menu.style.top = `${Math.max(8, top)}px`;
 }
 
+
 function closeTaskMoveMenuOnOutside(event) {
     if (taskMoveMenu?.contains(event.target) || taskMoveMenuAnchor?.contains(event.target)) return;
     closeTaskMoveMenu();
 }
+
 
 function handleTaskMoveKeydown(event, anchor) {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
     toggleTaskMoveDialog(event, anchor);
 }
+
 
 function handleTaskMoveMenuKeydown(event) {
     if (event.key !== 'Escape') return;
@@ -230,6 +254,7 @@ function handleTaskMoveMenuKeydown(event) {
     anchor?.focus();
 }
 
+
 function closeTaskMoveMenu() {
     if (!taskMoveMenu) return;
     taskMoveMenu.remove();
@@ -237,6 +262,7 @@ function closeTaskMoveMenu() {
     taskMoveMenu = null;
     taskMoveMenuAnchor = null;
 }
+
 
 async function moveTaskToStatus(taskId, status) {
     const task = findTaskById(taskId);
@@ -249,6 +275,7 @@ async function moveTaskToStatus(taskId, status) {
     await saveTaskMove(updates);
 }
 
+
 /**
  * Checks if the task exists and the target column is a known status.
  * @param {Task} task - The task to move.
@@ -259,6 +286,7 @@ function isValidTaskMove(task, status) {
     if (!task) return false;
     return Object.values(TASK_STATUS).includes(status);
 }
+
 
 /**
  * Saves the new order, closes the move menu and shows the board again.
@@ -273,6 +301,7 @@ async function saveTaskMove(updates) {
         showErrorToast('Task could not be moved. Please try again.');
     }
 }
+
 
 function getTaskMoveOrderUpdates(task, status) {
     const sourceStatus = task.status || TASK_STATUS.todo;

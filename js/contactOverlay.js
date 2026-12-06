@@ -196,7 +196,7 @@ function setContactSaving(isSaving) {
 function getContactValues() {
     return {
         name: capitalizeName(cleanUpName(document.getElementById('contactName').value)),
-        email: document.getElementById('contactEmail').value.trim(),
+        email: cleanUpEmail(document.getElementById('contactEmail').value),
         phone: document.getElementById('contactPhone').value.trim()
     };
 }
