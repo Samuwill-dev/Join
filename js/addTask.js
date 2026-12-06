@@ -11,6 +11,7 @@ function initAddTask() {
     selectPriority(TASK_PRIORITY.medium);
     initDueDate();
     initAssignedTo();
+    initSubtasks();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
     document.getElementById('addTaskForm').addEventListener('reset', handleAddTaskReset);
     clearErrorsOnInput(REQUIRED_TASK_FIELDS);
@@ -61,6 +62,7 @@ function handleAddTaskReset() {
     }
     selectPriority(TASK_PRIORITY.medium);
     resetAssignedTo();
+    resetSubtasks();
     setTimeout(updateCreateButton);
 }
 
@@ -153,7 +155,7 @@ function getTaskValues() {
         category: document.getElementById('taskCategory').value,
         status: TASK_STATUS.todo,
         assignedTo: assignedContactIds,
-        subtasks: []
+        subtasks: subtasks
     };
 }
 

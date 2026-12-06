@@ -26,6 +26,7 @@
     <script src="../js/bordTemplate.js"></script>
     <script src="../js/addTaskTemplates.js"></script>
     <script src="../js/addTaskAssigned.js"></script>
+    <script src="../js/addTaskSubtasks.js"></script>
     <script src="../js/addTask.js"></script>
     <script src="../script.js"></script>
   </head>
@@ -140,16 +141,20 @@
               </section>
 
               <section class="form-group-deadline">
-                Subtask
-                <div class="form-group-deadline">
-                  <input
-                    class="form-group-text-assigned"
-                    type="text"
-                    placeholder="Enter subtask"
-                    id="taskSubtask"
-                    name="taskSubtask"
-                  />
+                Subtasks
+                <div class="subtask-field">
+                  <input class="subtask-input" type="text" placeholder="Add new subtask" id="taskSubtask" name="taskSubtask" autocomplete="off"/>
+                  <div class="subtask-buttons">
+                    <button class="subtask-button" type="button" onclick="clearSubtaskInput()" aria-label="Clear subtask">
+                      <img src="../assets/icons/subtaskClose.svg" alt=""/>
+                    </button>
+                    <span class="subtask-divider"></span>
+                    <button class="subtask-button" type="button" onclick="addSubtask()" aria-label="Add subtask">
+                      <img src="../assets/icons/subtaskCheck.svg" alt=""/>
+                    </button>
+                  </div>
                 </div>
+                <ul class="subtask-list" id="subtaskList"></ul>
               </section>
             </section>
           </form>

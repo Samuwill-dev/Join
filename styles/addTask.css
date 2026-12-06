@@ -462,6 +462,130 @@
   gap: 8px;
 }
 
+/* subtasks */
+
+.form-group-deadline {
+  height: auto;
+}
+
+.subtask-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  border: 1px solid #686868;
+  border-radius: 10px;
+  background-color: var(--color-white);
+}
+
+.subtask-input {
+  flex: 1;
+  min-width: 0;
+  border: unset;
+  outline: none;
+  background: none;
+  font-size: 20px;
+}
+
+.subtask-input:placeholder-shown + .subtask-buttons {
+  display: none;
+}
+
+.subtask-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.subtask-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: unset;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+}
+
+.subtask-button:hover {
+  background-color: var(--color-close-hover);
+}
+
+.subtask-button img {
+  width: 24px;
+  height: 24px;
+}
+
+.subtask-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-divider);
+}
+
+.subtask-list {
+  max-height: 120px;
+  margin: 4px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px 0 16px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.subtask-item:hover {
+  background-color: var(--color-close-hover);
+}
+
+.subtask-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtask-title::before {
+  content: "\2022  ";
+}
+
+.subtask-item .subtask-buttons {
+  visibility: hidden;
+}
+
+.subtask-item:hover .subtask-buttons,
+.subtask-item.editing .subtask-buttons {
+  visibility: visible;
+}
+
+.subtask-item.editing,
+.subtask-item.editing:hover {
+  border-bottom: 1px solid var(--color-blue);
+  border-radius: 0;
+  background-color: var(--color-white);
+}
+
+.subtask-edit-input {
+  flex: 1;
+  min-width: 0;
+  border: unset;
+  outline: none;
+  background: none;
+  font-size: 16px;
+}
+
 @media (max-width: 1377px) {
   .form-section {
     flex-direction: column;
@@ -536,12 +660,14 @@
 }
 
 @media (max-width: 470px) {
-  .assigned-dropdown {
+  .assigned-dropdown,
+  .subtask-field {
     width: 290px;
   }
 
   .assigned-input,
-  .assigned-item {
+  .assigned-item,
+  .subtask-input {
     font-size: 16px;
   }
 }
