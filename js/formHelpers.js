@@ -1,6 +1,7 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FULL_NAME_PATTERN = /^\p{L}[\p{L}'-]*( \p{L}[\p{L}'-]*)+$/u;
 const POPUP_DURATION = 1500;
+const ERROR_TOAST_DURATION = 3000;
 
 
 /**
@@ -156,4 +157,19 @@ function showPopup(popupId, duration) {
     const popup = document.getElementById(popupId);
     popup.classList.add('popup-visible');
     setTimeout(() => popup.classList.remove('popup-visible'), duration);
+}
+
+
+/**
+ * Shows an error message for a short time.
+ * As a popover it is shown above every open dialog.
+ * @param {string} message - The text for the user.
+ */
+function showErrorToast(message) {
+    const toast = document.getElementById('errorToast');
+    if (!toast) return;
+    toast.textContent = message;
+    if (toast.matches(':popover-open')) toast.hidePopover();
+    toast.showPopover();
+    showPopup('errorToast', ERROR_TOAST_DURATION);
 }

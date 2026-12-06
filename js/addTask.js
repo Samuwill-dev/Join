@@ -144,7 +144,7 @@ async function handleAddTaskSubmit(event) {
         await addTask(values);
         finishAddTask();
     } catch (error) {
-        console.error('Task could not be saved:', error);
+        showErrorToast('Task could not be saved. Please try again.');
         setTaskSaving(false);
     }
 }

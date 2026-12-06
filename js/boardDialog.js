@@ -48,7 +48,7 @@ async function trySaveDialogSubtask(task, subtaskIndex, done) {
         await saveDialogSubtasks(task, getUpdatedSubtasks(task, subtaskIndex, done));
         return true;
     } catch (error) {
-        console.error('Subtask could not be saved:', error);
+        showErrorToast('Subtask could not be saved. Please try again.');
         renderDialog(task);
         return false;
     }
@@ -138,7 +138,7 @@ async function tryDeleteTask(taskId) {
         await deleteTask(taskId);
         return true;
     } catch (error) {
-        console.error('Task could not be deleted:', error);
+        showErrorToast('Task could not be deleted. Please try again.');
         return false;
     }
 }
@@ -283,7 +283,7 @@ async function saveTaskMove(updates) {
         closeTaskMoveMenu();
         await renderBoard();
     } catch (error) {
-        console.error('Task could not be moved:', error);
+        showErrorToast('Task could not be moved. Please try again.');
     }
 }
 

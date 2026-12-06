@@ -231,7 +231,7 @@ async function saveTaskDrop(event, status) {
         await saveTaskOrderUpdates(getDropOrderUpdates(status));
         await renderBoard();
     } catch (error) {
-        console.error('Task position could not be saved:', error);
+        showErrorToast('Task could not be moved. Please try again.');
     } finally {
         finishDragging();
     }

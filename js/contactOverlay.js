@@ -157,7 +157,7 @@ async function handleContactSubmit(event) {
     try {
         await submitContact(values);
     } catch (error) {
-        console.error('Contact could not be saved:', error);
+        showErrorToast('Contact could not be saved. Please try again.');
         setContactSaving(false);
     }
 }
