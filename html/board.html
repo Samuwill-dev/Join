@@ -23,6 +23,11 @@
     <script src="../js/taskData.js"></script>
     <script src="../js/bordTemplate.js"></script>
     <script src="../js/bordTemplates.js"></script>
+    <script src="../js/formHelpers.js"></script>
+    <script src="../js/addTaskTemplates.js"></script>
+    <script src="../js/addTaskAssigned.js"></script>
+    <script src="../js/addTaskSubtasks.js"></script>
+    <script src="../js/addTask.js"></script>
 </head>
 
 <body class="app-layout" onload="requireLogin(); includeHTML(); renderBoard()"
@@ -44,7 +49,9 @@
             <div class="columns">
                 <div class="column-head">
                     <h2>To do</h2>
-                    <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
+                    <button class="board-plus-button" type="button" onclick="openAddTaskDialog('todo')" aria-label="Add task to To do">
+                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                    </button>
                 </div>
                 <div class="task-section" id="todo" data-status="todo" ondragover="allowDrop(event)"
                     ondrop="saveTaskDrop(event, 'todo')">
@@ -53,7 +60,9 @@
             <div class="columns">
                 <div class="column-head">
                     <h2>In progress</h2>
-                    <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
+                    <button class="board-plus-button" type="button" onclick="openAddTaskDialog('inProgress')" aria-label="Add task to In progress">
+                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                    </button>
                 </div>
                 <div class="task-section" id="inProgress" data-status="inProgress" ondragover="allowDrop(event)"
                     ondrop="saveTaskDrop(event, 'inProgress')">
@@ -62,7 +71,9 @@
             <div class="columns">
                 <div class="column-head">
                     <h2>Await feedback</h2>
-                    <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="add task button">
+                    <button class="board-plus-button" type="button" onclick="openAddTaskDialog('awaitFeedback')" aria-label="Add task to Await feedback">
+                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                    </button>
                 </div>
                 <div class="task-section" id="awaitFeedback" data-status="awaitFeedback" ondragover="allowDrop(event)"
                     ondrop="saveTaskDrop(event, 'awaitFeedback')">

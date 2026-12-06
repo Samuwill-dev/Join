@@ -59,33 +59,30 @@ function getaddTaskTemplate() {
               <section class="form-group-title">
                 Priority
                 <div class="form-group-priority">
-                  <button class="priority-button-urgent" type="button"id="taskPriorityLow">
-                    Urgent <img src="../assets/icons/up.svg" alt="Up" />
+                  <button class="priority-button-urgent" type="button" data-priority="urgent" onclick="selectPriority('urgent')">
+                    Urgent <img src="../assets/icons/up.svg" alt="" />
                   </button>
-                  <button class="priority-button-medium" type="button"id="taskPriorityMedium">
-                    Medium <img src="../assets/icons/medium.svg" alt="Medium" />
+                  <button class="priority-button-medium" type="button" data-priority="medium" onclick="selectPriority('medium')">
+                    Medium <img src="../assets/icons/medium.svg" alt="" />
                   </button>
-                  <button
-                    class="priority-button-low"
-                    type="button"
-                    id="taskPriorityHigh"
-                  >
-                    Low <img src="../assets/icons/Prio baja.svg" alt="Prio" />
+                  <button class="priority-button-low" type="button" data-priority="low" onclick="selectPriority('low')">
+                    Low <img src="../assets/icons/Prio baja.svg" alt="" />
                   </button>
                 </div>
               </section>
 
               <section class="form-group-assigned">
                 Assigned to
-                <div class="form-group-assigned-select">
-                  <select
-                    class="form-group-text-assigned"
-                    id="taskAssigned"
-                    name="taskAssigned"
-                  >
-                    <option value="">Select contacts to assign</option>
-                  </select>
+                <div class="assigned-dropdown" id="assignedDropdown">
+                  <div class="assigned-field">
+                    <input class="assigned-input" type="text" id="taskAssigned" placeholder="Select contacts to assign" autocomplete="off" aria-label="Search contacts to assign"/>
+                    <button class="assigned-arrow" type="button" id="assignedArrow" aria-label="Open contact list">
+                      <img src="../assets/icons/arrowDropDown.svg" alt=""/>
+                    </button>
+                  </div>
+                  <ul class="assigned-list" id="assignedList"></ul>
                 </div>
+                <div class="assigned-avatars" id="assignedAvatars"></div>
               </section>
 
               <section class="form-group-status">
@@ -107,16 +104,20 @@ function getaddTaskTemplate() {
               </section>
 
               <section class="form-group-deadline">
-                Subtask
-                <div class="form-group-deadline">
-                  <input
-                    class="form-group-text-assigned"
-                    type="text"
-                    placeholder="Enter subtask"
-                    id="taskSubtask"
-                    name="taskSubtask"
-                  />
+                Subtasks
+                <div class="subtask-field">
+                  <input class="subtask-input" type="text" placeholder="Add new subtask" id="taskSubtask" name="taskSubtask" autocomplete="off"/>
+                  <div class="subtask-buttons">
+                    <button class="subtask-button" type="button" onclick="clearSubtaskInput()" aria-label="Clear subtask">
+                      <img src="../assets/icons/subtaskClose.svg" alt=""/>
+                    </button>
+                    <span class="subtask-divider"></span>
+                    <button class="subtask-button" type="button" onclick="addSubtask()" aria-label="Add subtask">
+                      <img src="../assets/icons/subtaskCheck.svg" alt=""/>
+                    </button>
+                  </div>
                 </div>
+                <ul class="subtask-list" id="subtaskList"></ul>
               </section>
             </section>
           </form>
@@ -132,7 +133,6 @@ function getaddTaskTemplate() {
           <button type="button" onclick="clearForm()" class="form-section-footer-clear">Clear <img src="../assets/icons/clear.svg" alt=""/></button>
           <button type="submit" form="addTaskForm" class="form-section-footer-button">Create Task  <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/></button>
         </section>
-
-    </div>
+        </section>
     `;
 }

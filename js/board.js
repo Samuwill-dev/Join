@@ -4,9 +4,14 @@ let taskPlaceholder = null;
 let boardTasks = [];
 let boardContacts = [];
 
-function openAddTaskDialog() {
+/**
+ * Opens the add task form in a dialog. A new task starts in the given column.
+ * @param {string} [status] - A value from TASK_STATUS, "todo" if missing.
+ */
+function openAddTaskDialog(status) {
     const dialog = document.getElementById('createTaskDialog');
     document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
+    initAddTask(status);
     dialog.showModal();
 }
 

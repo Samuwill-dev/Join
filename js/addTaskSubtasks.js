@@ -3,9 +3,11 @@ let editingSubtaskIndex = -1; // -1 means no subtask is edited
 
 
 /**
- * Sets up the subtask field: Enter adds the subtask, Escape empties the field.
+ * Sets up the subtask field with an empty list: Enter adds the subtask, Escape empties the field.
  */
 function initSubtasks() {
+    subtasks = [];
+    editingSubtaskIndex = -1;
     document.getElementById('taskSubtask').addEventListener('keydown', handleSubtaskKeydown);
 }
 
@@ -19,7 +21,10 @@ function handleSubtaskKeydown(event) {
         event.preventDefault();
         addSubtask();
     }
-    if (event.key === 'Escape') clearSubtaskInput();
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        clearSubtaskInput();
+    }
 }
 
 
@@ -99,6 +104,7 @@ function handleSubtaskEditKeydown(event, index) {
         saveSubtask(index);
     }
     if (event.key === 'Escape') {
+        event.preventDefault();
         editingSubtaskIndex = -1;
         renderSubtasks();
     }

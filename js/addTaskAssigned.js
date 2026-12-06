@@ -8,6 +8,7 @@ let assignedContactIds = [];
  * Sets up the "Assigned to" dropdown and loads the contacts.
  */
 async function initAssignedTo() {
+    assignedContactIds = [];
     const input = document.getElementById('taskAssigned');
     input.addEventListener('click', openAssignedList);
     input.addEventListener('focus', openAssignedList);
@@ -89,7 +90,7 @@ function toggleAssignedList() {
  */
 function closeAssignedListOnOutsideClick(event) {
     const dropdown = document.getElementById('assignedDropdown');
-    if (!dropdown.classList.contains('open')) return;
+    if (!dropdown || !dropdown.classList.contains('open')) return;
     if (!dropdown.contains(event.target)) closeAssignedList();
 }
 

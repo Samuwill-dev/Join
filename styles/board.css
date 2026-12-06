@@ -71,6 +71,14 @@ main.content {
     align-items: center;
 }
 
+.board-plus-button {
+    display: flex;
+    padding: 0;
+    border: unset;
+    background: none;
+    cursor: pointer;
+}
+
 .board-plus-icon {
     width: 24px;
 }
@@ -336,7 +344,7 @@ dialog::backdrop {
 }
 
 .create-task-dialog {
-    width: min(1120px, calc(100vw - 32px));
+    width: min(1116px, calc(100vw - 32px));
     max-width: none;
     overflow: auto;
 }
@@ -356,6 +364,10 @@ dialog::backdrop {
     width: 100%;
     height: auto;
     flex-direction: row;
+}
+
+.create-task-dialog .form-section-right-dialog {
+    height: auto;
 }
 
 .create-task-dialog .form-section-left,

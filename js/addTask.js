@@ -2,12 +2,16 @@ const REQUIRED_TASK_FIELDS = ['taskTitle', 'taskDueDate', 'taskCategory'];
 
 let isSavingTask = false;
 let selectedPriority = TASK_PRIORITY.medium;
+let newTaskStatus = TASK_STATUS.todo;
 
 
 /**
- * Sets up the add task form.
+ * Sets up the add task form, on the add task page and in the dialog on the board.
+ * @param {string} [status] - The column of the new task, "todo" if missing.
  */
-function initAddTask() {
+function initAddTask(status) {
+    newTaskStatus = TASK_STATUS.todo;
+    if (status) newTaskStatus = status;
     selectPriority(TASK_PRIORITY.medium);
     initDueDate();
     initAssignedTo();
@@ -153,7 +157,7 @@ function getTaskValues() {
         dueDate: document.getElementById('taskDueDate').value,
         priority: selectedPriority,
         category: document.getElementById('taskCategory').value,
-        status: TASK_STATUS.todo,
+        status: newTaskStatus,
         assignedTo: assignedContactIds,
         subtasks: subtasks
     };
