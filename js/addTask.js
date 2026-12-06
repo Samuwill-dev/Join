@@ -1,13 +1,16 @@
 const REQUIRED_TASK_FIELDS = ['taskTitle', 'taskDueDate', 'taskCategory'];
 
 let isSavingTask = false;
+let selectedPriority = TASK_PRIORITY.medium;
 
 
 /**
  * Sets up the add task form.
  */
 function initAddTask() {
+    selectPriority(TASK_PRIORITY.medium);
     initDueDate();
+    initAssignedTo();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
     document.getElementById('addTaskForm').addEventListener('reset', handleAddTaskReset);
     clearErrorsOnInput(REQUIRED_TASK_FIELDS);
@@ -49,13 +52,15 @@ function checkRequiredField(id) {
 
 
 /**
- * Runs when the form is cleared. Removes all errors and locks the button again.
+ * Runs when the form is cleared. Removes all errors and selections and locks the button again.
  * The fields are only empty after the reset event, so the button is checked a moment later.
  */
 function handleAddTaskReset() {
     for (const id of REQUIRED_TASK_FIELDS) {
         clearFieldError(id);
     }
+    selectPriority(TASK_PRIORITY.medium);
+    resetAssignedTo();
     setTimeout(updateCreateButton);
 }
 
@@ -123,6 +128,19 @@ function setTaskSaving(isSaving) {
 
 
 /**
+ * Selects a priority and marks only its button.
+ * @param {string} priority - A value from TASK_PRIORITY.
+ */
+function selectPriority(priority) {
+    selectedPriority = priority;
+    const buttons = document.querySelectorAll('[data-priority]');
+    for (const button of buttons) {
+        button.classList.toggle('selected', button.dataset.priority === priority);
+    }
+}
+
+
+/**
  * Reads the values of the add task form.
  * @returns {Task} The new task without id.
  */
@@ -131,10 +149,10 @@ function getTaskValues() {
         title: document.getElementById('taskTitle').value.trim(),
         description: document.getElementById('taskDescription').value.trim(),
         dueDate: document.getElementById('taskDueDate').value,
-        priority: TASK_PRIORITY.medium,
+        priority: selectedPriority,
         category: document.getElementById('taskCategory').value,
         status: TASK_STATUS.todo,
-        assignedTo: [],
+        assignedTo: assignedContactIds,
         subtasks: []
     };
 }
