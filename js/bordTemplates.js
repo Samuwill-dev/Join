@@ -194,7 +194,9 @@ function getDialogTemplate(displayData) {
                 <button class="task-dialog-action" type="button" onclick="deleteDialogTask()">
                     <img src="../assets/icons/delete.svg" alt="">Delete
                 </button>
-                <span><img src="../assets/icons/edit.svg" alt="">Edit</span>
+                <button class="task-dialog-action" type="button" onclick="openEditTaskDialog('${displayData.taskId}')">
+                    <img src="../assets/icons/edit.svg" alt="">Edit
+                </button>
             </div>
         </div>
     `;

@@ -209,6 +209,13 @@ dialog::backdrop {
     object-fit: contain;
 }
 
+@media (max-width: 465px) {
+    .create-task-dialog .form-section-footer-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 @media (max-width: 400px) {
     .create-task-dialog {
         width: calc(100vw - 16px);

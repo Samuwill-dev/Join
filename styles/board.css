@@ -100,6 +100,11 @@ main.content {
     border-radius: 16px;
 }
 
+.task-section.is-empty {
+    height: auto;
+    min-height: 0;
+}
+
 .task-head {
     display: flex;
     justify-content: space-between
@@ -236,7 +241,7 @@ main.content {
     .board {
         display: flex;
         flex-direction: column;
-        gap: 25px;
+        gap: 0;
     }
 
     .columns {
@@ -253,8 +258,8 @@ main.content {
         align-content: start;
         width: 100%;
         max-width: none;
-        height: 50vh;
-        min-height: 220px;
+        height: auto;
+        min-height: 0;
     }
 
     main.content {

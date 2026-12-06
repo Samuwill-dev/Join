@@ -89,6 +89,7 @@ function renderDialog(task) {
 function getDialogDisplayData(task) {
     const priority = task.priority || TASK_PRIORITY.medium;
     return {
+        taskId: task.id,
         category: getTaskCategory(task),
         title: escapeHtml(task.title),
         description: getTaskDescription(task),

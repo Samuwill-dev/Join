@@ -8,12 +8,19 @@ let boardContacts = [];
  * Opens the add task form in a dialog. A new task starts in the given column.
  * @param {string} [status] - A value from TASK_STATUS, "todo" if missing.
  */
-function openAddTaskDialog(status) {
+async function openAddTaskDialog(status) {
     const dialog = document.getElementById('createTaskDialog');
     document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
-    initAddTask(status);
+    document.getElementById('taskPopupText').textContent = 'Task added to board';
+    document.querySelector('.form-section-header h1').textContent = 'Add Task';
+    document.querySelector('.form-section-footer-button').innerHTML =
+        'Create Task <img class="summary-to-do-create" src="../assets/icons/done.svg" alt="Done Icon"/>';
+    document.querySelector('.form-section-footer-clear').classList.remove('d-none');
+    await initAddTask(status);
     dialog.showModal();
 }
+
+
 
 
 function closeCreateTaskDialog() {
@@ -52,6 +59,7 @@ async function loadBoardData() {
 function renderColumn(status) {
     const section = document.querySelector(`[data-status="${status}"]`);
     const tasks = getVisibleTasks(status);
+    section.classList.toggle('is-empty', tasks.length === 0);
     section.innerHTML = tasks.length
         ? tasks.map(createTaskCard).join('')
         : getNoTasksTemplate(getColumnTitle(section));

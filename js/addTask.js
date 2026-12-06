@@ -9,13 +9,14 @@ let newTaskStatus = TASK_STATUS.todo;
  * Sets up the add task form, on the add task page and in the dialog on the board.
  * @param {string} [status] - The column of the new task, "todo" if missing.
  */
-function initAddTask(status) {
+async function initAddTask(status) {
+    if (typeof resetEditTaskMode === 'function') resetEditTaskMode();
     isSavingTask = false;
     newTaskStatus = TASK_STATUS.todo;
     if (status) newTaskStatus = status;
     selectPriority(TASK_PRIORITY.medium);
     initDueDate();
-    initAssignedTo();
+    await initAssignedTo();
     initSubtasks();
     initCategory();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
@@ -76,7 +77,11 @@ function checkRequiredFieldOnBlur(event, id) {
 function checkRequiredField(id) {
     const value = document.getElementById(id).value.trim();
     let error = getRequiredError(value);
-    if (id === 'taskDueDate') error = getDueDateError(value);
+    if (id === 'taskDueDate') {
+        error = typeof getTaskDueDateError === 'function'
+            ? getTaskDueDateError(value)
+            : getDueDateError(value);
+    }
     if (error) showFieldError(id, error);
 }
 
@@ -141,7 +146,11 @@ async function handleAddTaskSubmit(event) {
     if (!validateTask(values)) return;
     setTaskSaving(true);
     try {
-        await addTask(values);
+        if (typeof saveTaskFormValues === 'function') {
+            await saveTaskFormValues(values);
+        } else {
+            await addTask(values);
+        }
         finishAddTask();
     } catch (error) {
         showErrorToast('Task could not be saved. Please try again.');
@@ -155,10 +164,14 @@ async function handleAddTaskSubmit(event) {
  * In the dialog on the board, the dialog closes and the board shows the new task.
  */
 function finishAddTask() {
+    const wasEditing = typeof editTaskId !== 'undefined' && Boolean(editTaskId);
+    if (wasEditing) document.getElementById('taskPopupText').textContent = 'Task updated';
     showPopup('taskPopup', POPUP_DURATION);
     if (document.getElementById('createTaskDialog')) {
         closeCreateTaskDialog();
-        renderBoard();
+        renderBoard().then(() => {
+            if (wasEditing) openDialog(editTaskId);
+        });
     } else {
         setTimeout(gotoBoard, POPUP_DURATION);
     }
@@ -214,7 +227,9 @@ function getTaskValues() {
 function validateTask(values) {
     const errors = {
         taskTitle: getRequiredError(values.title),
-        taskDueDate: getDueDateError(values.dueDate),
+        taskDueDate: typeof getTaskDueDateError === 'function'
+            ? getTaskDueDateError(values.dueDate)
+            : getDueDateError(values.dueDate),
         taskCategory: getRequiredError(values.category)
     };
     let isValid = true;
@@ -226,6 +241,8 @@ function validateTask(values) {
     }
     return isValid;
 }
+
+
 
 
 /**
