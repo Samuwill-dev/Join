@@ -31,18 +31,27 @@ async function toggleDialogSubtask(checkbox) {
         console.error('Cannot update subtask:', taskId, subtaskIndex);
         return;
     }
-
-    const subtasks = getUpdatedSubtasks(task, subtaskIndex, checkbox.checked);
     checkbox.disabled = true;
+    const isSaved = await trySaveDialogSubtask(task, subtaskIndex, checkbox.checked);
+    if (isSaved) await refreshTaskViews(taskId, task);
+}
+
+/**
+ * Saves the new state of one subtask. If saving fails, the dialog shows the old state again.
+ * @param {Task} task - The task the subtask belongs to.
+ * @param {number} subtaskIndex - Position of the subtask in the list.
+ * @param {boolean} done - New state of the subtask.
+ * @returns {Promise<boolean>} True if the subtask was saved.
+ */
+async function trySaveDialogSubtask(task, subtaskIndex, done) {
     try {
-        await saveDialogSubtasks(task, subtasks);
+        await saveDialogSubtasks(task, getUpdatedSubtasks(task, subtaskIndex, done));
+        return true;
     } catch (error) {
         console.error('Subtask could not be saved:', error);
         renderDialog(task);
-        return;
+        return false;
     }
-
-    await refreshTaskViews(taskId, task);
 }
 
 function isValidSubtaskIndex(task, index) {
@@ -112,17 +121,26 @@ async function deleteDialogTask() {
         console.error('Cannot delete task: no task ID in dialog.');
         return;
     }
-
-    try {
-        await deleteTask(taskId);
-    } catch (error) {
-        console.error('Task could not be deleted:', error);
-        return;
-    }
-
+    const isDeleted = await tryDeleteTask(taskId);
+    if (!isDeleted) return;
     dialog.close();
     await renderBoard();
     showTaskDeletedNotice();
+}
+
+/**
+ * Deletes a task in the database.
+ * @param {string} taskId - ID of the task.
+ * @returns {Promise<boolean>} True if the task was deleted.
+ */
+async function tryDeleteTask(taskId) {
+    try {
+        await deleteTask(taskId);
+        return true;
+    } catch (error) {
+        console.error('Task could not be deleted:', error);
+        return false;
+    }
 }
 
 function showTaskDeletedNotice() {
@@ -143,20 +161,15 @@ function getDialogSubtasks(subtasks) {
 
 function toggleTaskMoveDialog(event, anchor) {
     event.stopPropagation();
-    if (taskMoveMenuAnchor === anchor) {
-        closeTaskMoveMenu();
-        return;
-    }
-
+    const isSameAnchor = taskMoveMenuAnchor === anchor;
     closeTaskMoveMenu();
-    const taskElement = anchor.closest('.task');
-    const taskId = taskElement?.dataset.taskId;
+    if (isSameAnchor) return;
+    const taskId = anchor.closest('.task')?.dataset.taskId;
     const task = findTaskById(taskId);
     if (!task || !task.id) {
         console.error('Cannot open task move menu: task not found.', taskId);
         return;
     }
-
     openTaskMoveMenu(anchor, task, task.id);
 }
 
@@ -176,22 +189,28 @@ function createTaskMoveMenu(task, taskId) {
     menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-label', 'Move task to');
     menu.dataset.taskId = taskId;
+    menu.innerHTML = getTaskMoveMenuTemplate(getTaskMoveOptions(task));
+    return menu;
+}
 
+/**
+ * Builds one button for every column except the current one.
+ * The arrow points down for columns further right on the board.
+ * @param {Task} task - The task to move.
+ * @returns {string} HTML of the buttons.
+ */
+function getTaskMoveOptions(task) {
     const currentStatus = task.status || TASK_STATUS.todo;
     const statusOrder = Object.keys(TASK_STATUS_LABELS);
-    const currentStatusIndex = statusOrder.indexOf(currentStatus);
-    const options = Object.entries(TASK_STATUS_LABELS)
-        .filter(([status]) => status !== currentStatus)
-        .map(([status, label]) => {
-            const directionClass = statusOrder.indexOf(status) > currentStatusIndex
-                ? 'task-move-direction-down' : '';
-            return {
-                status, markup: getTaskMoveOptionTemplate(status, label, directionClass)
-            };
-        });
-    menu.innerHTML = getTaskMoveMenuTemplate(options.map(option => option.markup).join(''));
-
-    return menu;
+    const currentIndex = statusOrder.indexOf(currentStatus);
+    let html = '';
+    for (const status of statusOrder) {
+        if (status === currentStatus) continue;
+        let directionClass = '';
+        if (statusOrder.indexOf(status) > currentIndex) directionClass = 'task-move-direction-down';
+        html += getTaskMoveOptionTemplate(status, TASK_STATUS_LABELS[status], directionClass);
+    }
+    return html;
 }
 
 function positionTaskMoveMenu(anchor, menu) {
@@ -231,17 +250,34 @@ function closeTaskMoveMenu() {
 
 async function moveTaskToStatus(taskId, status) {
     const task = findTaskById(taskId);
-    if (!task || !task.id || !Object.values(TASK_STATUS).includes(status)) {
+    if (!isValidTaskMove(task, status)) {
         console.error('Cannot move task: task or destination status is invalid.', taskId, status);
         return;
     }
-
     const updates = getTaskMoveOrderUpdates(task, status);
     if (!updates.length) {
         closeTaskMoveMenu();
         return;
     }
+    await saveTaskMove(updates);
+}
 
+/**
+ * Checks if the task exists and the target column is a known status.
+ * @param {Task} task - The task to move.
+ * @param {string} status - The target column.
+ * @returns {boolean} True if the task can be moved.
+ */
+function isValidTaskMove(task, status) {
+    if (!task || !task.id) return false;
+    return Object.values(TASK_STATUS).includes(status);
+}
+
+/**
+ * Saves the new order, closes the move menu and shows the board again.
+ * @param {Object[]} updates - Order changes from getTaskMoveOrderUpdates.
+ */
+async function saveTaskMove(updates) {
     try {
         await saveTaskOrderUpdates(updates);
         closeTaskMoveMenu();
