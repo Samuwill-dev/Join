@@ -330,8 +330,3 @@ header h4 {
     }
 }
 
-@media (max-width: 1370px) {
-     body.app-layout main {
-        min-height: calc(112vh - 160px);
-    }
-}
