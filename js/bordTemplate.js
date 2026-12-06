@@ -1,12 +1,3 @@
-function createBoardTemplate() {
-    return `
-    <div class="board">
-    <img src="../assets/icons/bord-logo.svg" alt="">
-    </div>
-    `;
-}
-
-
 function getaddTaskTemplate() {
     return `
     <section class="add-task-form-dialog">

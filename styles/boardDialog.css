@@ -235,34 +235,3 @@ dialog::backdrop {
         width: 200px;
     }
 }
-
-/*@media (max-width: 900px) {
-    .create-task-dialog .form-section {
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .create-task-dialog .form-section-left,
-    .create-task-dialog .form-section-right,
-    .create-task-dialog .form-group-title,
-    .create-task-dialog .form-group-assigned,
-    .create-task-dialog .form-group-status,
-    .create-task-dialog .form-group-deadline,
-    .create-task-dialog .form-group-title-textarea,
-    .create-task-dialog .form-group-title-date,
-    .create-task-dialog .form-group-text,
-    .create-task-dialog .form-group-textarea,
-    .create-task-dialog .form-group-text-date,
-    .create-task-dialog .form-group-text-assigned {
-        width: 100%;
-    }
-
-    .create-task-dialog .form-section-left,
-    .create-task-dialog .form-section-right {
-        height: auto;
-    }
-
-    .create-task-dialog .form-section-footer-buttons {
-        position: static;
-    }
-}*/
