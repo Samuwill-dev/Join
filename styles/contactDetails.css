@@ -245,6 +245,13 @@
         position: fixed;
         left: 50%;
         bottom: 184px;
+        width: max-content;
+        max-width: calc(100vw - 32px);
+        height: auto;
+        min-height: 74px;
+        padding: 16px 25px;
+        white-space: normal;
+        text-align: center;
         transform: translate(-50%, 100vh);
     }
 
