@@ -90,15 +90,16 @@ function getaddTaskTemplate() {
                 Category <span class="form-section-footer-required-star">*</span>
                 </span>
                 <div class="form-group-status input-group">
-                  <select
-                    class="form-group-text-assigned"
-                    id="taskCategory"
-                    name="taskCategory"
-                  >
-                    <option value="">Select task category</option>
-                    <option value="technical">Technical Task</option>
-                    <option value="userStory">User Story</option>
-                  </select>
+                  <div class="category-dropdown" id="categoryDropdown">
+                    <button class="category-field" type="button" id="taskCategory" value="" onclick="toggleCategoryList()">
+                      <span id="categoryText">Select task category</span>
+                      <img class="category-arrow" src="../assets/icons/arrowDropDown.svg" alt=""/>
+                    </button>
+                    <ul class="category-list">
+                      <li><button class="category-option" type="button" onclick="selectCategory('technical', this)">Technical Task</button></li>
+                      <li><button class="category-option" type="button" onclick="selectCategory('userStory', this)">User Story</button></li>
+                    </ul>
+                  </div>
                   <span class="error-msg" id="taskCategoryError" aria-live="polite"></span>
                 </div>
               </section>
