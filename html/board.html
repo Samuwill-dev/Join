@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Board</title>
-    <link rel="shortcut icon" href="../assets/icons/favorite-icon.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/icons/favoriteIcon.svg" type="image/x-icon">
 
     <link rel="stylesheet" href="../styles/fonts.css">
     <link rel="stylesheet" href="../styles/variables.css">
@@ -26,8 +26,8 @@
     <script src="../js/data.js"></script>
     <script src="../js/contactData.js"></script>
     <script src="../js/taskData.js"></script>
-    <script src="../js/bordTemplate.js"></script>
-    <script src="../js/bordTemplates.js"></script>
+    <script src="../js/boardAddTaskTemplate.js"></script>
+    <script src="../js/boardTemplates.js"></script>
     <script src="../js/formHelpers.js"></script>
     <script src="../js/addTaskTemplates.js"></script>
     <script src="../js/addTaskAssigned.js"></script>
@@ -46,7 +46,7 @@
                 <label class="search-task" for="search-input">
                     <input class="search-task-input" id="search-input" type="text" placeholder="Find Task"
                         oninput="renderBoard()" />
-                    <img class="search-task-icon" src="../assets/icons/search-icon.svg" alt="start searching">
+                    <img class="search-task-icon" src="../assets/icons/searchIcon.svg" alt="start searching">
                 </label>
                 <button class="btn btn-primary" type="button" onclick="openAddTaskDialog()">Add task +</button>
             </div>
@@ -56,7 +56,7 @@
                 <div class="column-head">
                     <h2>To do</h2>
                     <button class="board-plus-button" type="button" onclick="openAddTaskDialog('todo')" aria-label="Add task to To do">
-                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                        <img class="board-plus-icon" src="../assets/icons/plusIcon.svg" alt="">
                     </button>
                 </div>
                 <div class="task-section" id="todo" data-status="todo" ondragover="allowDrop(event)"
@@ -67,7 +67,7 @@
                 <div class="column-head">
                     <h2>In progress</h2>
                     <button class="board-plus-button" type="button" onclick="openAddTaskDialog('inProgress')" aria-label="Add task to In progress">
-                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                        <img class="board-plus-icon" src="../assets/icons/plusIcon.svg" alt="">
                     </button>
                 </div>
                 <div class="task-section" id="inProgress" data-status="inProgress" ondragover="allowDrop(event)"
@@ -78,7 +78,7 @@
                 <div class="column-head">
                     <h2>Await feedback</h2>
                     <button class="board-plus-button" type="button" onclick="openAddTaskDialog('awaitFeedback')" aria-label="Add task to Await feedback">
-                        <img class="board-plus-icon" src="../assets/icons/plus-icon.svg" alt="">
+                        <img class="board-plus-icon" src="../assets/icons/plusIcon.svg" alt="">
                     </button>
                 </div>
                 <div class="task-section" id="awaitFeedback" data-status="awaitFeedback" ondragover="allowDrop(event)"

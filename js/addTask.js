@@ -160,7 +160,7 @@ function finishAddTask() {
         closeCreateTaskDialog();
         renderBoard();
     } else {
-        setTimeout(gotoBoard, POPUP_DURATION);
+        setTimeout(goToBoard, POPUP_DURATION);
     }
 }
 

@@ -92,7 +92,7 @@
   font-family: inherit;
   font-size: 20px;
   color: #686868;
-  background: #ffffff url("../assets/icons/calender.svg") no-repeat right 16px center;
+  background: #ffffff url("../assets/icons/calendar.svg") no-repeat right 16px center;
   padding-left: 16px;
   cursor: pointer;
 }

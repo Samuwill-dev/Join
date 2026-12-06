@@ -268,7 +268,7 @@ async function saveContactFromForm(values) {
     await addContact({ ...values, color: getRandomColor() });
     closeContactOverlay();
     setTimeout(() => showPopup('contactPopup', POPUP_DURATION), OVERLAY_ANIMATION_TIME);
-    await renderContactlist();
+    await renderContactList();
 }
 
 

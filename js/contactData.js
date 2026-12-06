@@ -53,7 +53,7 @@ async function removeContact(id) {
 /**
  * @returns {Promise<Contact[]>}
  */
-async function renderContactlist() {
+async function renderContactList() {
     const contacts = await loadContacts();
     contacts.sort((a, b) => a.name.localeCompare(b.name));
     let currentLetter = '';
@@ -77,7 +77,7 @@ async function renderContactlist() {
  */
 async function refreshContacts() {
     try {
-        await renderContactlist();
+        await renderContactList();
     } catch (error) {
         showErrorToast('Contacts could not be loaded. Please reload the page.');
     }
@@ -95,7 +95,7 @@ async function selectContact(id) {
         if (!selectedContact) return;
         document.getElementById('contactDetails').innerHTML = getContactDetailsTemplate(selectedContact);
         showContactDetails();
-        await renderContactlist();
+        await renderContactList();
     } catch (error) {
         showErrorToast('Contact could not be loaded. Please try again.');
     }

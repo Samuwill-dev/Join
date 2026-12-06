@@ -1,4 +1,4 @@
-function getaddTaskTemplate() {
+function getAddTaskTemplate() {
     return `
     <section class="add-task-form">
           <section class="form-section-header">
@@ -58,7 +58,7 @@ function getaddTaskTemplate() {
                     Medium <img src="../assets/icons/medium.svg" alt="" />
                   </button>
                   <button class="priority-button-low" type="button" data-priority="low" onclick="selectPriority('low')">
-                    Low <img src="../assets/icons/Prio baja.svg" alt="" />
+                    Low <img src="../assets/icons/low.svg" alt="" />
                   </button>
                 </div>
               </section>

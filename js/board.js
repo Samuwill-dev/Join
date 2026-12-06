@@ -10,7 +10,7 @@ let boardContacts = [];
  */
 function openAddTaskDialog(status) {
     const dialog = document.getElementById('createTaskDialog');
-    document.getElementById('createTaskTemplate').innerHTML = getaddTaskTemplate();
+    document.getElementById('createTaskTemplate').innerHTML = getAddTaskTemplate();
     initAddTask(status);
     dialog.showModal();
 }

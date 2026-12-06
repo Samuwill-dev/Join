@@ -87,7 +87,7 @@
 }
 
 .task-priority-icon.priority-low {
-    background-image: url('../assets/icons/Prio baja.svg');
+    background-image: url('../assets/icons/low.svg');
 }
 
 .assigned-users {
