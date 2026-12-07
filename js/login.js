@@ -12,6 +12,7 @@ const MOBILE_MAX_WIDTH = 768; // same as the media query in login.css
  * Hides the login form and shows the sign up form.
  */
 function showSignup() {
+    LOGIN_FIELDS.forEach(clearFieldError);
     document.getElementById('loginMain').classList.add('d-none');
     document.getElementById('signupWrap').classList.add('d-none');
     document.getElementById('signupMain').classList.remove('d-none');
@@ -22,6 +23,8 @@ function showSignup() {
  * Hides the sign up form and shows the login form.
  */
 function showLogin() {
+    SIGNUP_FIELDS.forEach(clearFieldError);
+    clearPrivacyError();
     document.getElementById('signupMain').classList.add('d-none');
     document.getElementById('loginMain').classList.remove('d-none');
     document.getElementById('signupWrap').classList.remove('d-none');
@@ -44,6 +47,7 @@ function initLoginForm() {
     document.getElementById('loginForm').addEventListener('submit', handleLogin);
     document.getElementById('guestLoginBtn').addEventListener('click', loginAsGuest);
     clearErrorsOnInput(LOGIN_FIELDS);
+    initLoginErrorsOnBlur(LOGIN_FIELDS);
     initPasswordToggle('loginPassword');
 }
 
@@ -55,10 +59,9 @@ function initLoginForm() {
 async function handleLogin(event) {
     event.preventDefault();
     LOGIN_FIELDS.forEach(clearFieldError);
-    const values = getLoginValues();
-    if (!validateLogin(values)) return;
+    if (!validateLoginFields(LOGIN_FIELDS)) return;
     setLoginLoading(true);
-    const user = await checkCredentials(values);
+    const user = await checkCredentials(getLoginValues());
     if (user) return loginAndRedirect(user);
     setLoginLoading(false);
 }
@@ -73,44 +76,6 @@ function getLoginValues() {
         email: cleanUpEmail(document.getElementById('loginEmail').value),
         password: document.getElementById('loginPassword').value
     };
-}
-
-
-/**
- * Checks the login inputs and shows errors below the fields.
- * @param {{email: string, password: string}} values - The values of the login form.
- * @returns {boolean} True if all inputs are valid.
- */
-function validateLogin(values) {
-    const emailError = getEmailError(values.email);
-    const passwordError = values.password ? '' : 'Please enter your password.';
-    if (emailError) showFieldError('loginEmail', emailError);
-    if (passwordError) showFieldError('loginPassword', passwordError);
-    return !emailError && !passwordError;
-}
-
-
-/**
- * Returns the error message for the name, or an empty text if it is valid.
- * @param {string} name - The name from the form.
- * @returns {string} The error message or "".
- */
-function getNameError(name) {
-    if (!name) return 'Please enter your name.';
-    if (!isValidFullName(name)) return 'Please enter your first and last name.';
-    return '';
-}
-
-
-/**
- * Returns the error message for the email, or an empty text if it is valid.
- * @param {string} email - The email from the form.
- * @returns {string} The error message or "".
- */
-function getEmailError(email) {
-    if (!email) return 'Please enter your email.';
-    if (!isValidEmail(email)) return 'Please enter a valid email address.';
-    return '';
 }
 
 
@@ -181,6 +146,9 @@ function initSignupForm() {
     form.addEventListener('submit', handleSignup);
     form.addEventListener('input', updateSignupButton);
     clearErrorsOnInput(SIGNUP_FIELDS);
+    initLoginErrorsOnBlur(SIGNUP_FIELDS);
+    document.getElementById('privacyCheck').addEventListener('blur', checkPrivacyOnBlur);
+    document.getElementById('privacyCheck').addEventListener('change', clearPrivacyError);
     initPasswordToggle('signupPassword');
     initPasswordToggle('signupConfirm');
 }
@@ -204,8 +172,8 @@ function updateSignupButton() {
 async function handleSignup(event) {
     event.preventDefault();
     SIGNUP_FIELDS.forEach(clearFieldError);
+    if (!validateLoginFields(SIGNUP_FIELDS)) return;
     const values = getSignupValues();
-    if (!validateSignup(values)) return;
     document.getElementById('signupBtn').disabled = true;
     const isCreated = await createAccount(values);
     if (isCreated) return finishSignup(values.email);
@@ -224,23 +192,6 @@ function getSignupValues() {
         password: document.getElementById('signupPassword').value,
         confirm: document.getElementById('signupConfirm').value
     };
-}
-
-
-/**
- * Checks the sign up inputs and shows errors below the fields.
- * @param {{name: string, email: string, password: string, confirm: string}} values - The form values.
- * @returns {boolean} True if all inputs are valid.
- */
-function validateSignup(values) {
-    const errors = {
-        signupName: getNameError(values.name),
-        signupEmail: getEmailError(values.email),
-        signupPassword: values.password ? '' : 'Please enter a password.',
-        signupConfirm: values.password === values.confirm ? '' : "Your passwords don't match. Please try again."
-    };
-    Object.entries(errors).forEach(([id, message]) => { if (message) showFieldError(id, message); });
-    return Object.values(errors).every(message => message === '');
 }
 
 
@@ -312,6 +263,8 @@ function finishSignup(email) {
  */
 function resetSignupForm() {
     document.getElementById('signupForm').reset();
+    SIGNUP_FIELDS.forEach(clearFieldError);
+    clearPrivacyError();
     resetPasswordToggle('signupPassword');
     resetPasswordToggle('signupConfirm');
     updateSignupButton();
