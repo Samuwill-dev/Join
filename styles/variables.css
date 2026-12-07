@@ -22,7 +22,7 @@
     --color-board-dialog-text: rgb(0, 0, 0);
     --color-board-dialog-backdrop: rgb(0 0 0 / 10%);
     --color-board-empty-shadow: rgb(0 0 0 / 8%);
-    --color-board-task-shadow: rgb(0 0 0 / 10%);
+    --color-board-task-shadow: rgb(0 0 0 / 8%);
 
     /* contacts colors */
     --color-contact-list-shadow: rgb(0 0 0 / 8%);

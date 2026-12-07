@@ -159,29 +159,6 @@ function getTaskSubtasks(task) {
 
 
 /**
- * Builds the assigned-user markup for a task.
- * @param {Task} task - The task with assigned user ids.
- * @returns {string}
- */
-function getAssignedUsers(task) {
-    return task.assignedTo.map(getAssignedUser).join('');
-}
-
-
-/**
- * Builds avatar markup for an assigned user, if found.
- * @param {string} id - The assigned user's id.
- * @returns {string}
- */
-function getAssignedUser(id) {
-    const user = boardContacts.find(contact => contact.id === id);
-    if (!user) return '';
-    const initials = user.name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
-    return getAssignedUserTemplate(user.color || '#4589ff', escapeHtml(user.name), initials);
-}
-
-
-/**
  * Escapes text before inserting it into HTML.
  * @param {string} value - The text to escape.
  * @returns {string}

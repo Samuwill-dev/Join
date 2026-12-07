@@ -104,6 +104,19 @@ function getAssignedUserTemplate(color, name, initials) {
 
 
 /**
+ * Returns the "+N" avatar for the users that are not shown on a task card.
+ * @param {number} count - The number of hidden users.
+ * @returns {string}
+ */
+function getMoreUsersTemplate(count) {
+    return `
+        <span class="user-avatar user-avatar-more"
+        aria-label="${count} more users">+${count}</span>
+    `;
+}
+
+
+/**
  * Returns the HTML for one assigned user in the task dialog.
  * @param {string} avatar - The user's avatar markup.
  * @param {string} name - The escaped user name.

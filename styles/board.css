@@ -61,7 +61,9 @@ main.content {
 .columns {
     display: flex;
     flex-direction: column;
-    width: 320px;
+    flex: 1;
+    min-width: 0;
+    max-width: 252px;
 }
 
 .column-head {
@@ -222,6 +224,7 @@ main.content {
 
     .columns {
         width: 100%;
+        max-width: none;
     }
 
     .task-section {
