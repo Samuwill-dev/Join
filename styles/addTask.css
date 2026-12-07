@@ -178,12 +178,15 @@
 }
 
 .form-section-footer {
-  width: 1093px;
+  width: 100%;
+  max-width: 1189px;
   height: 56px;
+  padding: 0 96px 0 117px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   margin-top: 24px;
+  margin-bottom: 32px;
 }
 
 .form-section-footer-buttons {
@@ -250,7 +253,6 @@
 .form-section-footer-required {
   width: 170px;
   height: 27px;
-  margin-left: 117px;
 }
 
 .form-section-footer-required-star {
@@ -301,16 +303,14 @@
   }
 
   .form-section {
+    max-width: 945px;
     gap: 32px;
   }
 
   .form-section-footer {
-    width: 100%;
-    padding-right: 49px;
-  }
-
-  .form-section-footer-required {
-    margin-left: 40px;
+    max-width: 1025px;
+    padding-right: 40px;
+    padding-left: 40px;
   }
 }
 
@@ -362,10 +362,7 @@
 
   .form-section-footer {
     padding-right: 16px;
-  }
-
-  .form-section-footer-required {
-    margin-left: 16px;
+    padding-left: 16px;
   }
 }
 

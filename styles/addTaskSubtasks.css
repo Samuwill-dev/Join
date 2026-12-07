@@ -61,8 +61,8 @@
 }
 
 .subtask-list {
-  height: 120px;
-  max-height: 120px;
+  height: 88px;
+  max-height: 88px;
   margin: 4px 0 0;
   padding: 0;
   overflow-y: auto;

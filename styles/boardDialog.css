@@ -50,6 +50,7 @@ dialog::backdrop {
     flex-wrap: wrap;
     gap: 16px;
     width: 100%;
+    max-width: 976px;
     height: auto;
     margin: 32px 0 0;
     padding: 0;
@@ -224,6 +225,12 @@ dialog::backdrop {
 
 .task-dialog-action-edit {
     mask: url('../assets/icons/edit.svg') no-repeat center;
+}
+
+@media (max-width: 1377px) {
+    .create-task-dialog .form-section-footer {
+        max-width: 945px;
+    }
 }
 
 @media (max-width: 465px) {
