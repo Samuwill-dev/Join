@@ -69,14 +69,6 @@
   transition: transform 80ms ease-in-out;
 }
 
-.summary-to-do:hover,
-.summary-metrics:hover,
-.summary-settings:hover {
-  transform: scale(1.05);
-  background-color: var(--sidebar-bg);
-  color: var(--color-white);
-}
-
 .summary-to-do {
   display: flex;
   align-items: center;
@@ -137,7 +129,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 13px;
-  width: 178px;
+  width: fit-content;
   font-size: 21px;
 }
 
@@ -150,10 +142,30 @@
   color: var(--color-black);
 }
 
-.summary-to-do:hover .summary-number,
-.summary-metrics:hover .summary-number,
-.summary-settings:hover .summary-number {
-  color: var(--color-white);
+/* hover */
+
+@media (hover: hover) and (min-width: 769px) {
+  .summary-to-do:hover,
+  .summary-metrics:hover,
+  .summary-settings:hover {
+    transform: scale(1.05);
+    background-color: var(--sidebar-bg);
+    color: var(--color-white);
+  }
+
+  .summary-to-do:hover .summary-number,
+  .summary-metrics:hover .summary-number,
+  .summary-settings:hover .summary-number {
+    color: var(--color-white);
+  }
+
+  .summary-to-do:hover .summary-to-do-icon {
+    background-color: var(--color-white);
+  }
+
+  .summary-to-do:hover .summary-to-do-img {
+    filter: brightness(0);
+  }
 }
 
 /* greeting */

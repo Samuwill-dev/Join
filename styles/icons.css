@@ -8,14 +8,6 @@
   justify-content: center;
 }
 
-.summary-to-do:hover .summary-to-do-icon {
-  background-color: #ffffff;
-}
-
-.summary-to-do:hover .summary-to-do-img {
-  filter: brightness(0);
-}
-
 .summary-to-do-img {
   width: 32px;
   height: 32px;
