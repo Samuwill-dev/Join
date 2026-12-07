@@ -209,14 +209,14 @@
   font-weight: 700;
 }
 
-.form-section-footer-button:hover {
+.form-section-footer-button:hover:enabled {
   background-color: #124658;
   box-shadow: 0px 5px 10px #00000066;
 }
 
 .form-section-footer-button:disabled {
   opacity: 0.6;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .form-section-footer-clear {
