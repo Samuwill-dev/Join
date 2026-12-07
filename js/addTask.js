@@ -18,11 +18,32 @@ async function initAddTask(status) {
     await initAssignedTo();
     initSubtasks();
     initCategory();
+    initDueDate();
     document.getElementById('addTaskForm').addEventListener('submit', handleAddTaskSubmit);
     document.getElementById('addTaskForm').addEventListener('reset', handleAddTaskReset);
     clearErrorsOnInput(REQUIRED_TASK_FIELDS);
     initErrorsOnBlur();
     initCreateButton();
+}
+
+
+/**
+ * Sets up the due date field: days in the past can not be picked,
+ * and a click anywhere in the field opens the calendar.
+ */
+function initDueDate() {
+    const input = document.getElementById('taskDueDate');
+    input.min = getDateInDays(0);
+    input.addEventListener('click', openDatePicker);
+}
+
+
+/**
+ * Opens the calendar of the due date field, if the browser supports it.
+ * @param {MouseEvent} event - The click event of the field.
+ */
+function openDatePicker(event) {
+    if (event.target.showPicker) event.target.showPicker();
 }
 
 
