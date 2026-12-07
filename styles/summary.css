@@ -33,6 +33,7 @@
   align-items: center;
   gap: 80px;
   max-width: 1025px;
+  padding-bottom: 50px;
 }
 
 .summary-buttons {
@@ -107,7 +108,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 63px;
+  width: fit-content;
   font-size: 64px;
   font-weight: 600;
   text-align: center;
