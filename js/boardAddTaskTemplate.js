@@ -40,7 +40,7 @@ function getAddTaskTemplate() {
                 Due Date <span class="form-section-footer-required-star">*</span>
                 </span>
                 <div class="form-group input-group">
-                  <input class="form-group-text-date" type="text" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" autocomplete="off" id="taskDueDate" name="taskDueDate"/>
+                  <input class="form-group-text-date" type="date" autocomplete="off" id="taskDueDate" name="taskDueDate"/>
                   <span class="error-msg" id="taskDueDateError" aria-live="polite"></span>
                 </div>
               </div>
