@@ -15,6 +15,7 @@
 }
 
 .summary-header-subtitle {
+  color: var(--sidebar-bg);
   font-size: 27px;
   font-weight: 400;
 }
