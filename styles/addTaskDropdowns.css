@@ -152,10 +152,7 @@
 .assigned-avatars {
   display: flex;
   gap: 8px;
-}
-
-.assigned-avatars:empty {
-  display: none;
+  min-height: 42px;
 }
 
 /* category */

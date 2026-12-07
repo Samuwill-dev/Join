@@ -1,4 +1,4 @@
-const MAX_SHOWN_AVATARS = 5; // more assigned contacts are shown as "+3"
+const MAX_SHOWN_AVATARS = 3; // more assigned contacts are shown as "+N"
 
 let assignableContacts = [];
 let assignedContactIds = [];
