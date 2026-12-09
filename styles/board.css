@@ -90,8 +90,8 @@ main.content {
     flex-direction: column;
     gap: 16px;
     max-width: 320px;
-    height: calc(100vh - 350px);
-    min-height: 280px;
+    height: calc(100vh - 280px);
+    min-height: 360px;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-gutter: auto;
@@ -100,11 +100,6 @@ main.content {
     padding: 0;
     box-sizing: border-box;
     border-radius: 16px;
-}
-
-.task-section.is-empty {
-    height: auto;
-    min-height: 0;
 }
 
 .task-head {
@@ -262,7 +257,7 @@ main.content {
         width: 100%;
         max-width: none;
         height: auto;
-        min-height: 0;
+        min-height: 280px;
     }
 
     main.content {
