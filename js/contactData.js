@@ -1,17 +1,18 @@
 /**
  * @typedef {Object} Contact
- * @typedef {string} [id] -
- *
+ * @property {string} [id] - The Firebase key, missing before the contact is saved.
  * @property {string} name - The name of the contact.
  * @property {string} email - The email address of the contact.
  * @property {string} phone - The phone number of the contact.
+ * @property {string} color - The background color of the avatar.
  */
 
 let selectedContact = null;
 
 
 /**
- * @returns {Promise<Contact[]>}
+ * Loads all contacts from the database. A missing phone number becomes "".
+ * @returns {Promise<Contact[]>} All contacts.
  */
 async function loadContacts() {
     const contacts = objectToArray(await getData('contacts'));
@@ -23,8 +24,9 @@ async function loadContacts() {
 
 
 /**
- * @param {Contact} contact
- * @returns {Promise<Contact>}
+ * Saves a new contact in the database.
+ * @param {Contact} contact - The new contact without ID.
+ * @returns {Promise<Contact>} The saved contact with its new ID.
  */
 async function addContact(contact) {
     const newContact = removeId(contact);
@@ -34,8 +36,9 @@ async function addContact(contact) {
 
 
 /**
- * @param {string} id
- * @param {Object} changes
+ * Changes the given values of a contact in the database.
+ * @param {string} id - ID of the contact.
+ * @param {Object} changes - The values to change.
  */
 async function updateContact(id, changes) {
     await patchData('contacts/'+ id, removeId(changes));
@@ -43,7 +46,8 @@ async function updateContact(id, changes) {
 
 
 /**
- * @param {string} id
+ * Deletes a contact from the database.
+ * @param {string} id - ID of the contact.
  */
 async function removeContact(id) {
     await deleteData('contacts/' + id);
@@ -51,7 +55,8 @@ async function removeContact(id) {
 
 
 /**
- * @returns {Promise<Contact[]>}
+ * Loads the contacts and shows them sorted by name, grouped by their first letter.
+ * @returns {Promise<Contact[]>} The loaded contacts.
  */
 async function renderContactList() {
     const contacts = await loadContacts();

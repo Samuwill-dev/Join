@@ -13,11 +13,17 @@ function goBack(fallbackPage) {
 }
 
 
+/**
+ * Opens the board page.
+ */
 function goToBoard() {
     window.location.href = '../html/board.html';
 }
 
 
+/**
+ * Empties the form on the page and removes all error messages.
+ */
 function clearForm() {
     const form = document.querySelector('form');
     if (!form) return;

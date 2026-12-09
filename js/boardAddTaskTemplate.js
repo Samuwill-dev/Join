@@ -1,3 +1,7 @@
+/**
+ * Returns the HTML of the add task form for the dialog on the board.
+ * @returns {string} The HTML of the form.
+ */
 function getAddTaskTemplate() {
     return `
         <section class="add-task-form">

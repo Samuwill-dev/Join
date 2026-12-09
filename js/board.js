@@ -46,6 +46,9 @@ async function openAddTaskDialog(status) {
 }
 
 
+/**
+ * Closes the dialog to add or edit a task.
+ */
 function closeCreateTaskDialog() {
     document.getElementById('createTaskDialog').close();
 }

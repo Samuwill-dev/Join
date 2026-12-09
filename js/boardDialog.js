@@ -10,6 +10,10 @@ const TASK_STATUS_LABELS = {
 };
 
 
+/**
+ * Opens the dialog with the details of a task.
+ * @param {string} taskId - ID of the task.
+ */
 function openDialog(taskId) {
     const task = findTaskById(taskId);
     if (!task) return;
@@ -17,11 +21,20 @@ function openDialog(taskId) {
 }
 
 
+/**
+ * Finds a loaded task by its ID.
+ * @param {string} taskId - ID of the task.
+ * @returns {Task|undefined} The task, or undefined if it does not exist.
+ */
 function findTaskById(taskId) {
     return boardTasks.find(task => task.id === taskId);
 }
 
 
+/**
+ * Saves a subtask as done or not done when its checkbox in the dialog changes.
+ * @param {HTMLInputElement} checkbox - The checkbox of the subtask.
+ */
 async function toggleDialogSubtask(checkbox) {
     const taskId = document.getElementById('taskDialog').dataset.taskId;
     const subtaskIndex = Number(checkbox.dataset.subtaskIndex);
@@ -55,11 +68,24 @@ async function trySaveDialogSubtask(task, subtaskIndex, done) {
 }
 
 
+/**
+ * Checks if the task exists and has a subtask at this position.
+ * @param {Task} task - The task to check.
+ * @param {number} index - Position of the subtask.
+ * @returns {boolean} True if the subtask exists.
+ */
 function isValidSubtaskIndex(task, index) {
     return Boolean(task && Number.isInteger(index) && index >= 0 && index < task.subtasks.length);
 }
 
 
+/**
+ * Returns a copy of the subtasks with the new state of one subtask.
+ * @param {Task} task - The task with the subtasks.
+ * @param {number} updatedIndex - Position of the changed subtask.
+ * @param {boolean} done - New state of the subtask.
+ * @returns {Subtask[]} The updated subtasks.
+ */
 function getUpdatedSubtasks(task, updatedIndex, done) {
     return task.subtasks.map((subtask, index) =>
         index === updatedIndex ? { ...subtask, done } : subtask
@@ -67,18 +93,33 @@ function getUpdatedSubtasks(task, updatedIndex, done) {
 }
 
 
+/**
+ * Saves the subtasks of a task in the database and in the loaded task.
+ * @param {Task} task - The task to update.
+ * @param {Subtask[]} subtasks - The new subtasks.
+ */
 async function saveDialogSubtasks(task, subtasks) {
     await updateTask(task.id, { subtasks });
     task.subtasks = subtasks;
 }
 
 
+/**
+ * Shows the board and the open dialog again with the current data.
+ * @param {string} taskId - ID of the task in the dialog.
+ * @param {Task} fallbackTask - Task to show if it can not be found after loading.
+ */
 async function refreshTaskViews(taskId, fallbackTask) {
     await renderBoard();
     renderDialog(findTaskById(taskId) || fallbackTask);
 }
 
 
+/**
+ * Fills the task dialog with the details of a task.
+ * @param {Task} task - The task to show.
+ * @returns {HTMLDialogElement} The task dialog.
+ */
 function renderDialog(task) {
     const dialog = document.getElementById('taskDialog');
     dialog.innerHTML = getDialogTemplate(getDialogDisplayData(task));
@@ -87,6 +128,11 @@ function renderDialog(task) {
 }
 
 
+/**
+ * Prepares all texts and HTML parts the task dialog needs.
+ * @param {Task} task - The task to show.
+ * @returns {Object} The prepared values for the dialog template.
+ */
 function getDialogDisplayData(task) {
     const priority = task.priority || TASK_PRIORITY.medium;
     return {
@@ -104,6 +150,11 @@ function getDialogDisplayData(task) {
 }
 
 
+/**
+ * Builds the list of assigned contacts for the task dialog.
+ * @param {Task} task - The task with the assigned contact IDs.
+ * @returns {string} HTML of the contacts, or "" if none is assigned.
+ */
 function getDialogAssignedUsers(task) {
     return task.assignedTo.map(id => {
         const user = boardContacts.find(contact => contact.id === id);
@@ -113,6 +164,11 @@ function getDialogAssignedUsers(task) {
 }
 
 
+/**
+ * Turns a date like "2026-12-31" into "31/12/2026".
+ * @param {string} dueDate - The due date as "YYYY-MM-DD".
+ * @returns {string} The formatted date, or "No due date".
+ */
 function formatDialogDueDate(dueDate) {
     if (!dueDate) return 'No due date';
     const [year, month, day] = dueDate.split('-');
@@ -120,11 +176,17 @@ function formatDialogDueDate(dueDate) {
 }
 
 
+/**
+ * Closes the dialog with the task details.
+ */
 function closeDialog() {
     document.getElementById('taskDialog').close();
 }
 
 
+/**
+ * Deletes the task of the open dialog, closes the dialog and shows the board again.
+ */
 async function deleteDialogTask() {
     const dialog = document.getElementById('taskDialog');
     const taskId = dialog.dataset.taskId;
@@ -153,6 +215,9 @@ async function tryDeleteTask(taskId) {
 }
 
 
+/**
+ * Shows the message "Task deleted" for three seconds.
+ */
 function showTaskDeletedNotice() {
     const notice = document.getElementById('taskDeletedNotice');
     notice.classList.remove('d-none');
@@ -163,6 +228,11 @@ function showTaskDeletedNotice() {
 }
 
 
+/**
+ * Builds the subtask list with checkboxes for the task dialog.
+ * @param {Subtask[]} subtasks - The subtasks of the task.
+ * @returns {string} HTML of the subtasks.
+ */
 function getDialogSubtasks(subtasks) {
     if (!subtasks.length) return getDialogEmptySubtasksTemplate();
     return subtasks.map((subtask, index) => getDialogSubtaskTemplate(
@@ -171,6 +241,11 @@ function getDialogSubtasks(subtasks) {
 }
 
 
+/**
+ * Opens or closes the menu to move a task to another column (mobile).
+ * @param {Event} event - The click or key event.
+ * @param {HTMLElement} anchor - The move button of the task card.
+ */
 function toggleTaskMoveDialog(event, anchor) {
     event.stopPropagation();
     const isSameAnchor = taskMoveMenuAnchor === anchor;
@@ -183,6 +258,12 @@ function toggleTaskMoveDialog(event, anchor) {
 }
 
 
+/**
+ * Adds the move menu to the page next to the move button and focuses the first option.
+ * @param {HTMLElement} anchor - The move button of the task card.
+ * @param {Task} task - The task to move.
+ * @param {string} taskId - ID of the task.
+ */
 function openTaskMoveMenu(anchor, task, taskId) {
     taskMoveMenuAnchor = anchor;
     taskMoveMenu = createTaskMoveMenu(task, taskId);
@@ -193,6 +274,12 @@ function openTaskMoveMenu(anchor, task, taskId) {
 }
 
 
+/**
+ * Creates the element of the move menu with one option per column.
+ * @param {Task} task - The task to move.
+ * @param {string} taskId - ID of the task.
+ * @returns {HTMLDivElement} The menu element.
+ */
 function createTaskMoveMenu(task, taskId) {
     const menu = document.createElement('div');
     menu.id = 'taskMoveMenu';
@@ -226,6 +313,11 @@ function getTaskMoveOptions(task) {
 }
 
 
+/**
+ * Places the move menu below the move button, inside the visible window.
+ * @param {HTMLElement} anchor - The move button of the task card.
+ * @param {HTMLElement} menu - The move menu.
+ */
 function positionTaskMoveMenu(anchor, menu) {
     const bounds = anchor.getBoundingClientRect();
     const left = bounds.right - menu.offsetWidth;
@@ -236,12 +328,21 @@ function positionTaskMoveMenu(anchor, menu) {
 }
 
 
+/**
+ * Closes the move menu when the user clicks somewhere else.
+ * @param {MouseEvent} event - The click event.
+ */
 function closeTaskMoveMenuOnOutside(event) {
     if (taskMoveMenu?.contains(event.target) || taskMoveMenuAnchor?.contains(event.target)) return;
     closeTaskMoveMenu();
 }
 
 
+/**
+ * Opens the move menu with Enter or Space on the move button.
+ * @param {KeyboardEvent} event - The key event.
+ * @param {HTMLElement} anchor - The move button of the task card.
+ */
 function handleTaskMoveKeydown(event, anchor) {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
@@ -249,6 +350,10 @@ function handleTaskMoveKeydown(event, anchor) {
 }
 
 
+/**
+ * Closes the move menu with Escape and puts the focus back on the move button.
+ * @param {KeyboardEvent} event - The key event.
+ */
 function handleTaskMoveMenuKeydown(event) {
     if (event.key !== 'Escape') return;
     const anchor = taskMoveMenuAnchor;
@@ -257,6 +362,9 @@ function handleTaskMoveMenuKeydown(event) {
 }
 
 
+/**
+ * Removes the move menu from the page.
+ */
 function closeTaskMoveMenu() {
     if (!taskMoveMenu) return;
     taskMoveMenu.remove();
@@ -266,6 +374,11 @@ function closeTaskMoveMenu() {
 }
 
 
+/**
+ * Moves a task to the end of another column and saves the new order.
+ * @param {string} taskId - ID of the task.
+ * @param {string} status - The target column, a value from TASK_STATUS.
+ */
 async function moveTaskToStatus(taskId, status) {
     const task = findTaskById(taskId);
     if (!isValidTaskMove(task, status)) return;
@@ -305,6 +418,12 @@ async function saveTaskMove(updates) {
 }
 
 
+/**
+ * Returns the order changes for moving a task to the end of another column.
+ * @param {Task} task - The task to move.
+ * @param {string} status - The target column.
+ * @returns {Object[]} The order changes, empty if the task is already there.
+ */
 function getTaskMoveOrderUpdates(task, status) {
     const sourceStatus = task.status || TASK_STATUS.todo;
     if (sourceStatus === status) return [];
