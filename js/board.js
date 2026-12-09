@@ -22,10 +22,16 @@ function initBoardDialogs() {
 }
 
 /**
- * Opens the add task form in a dialog. A new task starts in the given column.
+ * Opens the add task form in a dialog or navigates to the add task page on narrow screens.
  * @param {string} [status] - A value from TASK_STATUS, "todo" if missing.
  */
 async function openAddTaskDialog(status) {
+    if (window.matchMedia('(max-width: 770px)').matches) {
+        const statusQuery = status ? `?status=${encodeURIComponent(status)}` : '';
+        window.location.href = `addTask.html${statusQuery}`;
+        return;
+    }
+
     const dialog = document.getElementById('createTaskDialog');
     document.getElementById('createTaskTemplate').innerHTML = getAddTaskTemplate();
     document.getElementById('taskPopupText').textContent = 'Task added to board';

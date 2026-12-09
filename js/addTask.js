@@ -13,7 +13,7 @@ async function initAddTask(status) {
     if (typeof resetEditTaskMode === 'function') resetEditTaskMode();
     isSavingTask = false;
     newTaskStatus = TASK_STATUS.todo;
-    if (status) newTaskStatus = status;
+    if (Object.values(TASK_STATUS).includes(status)) newTaskStatus = status;
     selectPriority(TASK_PRIORITY.medium);
     await initAssignedTo();
     initSubtasks();

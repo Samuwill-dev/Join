@@ -38,7 +38,7 @@
     class="app-layout"
     onload="
       requireLogin();
-      includeHTML().finally(initAddTask);
+      includeHTML().finally(() => initAddTask(new URLSearchParams(window.location.search).get('status')));
     "
   >
     <div

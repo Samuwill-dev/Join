@@ -260,6 +260,10 @@ main.content {
         min-height: 280px;
     }
 
+    .task-section.is-empty {
+        min-height: 0;
+    }
+
     main.content {
         height: auto;
         min-height: calc(100vh - 90px);
