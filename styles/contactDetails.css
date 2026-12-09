@@ -63,6 +63,7 @@
     margin: 0;
     font-size: 47px;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .contact-actions {
@@ -118,6 +119,11 @@
     font-weight: 700;
 }
 
+.contact-details-info .contact-email {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
 .contact-details-info .contact-email + h4 {
     margin-top: 7px;
 }
@@ -155,7 +161,47 @@
     transform: translateX(0);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1300px) {
+    .contacts-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .contacts-headline h1 {
+        font-size: 47px;
+    }
+
+    .contacts-headline-line {
+        order: 1;
+        width: 90px;
+        height: 3px;
+    }
+
+    .contacts-headline p {
+        font-size: 20px;
+    }
+
+    .contact-details-head {
+        gap: 24px;
+    }
+
+    .contact-details-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 27px;
+    }
+
+    .contact-details-title h2 {
+        font-size: 36px;
+    }
+
+    .contact-popup {
+        left: 380px;
+    }
+}
+
+@media (max-width: 1000px) {
     .contact-open .contact-more-btn {
         display: inline-flex;
     }

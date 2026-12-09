@@ -136,7 +136,7 @@
     margin-left: 0;
 }
 
-@media (max-width: 1025px) {
+@media (max-width: 1001px) {
     .task {
         max-width: none;
     }
