@@ -170,6 +170,7 @@ dialog::backdrop {
     margin: 12px 0 0 20px;
     padding: 0;
     list-style: none;
+    cursor: pointer;
 }
 
 .dialog-subtasks label {
@@ -177,6 +178,10 @@ dialog::backdrop {
     width: 100%;
     align-items: center;
     gap: 10px;
+    cursor: pointer;
+}
+
+.dialog-subtasks input[type="checkbox"] {
     cursor: pointer;
 }
 

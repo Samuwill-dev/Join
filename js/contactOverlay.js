@@ -119,7 +119,12 @@ function closeContactOverlay() {
  * @param {MouseEvent} event - The click event of the dialog.
  */
 function closeOnBackdropClick(event) {
-    if (event.target === event.currentTarget) closeContactOverlay();
+    const overlay = event.currentTarget;
+    if (event.target !== overlay) return;
+    const bounds = overlay.getBoundingClientRect();
+    const isOutside = event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom;
+    if (isOutside) closeContactOverlay();
 }
 
 

@@ -36,7 +36,7 @@
     <script src="../js/addTask.js"></script>
 </head>
 
-<body class="app-layout" onload="requireLogin(); includeHTML().finally(renderBoard)"
+<body class="app-layout" onload="requireLogin(); initBoardDialogs(); includeHTML().finally(renderBoard)"
     onclick="closeTaskMoveMenuOnOutside(event)" onkeydown="handleTaskMoveMenuKeydown(event)">
     <div class="shared-template" w3-include-html="../templates/template.html" data-active-page="board"></div>
     <main class="content">

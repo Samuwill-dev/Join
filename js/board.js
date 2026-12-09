@@ -5,6 +5,23 @@ let boardTasks = [];
 let boardContacts = [];
 
 /**
+ * Sets up backdrop closing for all native dialogs on the board.
+ */
+function initBoardDialogs() {
+    ['taskDialog', 'createTaskDialog'].forEach((dialogId) => {
+        const dialog = document.getElementById(dialogId);
+        if (!dialog) return;
+        dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const bounds = dialog.getBoundingClientRect();
+            const isOutside = event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom;
+            if (isOutside) dialog.close();
+        });
+    });
+}
+
+/**
  * Opens the add task form in a dialog. A new task starts in the given column.
  * @param {string} [status] - A value from TASK_STATUS, "todo" if missing.
  */
@@ -19,8 +36,6 @@ async function openAddTaskDialog(status) {
     await initAddTask(status);
     dialog.showModal();
 }
-
-
 
 
 function closeCreateTaskDialog() {
