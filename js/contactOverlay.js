@@ -55,6 +55,7 @@ function showContactOverlay() {
     const overlay = document.getElementById('contactOverlay');
     setContactSaving(false);
     overlay.showModal();
+    overlay.scrollTop = 0;
     requestAnimationFrame(() => overlay.classList.add('overlay-visible'));
 }
 
