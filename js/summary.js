@@ -29,7 +29,7 @@ function renderSummaryCounts(tasks) {
     setSummaryValue('summaryTasksInProgressCount', countTasksByStatus(tasks, TASK_STATUS.inProgress));
     setSummaryValue('summaryAwaitingFeedbackCount', countTasksByStatus(tasks, TASK_STATUS.awaitFeedback));
     setSummaryValue('summaryTasksInBoardsCount', tasks.length);
-    setSummaryValue('summaryUrgentCount', getOpenUrgentTasks(tasks).length);
+    setSummaryValue('summaryUrgentCount', getUrgentTasks(tasks).length);
 }
 
 
@@ -49,16 +49,15 @@ function countTasksByStatus(tasks, status) {
 
 
 /**
- * Returns the urgent tasks that are not done yet.
+ * Returns all tasks with urgent priority.
  * @param {Task[]} tasks - All tasks.
- * @returns {Task[]} The open urgent tasks.
+ * @returns {Task[]} The urgent tasks.
  */
-function getOpenUrgentTasks(tasks) {
+function getUrgentTasks(tasks) {
     const result = [];
     for (const task of tasks) {
         const isUrgent = task.priority === TASK_PRIORITY.urgent;
-        const isDone = task.status === TASK_STATUS.done;
-        if (isUrgent && !isDone) result.push(task);
+        if (isUrgent) result.push(task);
     }
     return result;
 }
@@ -79,7 +78,7 @@ function setSummaryValue(id, value) {
  * @param {Task[]} tasks - All tasks.
  */
 function renderSummaryDeadline(tasks) {
-    const dueDate = getEarliestDueDate(getOpenUrgentTasks(tasks));
+    const dueDate = getEarliestDueDate(getUrgentTasks(tasks));
     setSummaryValue('summaryDeadline', formatDueDate(dueDate));
 }
 

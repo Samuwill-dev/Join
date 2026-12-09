@@ -51,6 +51,8 @@ async function loadTasks() {
 function fillTaskDefaults(task) {
     if (!task.assignedTo) task.assignedTo = [];
     if (!task.subtasks) task.subtasks = [];
+    if (!task.status) task.status = TASK_STATUS.todo;
+    if (!task.priority) task.priority = TASK_PRIORITY.medium;
     return task;
 }
 
