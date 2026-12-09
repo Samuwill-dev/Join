@@ -132,6 +132,10 @@
     height: 50px;
 }
 
+.overlay-form .error-msg {
+    min-height: 20px;
+}
+
 .overlay-buttons {
     display: flex;
     gap: 24px;
@@ -272,5 +276,11 @@
 
     #overlayCancelBtn {
         display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .overlay-form .error-msg {
+        min-height: 40px;
     }
 }
