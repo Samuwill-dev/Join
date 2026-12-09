@@ -11,7 +11,7 @@
     align-items: flex-start;
     width: 100%;
     max-width: 1240px;
-    padding-top: 67px;
+    padding: 67px 67px 0 67px;
 }
 
 .login-logo {

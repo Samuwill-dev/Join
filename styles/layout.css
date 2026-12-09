@@ -217,7 +217,7 @@ header h4 {
 }
 
 
-@media (max-width: 1024px) {
+@media (max-width: 1000px) {
     body.app-layout {
         padding-left: 0;
         padding-bottom: 80px;
