@@ -216,7 +216,6 @@
     color: var(--color-blue);
 }
 
-
 @media (max-width: 768px) {
     .intro-overlay {
         background-color: var(--sidebar-bg);
@@ -301,7 +300,6 @@
         padding: 0 0 22px;
     }
 }
-
 
 @media (max-width: 400px) {
     .back-btn {

@@ -1,87 +1,87 @@
 .summary-to-do-icon {
-  background-color: #2a3647;
-  width: 69px;
-  height: 69px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    background-color: #2a3647;
+    width: 69px;
+    height: 69px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .summary-to-do-img {
-  width: 32px;
-  height: 32px;
+    width: 32px;
+    height: 32px;
 }
 
 .summary-to-do-create {
-  width: 24px;
-  height: 24px;
+    width: 24px;
+    height: 24px;
 }
 
 .priority-button-medium img {
-  filter: brightness(0) saturate(100%) invert(76%) sepia(76%) saturate(3831%)
-    hue-rotate(2deg) brightness(105%) contrast(105%);
+    filter: brightness(0) saturate(100%) invert(76%) sepia(76%) saturate(3831%)
+        hue-rotate(2deg) brightness(105%) contrast(105%);
 }
 
 .priority-button-medium:active {
-  background-color: #ffa800;
-  color: #ffffff;
-  filter: none;
-  box-shadow: none;
+    background-color: #ffa800;
+    color: #ffffff;
+    filter: none;
+    box-shadow: none;
 }
 
 .priority-button-medium:focus {
-  background-color: #ffa800;
-  color: #ffffff;
-  filter: none;
-  box-shadow: none;
+    background-color: #ffa800;
+    color: #ffffff;
+    filter: none;
+    box-shadow: none;
 }
 
 .priority-button-low {
-  width: 156px;
-  height: 56px;
-  font-size: 20px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background-color: #ffffff;
-  filter: drop-shadow(0 0 4px #00000066);
-  cursor: pointer;
-  gap: 8px;
+    width: 156px;
+    height: 56px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    filter: drop-shadow(0 0 4px #00000066);
+    cursor: pointer;
+    gap: 8px;
 }
+
 .priority-button-medium {
-  width: 156px;
-  height: 56px;
-  font-size: 20px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background-color: #ffffff;
-  filter: drop-shadow(0 0 4px #00000066);
-  cursor: pointer;
-  gap: 8px;
+    width: 156px;
+    height: 56px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    filter: drop-shadow(0 0 4px #00000066);
+    cursor: pointer;
+    gap: 8px;
 }
 
 .priority-button-urgent {
-  width: 156px;
-  height: 56px;
-  font-size: 20px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background-color: #ffffff;
-  filter: drop-shadow(0 0 4px #00000066);
-  cursor: pointer;
-  gap: 8px;
+    width: 156px;
+    height: 56px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    filter: drop-shadow(0 0 4px #00000066);
+    cursor: pointer;
+    gap: 8px;
 }
 
 @media (max-width: 470px) {
-  .priority-button-low,
-  .priority-button-medium,
-  .priority-button-urgent {
-    width: 121px;
-    height: 41px;
-    font-size: 16px;
-    font-weight: 400;
-    padding: 0;
-    gap: 4px;
-  }
+    .priority-button-low,
+    .priority-button-medium,
+    .priority-button-urgent {
+        width: 121px;
+        height: 41px;
+        font-size: 16px;
+        font-weight: 400;
+        padding: 0;
+        gap: 4px;
+    }
 }
-

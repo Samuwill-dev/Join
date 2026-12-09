@@ -4,6 +4,7 @@ let taskPlaceholder = null;
 let boardTasks = [];
 let boardContacts = [];
 
+
 /**
  * Sets up backdrop closing for all native dialogs on the board.
  */
@@ -20,6 +21,7 @@ function initBoardDialogs() {
         });
     });
 }
+
 
 /**
  * Opens the add task form in a dialog or navigates to the add task page on narrow screens.

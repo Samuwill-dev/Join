@@ -1,134 +1,129 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Summary</title>
-    <link
-      rel="shortcut icon"
-      href="../assets/icons/favoriteIcon.svg"
-      type="image/x-icon"
-    />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Summary</title>
+        <link
+            rel="shortcut icon"
+            href="../assets/icons/favoriteIcon.svg"
+            type="image/x-icon"
+        />
 
-    <link rel="stylesheet" href="../styles/fonts.css" />
-    <link rel="stylesheet" href="../styles/variables.css" />
-    <link rel="stylesheet" href="../styles/layout.css" />
-    <link rel="stylesheet" href="../styles/components.css" />
-    <link rel="stylesheet" href="../styles/summary.css" />
-    <link rel="stylesheet" href="../styles/icons.css" />
-    <link rel="stylesheet" href="../style.css" />
-    <script src="../js/session.js"></script>
-    <script src="../js/pageHeaderTemplate.js"></script>
-    <script src="../js/data.js"></script>
-    <script src="../js/taskData.js"></script>
-    <script src="../js/formHelpers.js"></script>
-    <script src="../js/summary.js"></script>
-    <script src="../script.js"></script>
-  </head>
+        <link rel="stylesheet" href="../styles/fonts.css" />
+        <link rel="stylesheet" href="../styles/variables.css" />
+        <link rel="stylesheet" href="../styles/layout.css" />
+        <link rel="stylesheet" href="../styles/components.css" />
+        <link rel="stylesheet" href="../styles/summary.css" />
+        <link rel="stylesheet" href="../styles/icons.css" />
+        <link rel="stylesheet" href="../style.css" />
+        <script src="../js/session.js"></script>
+        <script src="../js/pageHeaderTemplate.js"></script>
+        <script src="../js/data.js"></script>
+        <script src="../js/taskData.js"></script>
+        <script src="../js/formHelpers.js"></script>
+        <script src="../js/summary.js"></script>
+        <script src="../script.js"></script>
+    </head>
 
-  <body
-    class="app-layout"
-    onload="
-      requireLogin();
-      includeHTML().finally(initSummary);
-    "
-  >
-    <div
-      class="shared-template"
-      w3-include-html="../templates/template.html"
-      data-active-page="summary"
-    ></div>
-    <main>
-      <section class="summary">
-        <div class="summary-header">
-          <div class="summary-header-title">
-            <h1>Join 360</h1>
-          </div>
-          <div class="separator"></div>
-          <div class="summary-header-subtitle">
-            <p class="summary-header-subtitle-text">Key Metrics at a Glance</p>
-          </div>
-        </div>
-
-        <section class="summary-section">
-
-        <div class="summary-buttons">
-          <div class="summary-buttons-to">
-            <button class="summary-to-do" onclick="goToBoard()">
-              <div class="summary-to-do-icon">
-                <img
-                  class="summary-to-do-img"
-                  src="../assets/icons/toDo.svg"
-                  alt="To-Do Icon"
-                />
-              </div>
-              <div class="summary-to-do-text">
-                <span class="summary-number" id="summaryToDoCount">0</span>
-                <div class="summary-to-do-label">To-Do</div>
-              </div>
-            </button>
-              <button class="summary-to-do" onclick="goToBoard()">
-                <div class="summary-to-do-icon">
-                  <img
-                    class="summary-to-do-img"
-                    src="../assets/icons/done.svg"
-                    alt="Done Icon"
-                  />
+    <body
+        class="app-layout"
+        onload="
+            requireLogin();
+            includeHTML().finally(initSummary);
+        "
+    >
+        <div
+            class="shared-template"
+            w3-include-html="../templates/template.html"
+            data-active-page="summary"
+        ></div>
+        <main>
+            <section class="summary">
+                <div class="summary-header">
+                    <div class="summary-header-title">
+                        <h1>Join 360</h1>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="summary-header-subtitle">
+                        <p class="summary-header-subtitle-text">Key Metrics at a Glance</p>
+                    </div>
                 </div>
-                <div class="summary-to-do-text">
-                  <span class="summary-number" id="summaryDoneCount">0</span>
-                  <div class="summary-to-do-label">Done</div>
-                </div>
-              </button>
-            </div>
 
-            <button class="summary-metrics" onclick="goToBoard()">
-              <div class="summary-metrics-text">
-                <img src="../assets/icons/urgent.svg" alt="Urgent Icon" />
-                <div class="summary-to-do-text">
-                  <span class="summary-number" id="summaryUrgentCount">0</span>
-                  <div class="summary-to-do-label">Urgent</div>
-                </div>
-              </div>
-              <div class="separator-vertical"></div>
-              <div class="summary-metrics-content">
-                <span class="summary-deadline" id="summaryDeadline"></span>
-                <div class="summary-to-do-label">Upcoming Deadline</div>
-              </div>
-            </button>
+                <section class="summary-section">
+                    <div class="summary-buttons">
+                        <div class="summary-buttons-to">
+                            <button class="summary-to-do" onclick="goToBoard()">
+                                <div class="summary-to-do-icon">
+                                    <img
+                                        class="summary-to-do-img"
+                                        src="../assets/icons/toDo.svg"
+                                        alt="To-Do Icon"
+                                    />
+                                </div>
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryToDoCount">0</span>
+                                    <div class="summary-to-do-label">To-Do</div>
+                                </div>
+                            </button>
+                            <button class="summary-to-do" onclick="goToBoard()">
+                                <div class="summary-to-do-icon">
+                                    <img
+                                        class="summary-to-do-img"
+                                        src="../assets/icons/done.svg"
+                                        alt="Done Icon"
+                                    />
+                                </div>
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryDoneCount">0</span>
+                                    <div class="summary-to-do-label">Done</div>
+                                </div>
+                            </button>
+                        </div>
 
-            <div class="summary-buttons-boards">
-              <button class="summary-settings" onclick="goToBoard()">
-                <div class="summary-to-do-text">
-                  <span class="summary-number" id="summaryTasksInBoardsCount">0</span>
-                  <div class="summary-to-do-label">Tasks in Boards</div>
-                </div>
-              </button>
-              <button class="summary-settings" onclick="goToBoard()">
-                <div class="summary-to-do-text">
-                  <span class="summary-number" id="summaryTasksInProgressCount">0</span>
-                  <div class="summary-to-do-label">Tasks In Progress</div>
-                </div>
-              </button>
+                        <button class="summary-metrics" onclick="goToBoard()">
+                            <div class="summary-metrics-text">
+                                <img src="../assets/icons/urgent.svg" alt="Urgent Icon" />
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryUrgentCount">0</span>
+                                    <div class="summary-to-do-label">Urgent</div>
+                                </div>
+                            </div>
+                            <div class="separator-vertical"></div>
+                            <div class="summary-metrics-content">
+                                <span class="summary-deadline" id="summaryDeadline"></span>
+                                <div class="summary-to-do-label">Upcoming Deadline</div>
+                            </div>
+                        </button>
 
-              <button class="summary-settings" onclick="goToBoard()">
-                <div class="summary-to-do-text">
-                  <span class="summary-number" id="summaryAwaitingFeedbackCount">0</span>
-                  <div class="summary-to-do-label">Awaiting Feedback</div>
-                </div>
-              </button>
+                        <div class="summary-buttons-boards">
+                            <button class="summary-settings" onclick="goToBoard()">
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryTasksInBoardsCount">0</span>
+                                    <div class="summary-to-do-label">Tasks in Boards</div>
+                                </div>
+                            </button>
+                            <button class="summary-settings" onclick="goToBoard()">
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryTasksInProgressCount">0</span>
+                                    <div class="summary-to-do-label">Tasks In Progress</div>
+                                </div>
+                            </button>
+                            <button class="summary-settings" onclick="goToBoard()">
+                                <div class="summary-to-do-text">
+                                    <span class="summary-number" id="summaryAwaitingFeedbackCount">0</span>
+                                    <div class="summary-to-do-label">Awaiting Feedback</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
 
-            </div>
-          </div>
-         
-         
-         
-          <section class="summary-section-extra" id="summaryGreetingBox">
-            <span id="summaryGreeting"></span>
-            <div class="summary-section-extra-content" id="summaryUserName"></div>
-          </section>
-        </section>
-      </section>
-    </main>
-  </body>
+                    <section class="summary-section-extra" id="summaryGreetingBox">
+                        <span id="summaryGreeting"></span>
+                        <div class="summary-section-extra-content" id="summaryUserName"></div>
+                    </section>
+                </section>
+            </section>
+        </main>
+    </body>
 </html>

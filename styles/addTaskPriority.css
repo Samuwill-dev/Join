@@ -1,92 +1,92 @@
 /* priority */
 
 .form-group-priority {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
 }
 
 .priority-button-urgent,
 .priority-button-medium,
 .priority-button-low {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 }
 
 .form-group-priority .priority-button-urgent,
 .form-group-priority .priority-button-medium,
 .form-group-priority .priority-button-low {
-  flex: 1;
-  min-width: 0;
-  width: auto;
+    flex: 1;
+    min-width: 0;
+    width: auto;
 }
 
 .priority-button-urgent:hover {
-  box-shadow: 0px 5px 10px #00000066;
+    box-shadow: 0px 5px 10px #00000066;
 }
 
 .priority-button-urgent.selected {
-  background-color: #ff3d00;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
+    background-color: #ff3d00;
+    color: #ffffff;
+    font-weight: 700;
+    filter: none;
+    box-shadow: none;
 }
 
 .priority-button-urgent.selected img {
-  filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1);
 }
 
 .priority-button-low:hover {
-  box-shadow: 0px 5px 10px #00000066;
+    box-shadow: 0px 5px 10px #00000066;
 }
 
 .priority-button-low.selected {
-  background-color: #7ae229;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
+    background-color: #7ae229;
+    color: #ffffff;
+    font-weight: 700;
+    filter: none;
+    box-shadow: none;
 }
 
 .priority-button-low.selected img {
-  filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1);
 }
 
 .priority-button-medium:active img {
-  filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1);
 }
 
 .priority-button-medium:hover {
-  box-shadow: 0px 5px 10px #00000066;
+    box-shadow: 0px 5px 10px #00000066;
 }
 
 .priority-button-medium:focus img {
-  filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1);
 }
 
 .priority-button-medium.selected {
-  background-color: #ffa800;
-  color: #ffffff;
-  font-weight: 700;
-  filter: none;
-  box-shadow: none;
+    background-color: #ffa800;
+    color: #ffffff;
+    font-weight: 700;
+    filter: none;
+    box-shadow: none;
 }
 
 .priority-button-medium.selected img {
-  filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1);
 }
 
 @media (max-width: 1377px) {
-  .form-group-priority {
-    gap: 8px;
-  }
+    .form-group-priority {
+        gap: 8px;
+    }
 
-  .form-group-priority .priority-button-urgent,
-  .form-group-priority .priority-button-medium,
-  .form-group-priority .priority-button-low {
-    font-size: 16px;
-  }
+    .form-group-priority .priority-button-urgent,
+    .form-group-priority .priority-button-medium,
+    .form-group-priority .priority-button-low {
+        font-size: 16px;
+    }
 }

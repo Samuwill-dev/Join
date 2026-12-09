@@ -104,13 +104,12 @@ main.content {
 
 .task-head {
     display: flex;
-    justify-content: space-between
+    justify-content: space-between;
 }
 
 .responsive-task-move {
     display: none;
     cursor: pointer;
-    
 }
 
 .task-move-menu {

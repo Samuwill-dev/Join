@@ -1,5 +1,4 @@
 :root {
-
     /* colors */
     --sidebar-bg: rgb(42, 54, 71);
     --color-white: rgb(255, 255, 255);
@@ -40,6 +39,4 @@
     /* borders */
     --border-width: 2px;
     --border: var(--border-width) solid var(--sidebar-bg);
-
-    
 }

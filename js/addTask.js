@@ -242,8 +242,6 @@ function validateTask(values) {
 }
 
 
-
-
 /**
  * Returns the error message for an empty required field.
  * @param {string} value - The value of the field.

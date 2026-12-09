@@ -160,7 +160,6 @@
     mask: url('../assets/icons/close.svg') no-repeat center / 32px;
 }
 
-
 /* tablet */
 
 @media (max-width: 1280px) {
@@ -194,7 +193,6 @@
         max-width: 422px;
     }
 }
-
 
 @media (max-width: 1000px) {
     .contact-overlay {

@@ -9,6 +9,7 @@ const TASK_STATUS_LABELS = {
     [TASK_STATUS.done]: 'Done'
 };
 
+
 function openDialog(taskId) {
     const task = findTaskById(taskId);
     if (!task) return;

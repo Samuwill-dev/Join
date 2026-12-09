@@ -48,7 +48,6 @@
     display: none;
 }
 
-
 @media (max-width: 1000px) {
     .page-content {
         margin: 32px 16px;
